@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>教育 ELO 能力评估 Demo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow">ADAPTIVE ASSESSMENT</p>
+          <h1>教育 ELO 能力评估</h1>
+          <p>先诊断定级，再按实时能力匹配下一题。</p>
+        </div>
+        <div class="header-actions">
+          <button id="defaults" class="secondary">恢复推荐默认值</button>
+          <button id="apply">应用配置并重置模拟</button>
+        </div>
+      </header>
+
+      <div id="notice" class="notice hidden"></div>
+      <section class="layout">
+        <aside class="panel config-panel">
+          <h2>策略配置台</h2>
+          <p class="muted">修改后点击“应用配置并重置模拟”。</p>
+          <form id="config-form"></form>
+        </aside>
+
+        <div class="content">
+          <section class="panel student-panel">
+            <div class="section-title">
+              <div>
+                <h2>学生测评流程</h2>
+                <p class="muted">选择学生，开始诊断并逐题作答。</p>
+              </div>
+              <select id="student-select"></select>
+            </div>
+            <div id="student-card"></div>
+            <div id="next-question" class="next-question"></div>
+          </section>
+
+          <section class="panel">
+            <h2>本次结算明细</h2>
+            <div id="settlement" class="empty">尚未作答。诊断结束后会自动进入自适应练习。</div>
+          </section>
+
+          <section class="panel">
+            <h2>题目难度校准</h2>
+            <div class="table-wrap"><table><thead><tr><th>题目</th><th>难度</th><th>答题数</th><th>正确率</th><th>状态</th></tr></thead><tbody id="questions"></tbody></table></div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

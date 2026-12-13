@@ -1,0 +1,7 @@
+flask
+flask-cors
+langgraph
+langchain-core
+mem0ai
+openai
+fastembed

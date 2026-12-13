@@ -1,0 +1,50 @@
+# --- Secrets ---
+**/.env
+**/.env.local
+**/.env.*
+!**/.env.example
+!**/*.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+.Python
+build/
+!vite-env.d.ts
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# --- Node / frontend ---
+node_modules/
+.vite/
+npm-debug.log*
+yarn-error.log*
+
+# --- LangGraph local runtime data ---
+.langgraph_api/
+.langgraph_checkpoint*
+*.pckl
+
+# --- IDE / OS ---
+.DS_Store
+Thumbs.db
+/.idea/workspace.xml
+/.idea/usage.statistics.xml
+/.idea/shelf/
+/.idea/httpRequests/
+.vscode/
+hello-llm/.idea/
+hello-memory/.idea/
+
+# --- AI tooling local state ---
+.ai/mcp/
+.claude/settings.local.json
