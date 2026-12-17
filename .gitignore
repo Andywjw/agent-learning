@@ -4,6 +4,10 @@
 **/.env.*
 !**/.env.example
 !**/*.env.example
+**/.cos.env
+
+# --- Agent Radar app runtime data (token / logs / task queue) ---
+agent-radar-app/data/
 
 # --- Python ---
 __pycache__/

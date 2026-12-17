@@ -1,0 +1,99 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "updated_at": "2026-12-17",
+    "note": "大模型实验室动态归档：首次出现(first_seen) / 最近一次(last_seen) / 出现次数(times)"
+  },
+  "items": [
+    {
+      "title": "GPT-6.3 Astra 登陆 OpenAI API",
+      "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+      "source": "OpenAI",
+      "date": "12-11",
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "times": 1,
+      "original_url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+    },
+    {
+      "title": "Google 发布 Gemini Live 1 与 Gemini Live Duplex 1",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+      "source": "Google DeepMind",
+      "date": "12-16",
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "times": 1,
+      "original_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+    },
+    {
+      "title": "Anthropic 与 Arm 推进 Model Hardware Standard（MHS）",
+      "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+      "source": "Anthropic",
+      "date": "12-16",
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "times": 1,
+      "original_url": "https://www.anthropic.com/news/model-hardware-standard-arm"
+    },
+    {
+      "title": "Gemini Decision 2：面向决策的前沿模型",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "source": "Google DeepMind",
+      "date": "12-15",
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "times": 1,
+      "original_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+    },
+    {
+      "title": "Anthropic 更新 8 月风险报告的对齐与 AI 研发风险评估",
+      "url": "https://www.anthropic.com/news/risk-report-updates",
+      "source": "Anthropic",
+      "date": "12-10",
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "times": 1,
+      "original_url": "https://www.anthropic.com/news/risk-report-updates"
+    },
+    {
+      "title": "Google 发布 Gemini Titanium：前沿网络防御",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "source": "Google DeepMind",
+      "date": "12-16",
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "times": 1,
+      "original_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+    },
+    {
+      "title": "Gemini 4 加速科学研究",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+      "source": "Google DeepMind",
+      "date": "12-15",
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "times": 1,
+      "original_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/"
+    },
+    {
+      "title": "Lyria 4：音乐生成进入「共同制作」",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+      "source": "Google DeepMind",
+      "date": "12-15",
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "times": 1,
+      "original_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
+    },
+    {
+      "title": "智谱 GLM-5.4：首个 Loop Transformer 旗舰模型",
+      "url": "https://docs.bigmodel.cn/cn/guide/models/glm-5.4",
+      "original_url": "https://z.ai/blog/glm-5.4",
+      "source": "智谱",
+      "date": "12-01",
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "times": 1
+    }
+  ]
+}

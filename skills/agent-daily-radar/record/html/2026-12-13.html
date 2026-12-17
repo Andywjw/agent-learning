@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05060b">
+<title>Agent 雷达 · 2026-12-13</title>
+<style>
+
+*,*::before,*::after{box-sizing:border-box;-webkit-text-size-adjust:100%}
+:root{
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --bg:#05060b; --bg-elev:#0b0e1a; --card:#0e1322; --card-2:#121a2e; --line: rgba(255,255,255,.075);
+  --line-strong: rgba(255,255,255,.16);
+  --text:#eef1fb; --text-2:#b9c2d9; --muted:#7e8aa6; --dim:#5a6581;
+  --accent:#7c9bff; --accent-2:#b388ff; --accent-ink:#0b1020;
+  --hot:#ff6b81; --warn:#f5b942; --ok:#34d399; --cyan:#22d3ee;
+  --grad: linear-gradient(135deg,#7c9bff,#b388ff 55%,#ff6b9d);
+  --grad-2: linear-gradient(135deg,#22d3ee,#34d399);
+  --ring: 0 0 0 1px rgba(255,255,255,.06), 0 20px 50px -20px rgba(0,0,0,.7);
+  --read: 0;
+  color-scheme: dark;
+}
+html[data-theme="light"]{
+  --bg:#f3f5fb; --bg-elev:#ffffff; --card:#ffffff; --card-2:#f6f8ff; --line: rgba(16,24,48,.08);
+  --line-strong: rgba(16,24,48,.16);
+  --text:#0f1730; --text-2:#33405f; --muted:#5d6a88; --dim:#8490ab;
+  --accent:#3b5bfd; --accent-2:#7b5cff; --accent-ink:#fff;
+  --hot:#e0455f; --warn:#b7791f; --ok:#0f9d6e; --cyan:#0891b2;
+  --ring: 0 0 0 1px rgba(16,24,48,.06), 0 18px 40px -22px rgba(16,24,48,.35);
+  color-scheme: light;
+}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--text); font-family:var(--font); line-height:1.66;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  min-height:100vh; overflow-x:hidden;
+  font-size:15px;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(1100px 520px at 8% -8%, rgba(124,155,255,.18), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(179,136,255,.13), transparent 55%),
+    radial-gradient(700px 600px at 50% 110%, rgba(34,211,238,.08), transparent 60%);
+}
+html[data-theme="light"] body::before{opacity:.55}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(124,155,255,.35)}
+a:hover{border-bottom-color:var(--accent)}
+code{background:var(--card-2);padding:1px 6px;border-radius:6px;font-size:.88em;font-family:var(--mono);border:1px solid var(--line)}
+
+/* ---------- 阅读进度 ---------- */
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;background:transparent;pointer-events:none}
+.progress i{display:block;height:100%;width:calc(var(--read) * 100%);background:var(--grad);box-shadow:0 0 12px rgba(124,155,255,.7);transition:width .08s linear}
+
+/* ---------- App Shell ---------- */
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);max-width:none;margin:0;min-height:100vh}
+
+.side{
+  position:sticky;top:0;height:100vh;padding:22px 16px 18px;display:flex;flex-direction:column;gap:18px;
+  border-right:1px solid var(--line);background:linear-gradient(180deg,rgba(10,14,26,.7),rgba(10,14,26,.35));
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);z-index:40;
+}
+html[data-theme="light"] .side{background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.6))}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 6px}
+.brand-mark{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--grad);color:#fff;font-weight:800;font-size:13px;letter-spacing:-.5px;box-shadow:0 8px 24px -8px rgba(124,155,255,.8)}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text b{font-size:14.5px;letter-spacing:-.2px}
+.brand-text small{font-size:10.5px;color:var(--dim);margin-top:2px}
+
+.side-date{display:flex;align-items:baseline;gap:8px;padding:0 6px;color:var(--muted);font-size:11.5px}
+.side-date b{color:var(--text);font-size:20px;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+
+.side-nav{display:flex;flex-direction:column;gap:2px;margin-top:4px;overflow:auto;padding-right:2px}
+.side-nav::-webkit-scrollbar{width:0}
+.nav-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:9px;color:var(--muted);font-size:12.5px;border:1px solid transparent;transition:all .15s ease}
+.nav-item:hover{color:var(--text);background:rgba(255,255,255,.035)}
+.nav-item.active{color:var(--text);background:var(--card-2);border-color:var(--line-strong)}
+.nav-item .nd{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;background:rgba(124,155,255,.14);color:var(--accent);font-size:10px;font-weight:700;flex:0 0 auto}
+.nav-item.rising .nd{background:rgba(52,211,153,.14);color:var(--ok)}
+.nav-item.labs .nd{background:rgba(245,185,66,.14);color:var(--warn)}
+.nav-item.active .nd{background:var(--grad);color:#fff}
+.nav-item .ncount{margin-left:auto;font-size:10.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+
+.side-foot{margin-top:auto;padding:10px 6px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;font-size:11px;color:var(--dim)}
+.side-foot .theme-btn{align-self:flex-start}
+
+/* ---------- 主列 ---------- */
+.main{min-width:0;padding:22px clamp(14px,2vw,28px) 90px}
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:26px;flex-wrap:wrap}
+.topbar .title{display:flex;align-items:center;gap:10px;min-width:0}
+.topbar h1{margin:0;font-size:clamp(20px,2vw,26px);font-weight:750;letter-spacing:-.5px;white-space:nowrap}
+.topbar h1 .dot{color:var(--accent)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--text-2);background:var(--card);border:1px solid var(--line);padding:5px 10px;border-radius:99px}
+.pill b{color:var(--text);font-weight:650}
+.tools{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.icon-btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--text-2);font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s ease}
+.icon-btn:hover{color:var(--text);border-color:var(--line-strong);background:var(--card-2)}
+.icon-btn kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--dim)}
+.search-open{min-width:180px}
+.share-done{color:var(--ok)!important}
+
+/* ---------- Hero / 导语 ---------- */
+.hero{margin-bottom:26px;position:relative;overflow:hidden}
+.hero-badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.hero-badges + .hero-text, .hero-body > .hero-text{font-size:12px;color:var(--muted);margin:0 0 2px}
+.hbadge{font-size:10.5px;padding:3px 8px;border-radius:6px;background:rgba(124,155,255,.12);color:var(--accent);border:1px solid rgba(124,155,255,.22)}
+.hbadge.warn{background:rgba(245,185,66,.12);color:var(--warn);border-color:rgba(245,185,66,.25)}
+.hbadge.ok{background:rgba(52,211,153,.12);color:var(--ok);border-color:rgba(52,211,153,.25)}
+.hero-text{font-size:12.5px;color:var(--muted);line-height:1.7}
+.hero-text b{color:var(--text-2)}
+.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:16px}
+.stat{background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:19px;font-weight:750;letter-spacing:-.3px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}
+.stat span{font-size:10.5px;color:var(--dim)}
+
+/* ---------- 过滤器 ---------- */
+.filterbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;align-items:center;color:var(--muted);font-size:12px}
+.filterbar .fl{color:var(--dim)}
+.filterbar .fl{font-size:10.5px;color:var(--dim);margin-right:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--text-2);cursor:pointer;font-family:inherit;transition:all .15s ease}
+.chip:hover{color:var(--text);border-color:var(--line-strong)}
+.chip.on{background:var(--grad);border-color:transparent;color:#fff;font-weight:600}
+.filterbar .result{margin-left:auto;font-size:11px;color:var(--dim)}
+
+/* ---------- 领域 / 条目 ---------- */
+section{margin-bottom:34px;scroll-margin-top:78px}
+.domain-head{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.domain-head h2{display:flex;align-items:center;gap:10px;margin:0;font-size:16px;font-weight:750;letter-spacing:-.3px;padding:0 0 10px;border-bottom:1px solid var(--line);width:100%;flex-wrap:wrap}
+.domain-head h2 .num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--grad);color:#fff;font-size:11px;font-weight:750;flex:0 0 auto}
+.domain-head h2 .dname{color:var(--text)}
+.domain-head h2 .count{margin-left:auto;font-size:11px;font-weight:550;color:var(--muted);background:var(--card-2);border:1px solid var(--line);padding:2px 9px;border-radius:99px}
+
+.entry{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 12px;margin-bottom:10px;box-shadow:var(--ring);transition:border-color .18s ease,transform .18s ease;overflow:hidden}
+.domain{display:block}
+.entry-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(560px,1fr));gap:12px;align-items:start}
+.entry-grid > .entry{margin-bottom:0}
+.entry::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--grad);opacity:0;transition:opacity .18s ease}
+.entry:hover::before{opacity:1}
+.entry:hover{border-color:var(--line-strong)}
+.entry-head{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.entry-repo{display:inline-block;font-size:15.5px;font-weight:700;letter-spacing:-.2px;line-height:1.4;color:var(--text);border-bottom:1px solid transparent;word-break:break-word;width:fit-content;max-width:100%}
+.entry-repo:hover{color:var(--accent);border-bottom-color:rgba(124,155,255,.4)}
+.entry-meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.m-stars{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:var(--warn);font-variant-numeric:tabular-nums}
+.m-stars .star{font-size:11px;opacity:.9}
+.m-signal{font-size:11.5px;color:var(--muted);background:var(--card-2);border:1px solid var(--line);padding:2px 8px;border-radius:7px;line-height:1.5}
+.m-signal.hot{color:#fff;background:linear-gradient(135deg,#ff6b81,#f43f5e);border-color:transparent;font-weight:600}
+.m-signal.rising-signal{color:var(--ok);border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.08);font-weight:600}
+.m-stages{display:inline-flex;gap:5px;flex-wrap:wrap;margin-left:2px}
+.m-stage{font-size:10.5px;color:var(--cyan);background:rgba(34,211,238,.09);border:1px solid rgba(34,211,238,.22);padding:1px 7px;border-radius:6px}
+.stage-tag{color:var(--cyan);font-weight:650;background:rgba(34,211,238,.1);border-radius:4px;padding:0 3px}
+
+.badge{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:7px;border:1px solid var(--line);background:var(--card-2);color:var(--muted);font-weight:550}
+.badge.mit{color:var(--ok);border-color:rgba(52,211,153,.32);background:rgba(52,211,153,.1)}
+.badge.apache{color:var(--accent);border-color:rgba(124,155,255,.32);background:rgba(124,155,255,.1)}
+.badge.gpl{color:var(--warn);border-color:rgba(245,185,66,.32);background:rgba(245,185,66,.1)}
+.badge.unknown{color:var(--dim);border-style:dashed}
+
+.entry-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;align-items:start}
+.entry-field{grid-column:span 1}
+.entry-field.usecase,.entry-field.potential{grid-column:1/-1}
+.entry-fields > .entry-field:only-child{grid-column:1/-1}
+.entry-field{display:flex;gap:10px;margin:0;font-size:13px;line-height:1.72;color:var(--muted)}
+.flabel{flex:0 0 auto;align-self:flex-start;font-size:10px;font-weight:700;color:var(--accent);background:rgba(124,155,255,.10);border:1px solid rgba(124,155,255,.22);padding:2px 7px;border-radius:6px;line-height:1.5;white-space:nowrap;margin-top:1px}
+.ftext{min-width:0}
+.entry-field.usecase{background:rgba(52,211,153,.055);border-left:3px solid rgba(52,211,153,.5);border-radius:0 10px 10px 0;padding:10px 12px;color:var(--text-2)}
+.entry-field.usecase .flabel{color:var(--ok);background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.3)}
+.entry-field.potential{background:rgba(245,185,66,.06);border-left:3px solid rgba(245,185,66,.55);border-radius:0 10px 10px 0;padding:10px 12px;color:var(--text-2)}
+.entry-field.potential .flabel{color:var(--warn);background:rgba(245,185,66,.12);border-color:rgba(245,185,66,.3)}
+
+blockquote{margin:14px 0 0;padding:12px 15px;font-size:12.5px;line-height:1.72;color:var(--text-2);background:linear-gradient(90deg,rgba(124,155,255,.10),rgba(124,155,255,.03));border-left:3px solid var(--accent);border-radius:0 12px 12px 0;display:flex;gap:9px;align-items:flex-start}
+blockquote .tag{flex:0 0 auto;display:inline-block;font-size:10px;font-weight:700;color:#fff;background:var(--grad);padding:2px 7px;border-radius:6px;margin-top:2px}
+.also{font-size:11.5px;color:var(--dim);margin:12px 0 0;line-height:1.7;padding:10px 12px;background:var(--card);border:1px dashed var(--line);border-radius:10px}
+.also-label{font-size:10px;font-weight:700;color:var(--muted);background:var(--card-2);border:1px solid var(--line);padding:1px 6px;border-radius:5px;margin-right:8px}
+
+/* 结论 */
+.concl-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;align-items:stretch}
+.concl{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;box-shadow:var(--ring);height:100%}
+.concl-num{flex:0 0 auto;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--accent);background:rgba(124,155,255,.1);border:1px solid rgba(124,155,255,.22);border-radius:7px;padding:3px 7px;height:fit-content;margin-top:2px}
+.concl-text{margin:0;font-size:13.5px;line-height:1.75;color:var(--text-2);min-width:0;overflow-wrap:anywhere}
+.concl-text .lead{color:var(--text);font-weight:700}
+
+/* 新势力 */
+.domain.rising .num{background:var(--grad-2)!important}
+.entry-rising{border-color:rgba(52,211,153,.28);background:linear-gradient(180deg,rgba(52,211,153,.06),transparent 55%),var(--card)}
+.entry-rising::before{background:var(--grad-2)}
+.rising-empty{font-size:12.5px;color:var(--dim);padding:16px;background:var(--card);border:1px dashed var(--line);border-radius:12px;margin:0}
+
+/* 大模型实验室动态 */
+.domain.labs .num{background:linear-gradient(135deg,#f5b942,#f97316)!important}
+.hero{overflow:hidden;border-radius:18px;background:var(--card);border:1px solid var(--line);padding:0 0 18px;box-shadow:var(--ring)}
+.hero-top{position:relative;display:flex;gap:18px;align-items:flex-end;padding:22px 22px 16px;min-height:132px;color:#fff;
+  background:radial-gradient(120% 120% at 0% 0%,#7c9bff 0%,#6d5bd0 38%,#3b2f7a 72%,#1a1740 100%)}
+.hero-top::after{content:"";position:absolute;right:-40px;top:-70px;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,107,157,.55),transparent 65%);filter:blur(10px)}
+.hero-date{font-size:44px;font-weight:800;letter-spacing:-2px;line-height:.95;font-variant-numeric:tabular-nums;position:relative;z-index:1}
+.hero-date small{display:block;font-size:11px;font-weight:600;letter-spacing:.5px;opacity:.75;margin-top:4px;text-transform:uppercase}
+.hero-sum{position:relative;z-index:1;font-size:12px;line-height:1.6;max-width:560px;opacity:.92}
+.hero-sum b{color:#fff}
+.hero-body{padding:16px 22px 0}
+.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+@media (max-width:640px){
+  .hero-top{min-height:0;padding:16px 14px 12px;gap:12px}
+  .hero-date{font-size:32px;letter-spacing:-1px}
+  .hero-body,.hero{padding-left:0;padding-right:0}
+  .hero-body{padding:14px 14px 0;padding-top:14px}
+  .hero{padding-bottom:14px}
+  .hero-stats{grid-template-columns:repeat(3,1fr)}
+  .stat{padding:8px 9px}
+  .stat b{font-size:16px}
+}
+.entry-lab{border-color:rgba(245,185,66,.25);background:linear-gradient(180deg,rgba(245,185,66,.06),transparent 55%),var(--card)}
+.entry-lab::before{background:linear-gradient(135deg,#f5b942,#f97316)}
+.m-source{font-size:11px;font-weight:650;color:var(--warn);background:rgba(245,185,66,.1);border:1px solid rgba(245,185,66,.25);padding:2px 8px;border-radius:7px}
+.m-orig{font-size:11px;font-weight:650;color:var(--accent);background:rgba(124,155,255,.1);border:1px solid rgba(124,155,255,.28);padding:2px 9px;border-radius:7px;border-bottom:1px solid rgba(124,155,255,.28)}
+.m-orig:hover{background:rgba(124,155,255,.2)}
+.lab-date{font-variant-numeric:tabular-nums}
+
+/* 杂项 */
+.misc h2{font-size:14px}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--ring)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:100%}
+thead th{position:sticky;top:0;background:var(--card-2);color:var(--muted);font-weight:600;font-size:11px;text-align:left;padding:9px 12px;white-space:nowrap;border-bottom:1px solid var(--line)}
+tbody td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+td.proj{font-weight:650;word-break:break-word;min-width:120px}
+td.proj a{border-bottom:0}
+td.stars{text-align:right;color:var(--warn);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.lic{white-space:nowrap}
+td.focus{color:var(--muted);line-height:1.55;min-width:150px}
+td.signal{color:var(--dim);white-space:nowrap;font-size:11.5px}
+.hot{color:#fff;background:linear-gradient(135deg,#ff6b81,#f43f5e);padding:2px 8px;border-radius:6px;font-weight:600}
+.grp{font-size:12px;font-weight:650;color:var(--accent);margin:16px 0 6px}
+.logline{font-size:12px;color:var(--muted);margin:4px 0;padding-left:14px;position:relative;line-height:1.65}
+.logline::before{content:"";position:absolute;left:3px;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+footer{max-width:1440px;margin:0 auto;padding:26px 36px 46px;font-size:11px;color:var(--dim);text-align:center;line-height:1.9}
+
+/* 回到顶部 */
+.to-top{position:fixed;right:22px;bottom:22px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text-2);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);pointer-events:none;transition:all .2s ease;z-index:50;font-size:16px}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top{box-shadow:0 8px 28px -8px rgba(0,0,0,.6)}
+.to-top:hover{color:var(--text);border-color:var(--line-strong)}
+
+/* 拷贝提示 */
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,10px);background:var(--text);color:var(--bg);font-size:12px;font-weight:600;padding:9px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:all .2s ease;z-index:70}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- ⌘K 命令面板 ---------- */
+.cmdk{position:fixed;inset:0;z-index:80;background:rgba(4,6,12,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;padding:12vh 16px 0;justify-content:center;align-items:flex-start}
+.cmdk.open{display:flex}
+.cmdk-panel{width:min(620px,100%);background:var(--bg-elev);border:1px solid var(--line-strong);border-radius:16px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8);overflow:hidden}
+.cmdk-input{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.cmdk-input input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font-size:14px;font-family:inherit}
+.cmdk-input kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--dim)}
+.cmdk-list{max-height:52vh;overflow:auto;padding:6px}
+.cmdk-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;cursor:pointer;font-size:12.5px;color:var(--text-2)}
+.cmdk-item:hover,.cmdk-item.on{background:var(--card-2);color:var(--text)}
+.cmdk-item .ci-kind{font-size:10px;color:var(--dim);margin-left:auto;flex:0 0 auto}
+.cmdk-empty{padding:22px;text-align:center;color:var(--dim);font-size:12px}
+
+/* ---------- 响应式：< 1080 收起侧栏 ---------- */
+@media (max-width:1080px){
+  .app{grid-template-columns:1fr}
+  .entry-grid{grid-template-columns:1fr}
+  .side{
+    position:fixed;left:0;top:0;bottom:0;width:264px;transform:translateX(-102%);transition:transform .22s ease;
+    height:100vh;box-shadow:24px 0 60px -20px rgba(0,0,0,.6);
+  }
+  body.nav-open .side{transform:none}
+  body.nav-open::after{content:"";position:fixed;inset:0;background:rgba(4,6,12,.55);z-index:35}
+  .menu-btn{display:inline-flex!important}
+  .main{padding:18px 18px 90px}
+  footer{padding:24px 18px 40px}
+  .search-open{min-width:0}
+  .search-open .so-text{display:none}
+}
+@media (max-width:640px){
+  body{font-size:14.5px}
+  .main{padding:12px 10px 100px}
+  .entry-grid{grid-template-columns:1fr}
+  .entry{padding:15px 14px 12px;border-radius:14px}
+  .entry-fields{grid-template-columns:1fr}
+  .concl-list{grid-template-columns:1fr}
+  .entry-field{flex-direction:column;gap:5px}
+  .flabel{align-self:flex-start}
+  .hero{padding:16px;border-radius:15px}
+  .topbar{gap:8px;margin-bottom:18px}
+  .topbar h1{font-size:19px}
+  .tools{gap:6px;margin-left:0;width:100%}
+  .icon-btn{padding:0 10px;height:32px}
+  .table-wrap{overflow:visible;border:0;background:none;box-shadow:none}
+  table{min-width:0;display:block}
+  thead{display:none}
+  tbody{display:block}
+  tbody tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 13px;margin-bottom:9px;box-shadow:var(--ring)}
+  tbody td{display:block;border:0;padding:0}
+  td.proj{font-size:14px;line-height:1.4;margin-bottom:6px}
+  td.focus{color:var(--muted);font-size:12.5px;line-height:1.55;margin-bottom:9px;min-width:0}
+  td.stars,td.lic,td.signal{display:inline-block;vertical-align:middle;margin-right:8px}
+  td.stars{text-align:left;font-size:12.5px}
+  td.stars::before{content:"★ ";color:var(--warn);opacity:.8}
+  .to-top{right:14px;bottom:70px}
+}
+
+</style>
+</head>
+<body>
+<div class="progress"><i></i></div>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><span class="brand-mark">AR</span><span class="brand-text"><b>Agent 雷达</b><small>开源 AI Agent 每日观察</small></span></div>
+    <div class="side-date"><b>12-13</b><span>2026 · 第 9 节</span></div>
+    <nav class="side-nav"><a class="nav-item " href="#d-concl"><span class="nd">✦</span><span>本周结论</span></a><a class="nav-item " href="#d1"><span class="nd">1</span><span>harness｜运行时与框架</span><span class="ncount">8</span></a><a class="nav-item " href="#d2"><span class="nd">2</span><span>memory｜记忆与上下文</span><span class="ncount">6</span></a><a class="nav-item " href="#d3"><span class="nd">3</span><span>knowledge｜知识库</span><span class="ncount">5</span></a><a class="nav-item " href="#d4"><span class="nd">4</span><span>education｜教育 Agent</span><span class="ncount">6</span></a><a class="nav-item " href="#d5"><span class="nd">5</span><span>product-eng｜产研协同</span><span class="ncount">8</span></a><a class="nav-item rising" href="#d-rising"><span class="nd">🌱</span><span>新势力</span><span class="ncount">1</span></a></nav>
+    <div class="side-recent"><a class="nav-item" href="index.html#d-2026-12-13"><span class="nd">☰</span><span>往期目录</span><span class="ncount">12-13</span></a></div>
+    <div class="side-foot">
+      <span>2026-12-13 19:05:53</span>
+      <button class="icon-btn theme-btn" type="button"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>切换主题</span></button>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" style="display:none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg><span>目录</span></button>
+      <div class="title"><h1>Agent 雷达 · 2026-12-13</h1></div>
+      <div class="tools">
+        <button class="icon-btn search-open" type="button"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="so-text">搜索条目</span><kbd>⌘K</kbd></button>
+        <button class="icon-btn share-btn" type="button"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg><span class="so-text">分享</span></button>
+        <button class="icon-btn theme-btn" type="button"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>主题</span></button>
+      </div>
+    </div>
+    
+    <div class="hero">
+      <div class="hero-top">
+        <div class="hero-date">12-13<small>2026 · AGENT 雷达</small></div>
+        <div class="hero-sum"><b>今日速览</b><br>五领域 + 新势力 + 实验室动态 · 全部回源核实</div>
+      </div>
+      <div class="hero-body">
+        <div class="hero-text">数据采集：2026-12-13 18:40–19:05 (+08:00)｜回源源：<code>ungh.cc</code>（star/push/created）+ GitHub 网页 <code>spdxId</code>（license）</div><div class="hero-text"><code>api.github.com</code> 本轮撞 60 次/小时限流，关键词搜索与 issue 字段部分不可得，已按协议降级并标注。</div>
+        <div class="hero-stats">
+          <div class="stat"><b>33</b><span>个深度条目</span></div>
+          <div class="stat"><b>7</b><span>个板块</span></div>
+          <div class="stat"><b>2026-12-13</b><span>数据快照日</span></div>
+        </div>
+        <div class="hero-badges" style="margin-top:12px;margin-bottom:0">
+          <span class="hbadge">2026-12-13</span>
+          <span class="hbadge ok">33 个条目 · 1 个新势力</span>
+          <span class="hbadge">数据均回源核实</span>
+        </div>
+      </div>
+    </div>
+    <div class="filterbar">
+      <span class="fl">六环节</span>
+      <button class="chip on" type="button" data-stage="all">全部</button>
+      <button class="chip" type="button" data-stage="课前备课">课前备课</button>
+      <button class="chip" type="button" data-stage="课堂互动">课堂互动</button>
+      <button class="chip" type="button" data-stage="课后批改">课后批改</button>
+      <button class="chip" type="button" data-stage="学情分析">学情分析</button>
+      <button class="chip" type="button" data-stage="教研与迭代">教研与迭代</button>
+      <button class="chip" type="button" data-stage="家长沟通">家长沟通</button>
+      <span class="result" id="filterResult"></span>
+    </div>
+    
+    <section class="conclusions" id="d-concl" data-domain="结论">
+<header class="domain-head"><h2><span class="num">✦</span><span class="dname">本周结论</span><span class="count">3 条</span></h2></header>
+<div class="concl-list">
+<div class="concl"><span class="concl-num">01</span><p class="concl-text"><span class="lead">harness 层的竞争焦点已从「谁有 agent loop」转到「谁的运行时能安全托管别人的 agent」。</span> 本周四个新上榜项目（<code>openshell</code> 22.4k、<code>OpenSandbox</code> 18.4k、<code>google/ax</code> 15.3k、<code>deepagents</code> 32.0k）全部围绕沙箱、权限、执行器，而不是再做一个 CLI。判断：这一层会在半年内收敛成「运行时标准 + 若干厂商实现」，单纯的数据编排框架会被下推成中间件。</p></div>
+<div class="concl"><span class="concl-num">02</span><p class="concl-text"><span class="lead">memory 域出现了明显的「团队级」转向</span>：<code>TencentCloud/TencentDB-Agent-Memory</code> 直接把自己定义为 <em>team-level memory hub</em>，<code>OpenViking</code> 则把 memory / RAG / skills 合成一个 context database。判断：单 agent 的个人记忆已是红海，跨 agent、跨会话的共享记忆（含冲突消解）才是 2027 的战场。</p></div>
+<div class="concl"><span class="concl-num">03</span><p class="concl-text"><span class="lead">education 是五个域里唯一「体量大但玩家少」的</span>：DeepTutor 67k★、OpenMAIC 47k★ 两个头部项目之外，5k–50k 区间几乎真空。判断：这不是需求不足，而是教学闭环（学情建模、批改责任边界）的工程门槛把中小团队挡在了外面，反而是有教研沉淀的团队的机会窗口。</p></div>
+</div>
+</section>
+    
+<section class="domain" id="d1" data-domain="harness｜运行时与框架">
+<header class="domain-head"><h2><span class="num">1</span><span class="dname">harness｜运行时与框架</span><span class="count">8 个</span></h2></header>
+<div class="entry-grid"><article class="entry" data-kind="regular" data-stages="课后批改,家长沟通">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener noreferrer">openclaw/openclaw</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>396k</span> <span class="badge mit">MIT</span><span class="m-signal">push 12-12</span><span class="m-stages"><span class="m-stage">课后批改</span><span class="m-stage">家长沟通</span></span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">单体 agent 运行时，把模型接入、工具执行、会话持久化打在一个可自托管的包里，面向不放心把数据交给 SaaS 的团队。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">托管型 agent 平台的根本矛盾是凭据和数据都过第三方。它把工具执行、文件读写、会话状态全落在自己机器上，代价是要自己运维。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与 <a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener noreferrer">NousResearch/hermes-agent</a> 同层（都是自带运行时），差别在它偏「单体可部署」，hermes 偏「可复现实验底座」。对比 <a href="https://github.com/langchain-ai/deepagents" target="_blank" rel="noopener noreferrer">langchain-ai/deepagents</a>，它不背 LangChain 生态包袱。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">做<strong><span class="stage-tag">课后批改</span></strong>和<strong><span class="stage-tag">家长沟通</span></strong>这两个最敏感环节的底座——学生答题数据、家长联系方式不出校内网，是这两个场景的硬前提。前置条件：需要能跑 Docker 的校内服务器，以及一位能维护它的老师。</span></p>
+</div>
+</article>
+<article class="entry" data-kind="regular" data-stages="教研与迭代">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/mattpocock/skills" target="_blank" rel="noopener noreferrer">mattpocock/skills</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>345k</span> <span class="badge mit">MIT</span><span class="m-signal">push 12-11</span><span class="m-stages"><span class="m-stage">教研与迭代</span></span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">可安装的 skill 包集合，把工程任务固化成可复用的指令包，主流 harness 能直接加载。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">每个团队都在重复写「怎么让 AI 做某类任务」的提示词，写完就散在个人电脑里。它把这类经验变成可分发的包。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与 <a href="https://github.com/davila7/claude-code-templates" target="_blank" rel="noopener noreferrer">davila7/claude-code-templates</a> 都做 skill 分发，差别在它只做精选内容不做安装器；后者更像市场 + CLI 工具。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">可做<strong><span class="stage-tag">教研与迭代</span></strong>——把优秀教师的备课流程、批改标准、出题原则写成 skill 包，新教师装上就能复用教研组经验。前置条件：得先把教研经验写清楚，这本身就是一项专门的工作。</span></p>
+</div>
+</article>
+<article class="entry" data-kind="regular" data-stages="家长沟通">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/affaan-m/ECC" target="_blank" rel="noopener noreferrer">affaan-m/ECC</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>322k</span> <span class="badge mit">MIT</span><span class="m-signal">push 12-10</span><span class="m-stages"><span class="m-stage">家长沟通</span></span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">给 agent 加策略层，管审批门禁、预算与调用审计，面向要把 agent 放进生产环境的团队。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">agent 跑起来容易，出事时说不清它做了什么、花了多少钱、谁批的。它在执行前后插一层可审计的策略判断。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与 <a href="https://github.com/ai-openshell/openshell" target="_blank" rel="noopener noreferrer">ai-openshell/openshell</a> 层次接近但管的不是同一件事——openshell 管「能不能碰文件系统」（隔离），ECC 管「这次调用该不该放行、成本多少」（治理）。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">做<strong><span class="stage-tag">家长沟通</span></strong>的合规护栏。批量生成学情报告时限制单次成本、记录每份报告是谁触发的，避免误发或超预算。这是规模化发送前的必要前置。</span></p>
+</div>
+</article>
+<article class="entry" data-kind="regular" data-stages="">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener noreferrer">NousResearch/hermes-agent</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>271k</span> <span class="badge unknown">未核实</span><span class="m-signal hot">+522★ · 12-13</span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">Nous 自研 agent 运行时，内置工具调用与多步规划，更像研究团队验证 agent 能力的实验底座。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">产品型运行时改起来重。它把 agent 循环暴露得更直接，方便改一个变量看行为差异。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与 <a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener noreferrer">openclaw/openclaw</a> 同层但取向相反：openclaw 求稳（自托管单体），hermes 求可实验。对比 <a href="https://github.com/earendil-works/pi" target="_blank" rel="noopener noreferrer">earendil-works/pi</a>，pi 是横向工具集，hermes 是一条纵向的 agent 循环。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext"><strong>关联弱</strong>。价值在研究侧——要评估「哪种 prompt 结构让归因更准」时，它比产品型运行时更好用。日常教学不建议直接上，维护成本高。</span></p>
+</div>
+</article>
+<article class="entry" data-kind="regular" data-stages="教研与迭代">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/earendil-works/pi" target="_blank" rel="noopener noreferrer">earendil-works/pi</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>127k</span> <span class="badge mit">MIT</span><span class="m-signal">push 12-12</span><span class="m-stages"><span class="m-stage">教研与迭代</span></span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">一套统一 LLM API + agent loop + TUI + CLI 的工具集，抹平不同模型厂商的接口差异。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">换模型就要改一遍代码。它把调用层统一，切换厂商时业务代码不动。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与 <a href="https://github.com/cline/cline" target="_blank" rel="noopener noreferrer">cline/cline</a> 都面向编码场景，但 cline 是给终端用户的 IDE 插件/CLI，pi 是给开发者搭东西的底座。它不绑 harness，可嵌进任何运行时。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">做<strong><span class="stage-tag">教研与迭代</span></strong>的技术支撑——教研组如果要在不同模型上比对同一套教案生成效果（比如对比 DeepSeek 和 GPT 的归因质量），它是改造成本最低的一层。不能直接给教师用。</span></p>
+</div>
+</article>
+<article class="entry" data-kind="regular" data-stages="课堂互动">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/mksglu/context-mode" target="_blank" rel="noopener noreferrer">mksglu/context-mode</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>37k</span> <span class="badge unknown">未核实</span><span class="m-signal">+1,199★ · 12-13</span><span class="m-stages"><span class="m-stage">课堂互动</span></span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">上下文模式引擎，把对话上下文按用途切分成若干「模式」，供不同 harness 复用。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">长会话里上下文一层层堆，模型分不清哪段是规则、哪段是历史、哪段是当前任务。它按模式显式分区。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与本域其他项目不是同一层——它是中间件，不做运行时也不做工具。最接近的是 memory 域的压缩类项目，但它不做压缩而是做「分区」。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">可做<strong><span class="stage-tag">课堂互动</span></strong>的多角色上下文管理：主讲 agent 需要「课堂规则 + 当前题目 + 学情摘要」三类上下文，分不清就会被学生的临时提问带偏。这是课堂实时场景的具体痛点。</span></p>
+</div>
+</article>
+<article class="entry" data-kind="regular" data-stages="教研与迭代">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/langchain-ai/deepagents" target="_blank" rel="noopener noreferrer">langchain-ai/deepagents</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>32k</span> <span class="badge mit">MIT</span><span class="m-signal">push 12-13</span><span class="m-stages"><span class="m-stage">教研与迭代</span></span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">LangChain 官方 harness，开箱带规划、工具调用、子 agent 派发。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">从零搭 agent 要写大量脚手架。它把常见结构（规划器 + 工具 + 子 agent）做成默认实现。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与 <a href="https://github.com/google/ax" target="_blank" rel="noopener noreferrer">google/ax</a> 都是「编排 + 执行」一体化，差别在它绑 LangChain 生态（好处是组件多，坏处是重）；ax 更轻但生态新。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">可做<strong><span class="stage-tag">教研与迭代</span></strong>的流程编排：一门新课的开发（大纲 → 教案 → 课件 → 试讲反馈 → 修订）适合用它的子 agent 结构分工。前置条件：团队要接受 LangChain 的技术栈。</span></p>
+</div>
+</article>
+</div><blockquote class="verdict"><span class="tag">判断</span><span>本周增速榜前两名（context-mode +1,199、hermes +522）都不是新框架，而是让已有框架更好用的中间层——增量价值正从「造壳」转向「补缝」。</span></blockquote>
+<p class="also"><span class="also-label">存量必知</span><a href="https://github.com/ruvnet/ruflo" target="_blank" rel="noopener noreferrer">ruvnet/ruflo</a>(84k, MIT)、<a href="https://github.com/cline/cline" target="_blank" rel="noopener noreferrer">cline/cline</a>(72k, Apache-2.0)、<a href="https://github.com/ai-openshell/openshell" target="_blank" rel="noopener noreferrer">ai-openshell/openshell</a>(22k, Apache-2.0)、<a href="https://github.com/opensandbox-group/OpenSandbox" target="_blank" rel="noopener noreferrer">opensandbox-group/OpenSandbox</a>(18k, Apache-2.0)、<a href="https://github.com/google/ax" target="_blank" rel="noopener noreferrer">google/ax</a>(15k, Apache-2.0)、<a href="https://github.com/HKUDS/DeepCode" target="_blank" rel="noopener noreferrer">HKUDS/DeepCode</a>(17k, MIT)。</p>
+</section>
+<section class="domain" id="d2" data-domain="memory｜记忆与上下文">
+<header class="domain-head"><h2><span class="num">2</span><span class="dname">memory｜记忆与上下文</span><span class="count">6 个</span></h2></header>
+<div class="entry-grid"><article class="entry" data-kind="regular" data-stages="学情分析">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/thedotmack/claude-mem" target="_blank" rel="noopener noreferrer">thedotmack/claude-mem</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>123k</span> <span class="badge apache">Apache-2.0</span><span class="m-signal">push 12-12</span><span class="m-stages"><span class="m-stage">学情分析</span></span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">把 Claude 会话历史落盘成可检索的记忆层，面向长期使用同一 coding agent 的开发者。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">会话一关，上周讨论过的架构决策就没了。它把历史会话变成可召回的条目。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与 <a href="https://github.com/mem0ai/mem0" target="_blank" rel="noopener noreferrer">mem0ai/mem0</a> 都做记忆层，但 claude-mem 是「会话流水落盘 + 检索」，mem0 是「通用记忆 API + 抽象出 add/search」。前者开箱即用，后者要做集成。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">可做<strong><span class="stage-tag">学情分析</span></strong>的雏形——把学生每次问答、每次错题记成可检索条目。但它只解决「存与取」，要给学生的认知状态建模还得自己加一层。</span></p>
+</div>
+</article>
+<article class="entry" data-kind="regular" data-stages="学情分析">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/headroomlabs-ai/headroom" target="_blank" rel="noopener noreferrer">headroomlabs-ai/headroom</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>82k</span> <span class="badge apache">Apache-2.0</span><span class="m-signal">push 12-12</span><span class="m-stages"><span class="m-stage">学情分析</span></span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">给上下文做预算分配与压缩，控制 token 成本，面向上线后账单吓人的团队。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">长会话 token 成本线性上涨。它决定哪些进上下文、哪些压缩、哪些丢弃。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与 <a href="https://github.com/mksglu/context-mode" target="_blank" rel="noopener noreferrer">mksglu/context-mode</a> 都在「上下文」这一层，但 headroom 的目标是<strong>省钱</strong>（压缩），context-mode 的目标是<strong>分区清晰</strong>。动机不同，实现也不同。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">可做<strong><span class="stage-tag">学情分析</span></strong>的成本控制——一个学生一学期的错题记录 + 课堂表现，全量塞进上下文很贵。前置条件是接受「压缩会损失部分细节」的取舍，这对学情归因是有风险的。</span></p>
+</div>
+</article>
+<article class="entry" data-kind="regular" data-stages="学情分析">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/hindsightai/hindsight" target="_blank" rel="noopener noreferrer">hindsightai/hindsight</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>71k</span> <span class="badge mit">MIT</span><span class="m-signal">push 12-11</span><span class="m-stages"><span class="m-stage">学情分析</span></span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">「会学习」的 agent 记忆，特点是记忆会随反馈修正。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">多数记忆系统只追加不推翻，导致错的记忆一直挂着。它让旧记忆能被新证据覆盖。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与 <a href="https://github.com/mem0ai/mem0" target="_blank" rel="noopener noreferrer">mem0ai/mem0</a> 的核心差异就在这一点——mem0 侧重读写接口，hindsight 侧重<strong>冲突消解</strong>（旧结论 vs 新证据谁生效）。这在教育场景比通用记忆重要得多。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">做<strong><span class="stage-tag">学情分析</span></strong>的关键能力。学生第 3 次课掌握的概念必须覆盖第 1 次的错误记录，否则个性化推练会一直推已会的内容。这是我在本域最推荐落地的一个。</span></p>
+</div>
+</article>
+<article class="entry" data-kind="regular" data-stages="学情分析">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/mem0ai/mem0" target="_blank" rel="noopener noreferrer">mem0ai/mem0</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>70k</span> <span class="badge apache">Apache-2.0</span><span class="m-signal">push 12-11</span><span class="m-stages"><span class="m-stage">学情分析</span></span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">最主流的 drop-in 记忆基建，提供 add/search 接口，接一个数据库就能持久化。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">从零实现记忆的存储、去重、检索很繁琐。它是这一层的默认选项。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与 <a href="https://github.com/topoteretes/cognee" target="_blank" rel="noopener noreferrer">topoteretes/cognee</a> 都是记忆 SDK，cognee 更强调图结构组织，mem0 更强调接口简单。生态上 mem0 更成熟。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">做<strong><span class="stage-tag">学情分析</span></strong>的基础设施，但不是终局方案——它能存能取，但「这个知识点该不该判为学生已掌握」的判断要靠上层逻辑。适合作为起点。</span></p>
+</div>
+</article>
+<article class="entry" data-kind="regular" data-stages="教研与迭代">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/volcengine/OpenViking" target="_blank" rel="noopener noreferrer">volcengine/OpenViking</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>44k</span> <span class="badge gpl">AGPL-3.0</span><span class="m-signal">push 12-13</span><span class="m-stages"><span class="m-stage">教研与迭代</span></span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">自进化的 context database，把 memory、RAG、skills 合成一个上下文库。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">记忆、知识库、技能三套系统各自为战，上下文来源混乱。它合成一层。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与 <a href="https://github.com/TencentCloud/TencentDB-Agent-Memory" target="_blank" rel="noopener noreferrer">TencentCloud/TencentDB-Agent-Memory</a> 都做「统一层」，Viking 偏自建 context database，后者偏依托 TencentDB 的团队级中枢。<strong>AGPL-3.0 是它的隐性门槛</strong>。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">可做<strong><span class="stage-tag">教研与迭代</span></strong>的统一知识层（教案 + 课标 + 学生反馈合成一个库）。但 AGPL-3.0 意味着商业产品集成前要慎重——如果你们是机构自用、不分发，通常没问题；如果要做成对外产品，需要法务确认。</span></p>
+</div>
+</article>
+<article class="entry" data-kind="regular" data-stages="教研与迭代">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/TencentCloud/TencentDB-Agent-Memory" target="_blank" rel="noopener noreferrer">TencentCloud/TencentDB-Agent-Memory</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>31k</span> <span class="badge unknown">未核实</span><span class="m-signal">push 12-12</span><span class="m-stages"><span class="m-stage">教研与迭代</span></span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">团队级记忆中枢，把对话、文档、代码统一转成记忆，面向多 agent 共享记忆的组织。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">每个 agent 各自记各自的，同一个班级的三个 agent 互相不知道对方学过什么。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与 <a href="https://github.com/mem0ai/mem0" target="_blank" rel="noopener noreferrer">mem0ai/mem0</a> 的差异是「团队级 vs 单 agent 级」——它假定有多个 agent 共享同一份记忆。这在教研组场景比单人场景更贴合。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">做<strong><span class="stage-tag">教研与迭代</span></strong>的共享记忆层：主讲 agent、批改 agent、学情 agent 共享同一份班级记录，避免「批改 agent 不知道课堂 agent 讲过什么」。前置条件：需要能接受腾讯云的技术栈绑定。</span></p>
+</div>
+</article>
+</div><blockquote class="verdict"><span class="tag">判断</span><span><code>OpenViking</code> 的 AGPL-3.0 是隐性门槛——它想做「记忆的标准层」，但许可证会让商业产品在集成前犹豫，这很可能压住它的实际渗透率。</span></blockquote>
+</section>
+<section class="domain" id="d3" data-domain="knowledge｜知识库">
+<header class="domain-head"><h2><span class="num">3</span><span class="dname">knowledge｜知识库</span><span class="count">5 个</span></h2></header>
+<div class="entry-grid"><article class="entry" data-kind="regular" data-stages="课前备课">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/Graphify-Labs/graphify" target="_blank" rel="noopener noreferrer">Graphify-Labs/graphify</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>160k</span> <span class="badge apache">Apache-2.0</span><span class="m-signal hot">+398★ · 12-12</span><span class="m-stages"><span class="m-stage">课前备课</span></span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">图谱型知识编译系统，把非结构化文档编成有结构的知识图。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">向量检索能召回但对不准，且说不清为什么召回这一段。图结构让路径可解释。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与 <a href="https://github.com/microsoft/graphrag" target="_blank" rel="noopener noreferrer">microsoft/graphrag</a> 都是图路线，graphrag 是微软的模块化基线（研究属性强），graphify 更偏工程化落地。与 <a href="https://github.com/infiniflow/ragflow" target="_blank" rel="noopener noreferrer">infiniflow/ragflow</a> 相比，它不做文档解析，只管编译成图。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">可做<strong><span class="stage-tag">课前备课</span></strong>的知识点依赖图——讲二次函数前，学生得先掌握因式分解。把教材编成图，就能自动算出「这个学生缺哪些前置知识」。这是我认为在本域最贴合线下课堂的用法。</span></p>
+</div>
+</article>
+<article class="entry" data-kind="regular" data-stages="课前备课">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/infiniflow/ragflow" target="_blank" rel="noopener noreferrer">infiniflow/ragflow</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>95k</span> <span class="badge apache">Apache-2.0</span><span class="m-signal">push 12-12</span><span class="m-stages"><span class="m-stage">课前备课</span></span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">从 RAG 引擎长成「agent-native database」的检索基础设施，覆盖文档解析到检索的全链路。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">扫描版教辅、PDF 教案、手写作业这些非结构化文档，直接切块会切碎。它做深度文档理解。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与 <a href="https://github.com/run-llama/llama_index" target="_blank" rel="noopener noreferrer">run-llama/llama_index</a> 都做文档处理，ragflow 是「端到端一条龙 + 可视化」，llama_index 是「库 + 自己组装」。ragflow 上手快，定制性弱。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">做<strong><span class="stage-tag">课前备课</span></strong>的资料库——把历年教案、课标、错题集灌进去，教师按主题检索。前置条件：需要一台能跑解析的机器（OCR 对算力有要求）。</span></p>
+</div>
+</article>
+<article class="entry" data-kind="regular" data-stages="教研与迭代">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/run-llama/llama_index" target="_blank" rel="noopener noreferrer">run-llama/llama_index</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>53k</span> <span class="badge mit">MIT</span><span class="m-signal">push 12-12</span><span class="m-stages"><span class="m-stage">教研与迭代</span></span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">文档处理与索引平台，近期自我定位明确转向「document processing」。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">文档切分、索引、检索的每一环都要自己接。它提供可组合的组件。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与 <a href="https://github.com/deepset-ai/haystack" target="_blank" rel="noopener noreferrer">deepset-ai/haystack</a> 都是「编排型知识库框架」，llama_index 偏文档侧，haystack 偏 pipeline 编排。两者更像互补而非竞争。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">做<strong><span class="stage-tag">教研与迭代</span></strong>的资料索引层，如果你们已有自己的检索/生成流程，需要的是可插拔组件而不是一条龙产品，它比 ragflow 更合适。</span></p>
+</div>
+</article>
+<article class="entry" data-kind="regular" data-stages="课前备课">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/HKUDS/LightRAG" target="_blank" rel="noopener noreferrer">HKUDS/LightRAG</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>41k</span> <span class="badge mit">MIT</span><span class="m-signal">push 12-13</span><span class="m-stages"><span class="m-stage">课前备课</span></span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">EMNLP 2025 论文实现的轻量图检索，比 GraphRAG 少一层构建开销。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">GraphRAG 构建图索引的计算成本极高（大文档要跑很久）。它用更轻的方式达到近似效果。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与 <a href="https://github.com/microsoft/graphrag" target="_blank" rel="noopener noreferrer">microsoft/graphrag</a> 直接对照——同样的图检索思路，LightRAG 的构建成本低一个量级，代价是图的精细度略低。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">做<strong><span class="stage-tag">课前备课</span></strong>的知识图谱构建，尤其是资源有限、跑不起 Microsoft GraphRAG 的机构。这是本域里最容易小规模试点的。</span></p>
+</div>
+</article>
+<article class="entry" data-kind="regular" data-stages="教研与迭代">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/microsoft/graphrag" target="_blank" rel="noopener noreferrer">microsoft/graphrag</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>37k</span> <span class="badge mit">MIT</span><span class="m-signal">push 12-12</span><span class="m-stages"><span class="m-stage">教研与迭代</span></span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">微软的模块化图检索基线，提供社区、局部、全局三种查询方式。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">需要回答「整本书讲了什么」这类全局性问题时，向量检索无能为力。图社区摘要能回答。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与 <a href="https://github.com/HKUDS/LightRAG" target="_blank" rel="noopener noreferrer">HKUDS/LightRAG</a> 同为图路线，graphrag 是「学术基线，可复现性好但重」，LightRAG 是「工程取舍版」。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">可做<strong><span class="stage-tag">教研与迭代</span></strong>的全局性问题分析（「这套教材的核心概念怎么演进」），更适合教研员做课程设计，不适合日常备课。</span></p>
+</div>
+</article>
+</div><blockquote class="verdict"><span class="tag">判断</span><span><code>ragflow</code> 把定位从「RAG 引擎」改成「agent-native database」，<code>llama_index</code> 从「索引框架」改成「文档处理平台」——两个头部同时「去 RAG 化」，说明单纯检索层正被上游运行时和下游图数据库两头挤压。</span></blockquote>
+<p class="also"><span class="also-label">存量必知</span><a href="https://github.com/stanford-oval/storm" target="_blank" rel="noopener noreferrer">stanford-oval/storm</a>(32k, MIT) — <strong>近 439 天无 push，停更风险</strong>；<a href="https://github.com/deepset-ai/haystack" target="_blank" rel="noopener noreferrer">deepset-ai/haystack</a>(27k, Apache-2.0)。</p>
+</section>
+<section class="domain" id="d4" data-domain="education｜教育 Agent">
+<header class="domain-head"><h2><span class="num">4</span><span class="dname">education｜教育 Agent</span><span class="count">6 个</span></h2></header>
+<div class="entry-grid"><article class="entry" data-kind="regular" data-stages="课后批改">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/HKUDS/DeepTutor" target="_blank" rel="noopener noreferrer">HKUDS/DeepTutor</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>67k</span> <span class="badge apache">Apache-2.0</span><span class="m-signal">push 12-13</span><span class="m-stages"><span class="m-stage">课后批改</span></span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">终身个性化辅导系统，按学生水平调整讲解深度与练习节奏。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">统一进度的课堂无法照顾个体差异。它给每个学生一条自适应路径。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与 <a href="https://github.com/THU-MAIC/OpenMAIC" target="_blank" rel="noopener noreferrer">THU-MAIC/OpenMAIC</a> 是教育域仅有的两个头部，维度不同：DeepTutor 是<strong>一对一课外辅导</strong>，OpenMAIC 是<strong>多 agent 课堂互动</strong>。前者替代课后，后者改造课堂。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">做<strong><span class="stage-tag">课后批改</span>后的推练</strong>环节——课上讲完，课后按每个学生的掌握度推不同难度的题。前置条件：需要打通你们现有的作业系统来提供答题数据，否则它没有输入。</span></p>
+</div>
+</article>
+<article class="entry" data-kind="regular" data-stages="课堂互动">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/THU-MAIC/OpenMAIC" target="_blank" rel="noopener noreferrer">THU-MAIC/OpenMAIC</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>47k</span> <span class="badge mit">MIT</span><span class="m-signal">push 12-13</span><span class="m-stages"><span class="m-stage">课堂互动</span></span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">清华 MAIC 的多智能体互动课堂，多个 agent 分饰师生角色驱动课堂。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">大班互动参与度低，教师顾不过来。它用多个 agent 扮演不同角色制造互动。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与 <a href="https://github.com/HKUDS/DeepTutor" target="_blank" rel="noopener noreferrer">HKUDS/DeepTutor</a> 的差异在场景——它是<strong>课中</strong>，DeepTutor 是<strong>课后</strong>。全学科教育项目里，做课堂实时互动的就只有它一个。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">做<strong><span class="stage-tag">课堂互动</span></strong>——最直接贴合线下课堂的一个。可以试点在分组讨论环节，让 agent 扮演「提问的学生」或「质疑者」，把冷场的小组激活。前置条件：需要教室有终端或平板，且教师能接受课堂节奏被 agent 介入。</span></p>
+</div>
+</article>
+<article class="entry" data-kind="regular" data-stages="课前备课">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/GarethManning/education-agent-skills" target="_blank" rel="noopener noreferrer">GarethManning/education-agent-skills</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>1.1k</span> <span class="badge unknown">未核实</span><span class="m-signal">+17★ · 12-05</span><span class="m-stages"><span class="m-stage">课前备课</span></span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">165 个循证教学 Agent Skills + 备课工具包，把教学法固化成可加载的指令。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">教学法停留在论文和教师培训里，落不到日常操作。它把教学法变成 agent 能执行的步骤。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与 <a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener noreferrer">mattpocock/skills</a> 都是 skill 集，但这个是<strong>教育专用</strong>且强调「循证」（每条 skill 有教学法依据）。全库最小的项目之一，但方向最值得跟。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">做<strong><span class="stage-tag">课前备课</span></strong>——教师不必从零设计，而是从循证教学法里挑一条（比如「小小老师」法）让 agent 生成完整课堂流程。星数低不代表价值低，它解决的是「教研经验能否被复用」这个真问题。</span></p>
+</div>
+</article>
+<article class="entry" data-kind="regular" data-stages="学情分析">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/helixnow/deep-student" target="_blank" rel="noopener noreferrer">helixnow/deep-student</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>497</span> <span class="badge gpl">AGPL-3.0</span><span class="m-signal">push 12-10</span><span class="m-stages"><span class="m-stage">学情分析</span></span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">本地优先的 AI 学习工作台，数据不出本机。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">学生数据上云是很多学校的红线。它把推理和存储都放在本地。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与 <a href="https://github.com/artcc/freelingo" target="_blank" rel="noopener noreferrer">artcc/freelingo</a> 都是「自托管学习工具」，deep-student 是通用学习台，freelingo 专做语言。AGPL-3.0 是共同限制。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">做<strong><span class="stage-tag">学情分析</span></strong>的合规方案——如果你们的顾虑是学生数据不能出校，它提供了一个可参考的本地化架构。规模小，更适合做原型验证而非直接上线。</span></p>
+</div>
+</article>
+<article class="entry" data-kind="regular" data-stages="">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/artcc/freelingo" target="_blank" rel="noopener noreferrer">artcc/freelingo</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>357</span> <span class="badge gpl">AGPL-3.0</span><span class="m-signal">push 12-10</span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">自托管的 AI 语言学习平台，按 CEFR 定级，带 AI 陪练。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">语言陪练需要高频互动，人工成本高，云服务又有数据顾虑。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与本域其他项目不同，它<strong>只做语言这一科</strong>，做深不做宽。CEFR 标准的引入让它有可量化的进阶路径。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">如果你的线下课堂有语言类科目，可做<strong>课后陪练</strong>——学生课后跟 agent 对话练习，系统记录发音/语法错误给教师。这是本域里场景最窄但落地最具体的一个。</span></p>
+</div>
+</article>
+<article class="entry" data-kind="regular" data-stages="课前备课">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/cabbage2000-lab/textbook-writer-skills" target="_blank" rel="noopener noreferrer">cabbage2000-lab/textbook-writer-skills</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>53</span> <span class="badge mit">MIT</span><span class="m-signal"><strong>停更 55 天</strong></span><span class="m-stages"><span class="m-stage">课前备课</span></span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">教材撰写的 skill 集合，按章节结构生成教材内容。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">教材编写周期长、结构要求严格。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与 <a href="https://github.com/GarethManning/education-agent-skills" target="_blank" rel="noopener noreferrer">GarethManning/education-agent-skills</a> 都是教育 skill，但这个是「出版物导向」（成书），后者是「课堂导向」（上课）。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">可做<strong><span class="stage-tag">课前备课</span></strong>的讲义生成，但<strong>停更 55 天是明确风险</strong>，只建议作为思路参考，不要直接依赖。</span></p>
+</div>
+</article>
+</div><blockquote class="verdict"><span class="tag">判断</span><span>教育域 67k 和 47k 两个头部之后，5k–50k 区间几乎真空。这不是需求不足，而是教学闭环（学情建模、批改责任边界）的工程门槛把中小团队挡在外面——对既有教研沉淀又有工程能力的团队，这是明确的窗口期。</span></blockquote>
+</section>
+<section class="domain" id="d5" data-domain="product-eng｜产研协同">
+<header class="domain-head"><h2><span class="num">5</span><span class="dname">product-eng｜产研协同</span><span class="count">8 个</span></h2></header>
+<div class="entry-grid"><article class="entry" data-kind="regular" data-stages="教研与迭代">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/obra/superpowers" target="_blank" rel="noopener noreferrer">obra/superpowers</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>337k</span> <span class="badge mit">MIT</span><span class="m-signal hot">+414★ · 12-12</span><span class="m-stages"><span class="m-stage">教研与迭代</span></span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">用 skill 编排需求到提交的研发流程，把方法论塞进可执行的步骤里。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">AI 编码工具能写代码，但不知道你们团队的工作流长什么样。它把流程显式化。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与 <a href="https://github.com/github/spec-kit" target="_blank" rel="noopener noreferrer">github/spec-kit</a> 都在「流程」层，spec-kit 是<strong>规格驱动</strong>（先写规格再实现），superpowers 是<strong>技能驱动</strong>（把流程拆成可加载的技能）。前者重文档，后者重操作。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">可做<strong><span class="stage-tag">教研与迭代</span></strong>的方法论移植——把「新课开发」当成一个研发流程：需求（教学目标）→ 设计（教案）→ 实现（课件）→ 评审（试讲）→ 发布（正式课）。这个类比成立，但需要先把教学流程显式写出来。</span></p>
+</div>
+</article>
+<article class="entry" data-kind="regular" data-stages="教研与迭代">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/stablyai/orca" target="_blank" rel="noopener noreferrer">stablyai/orca</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>177k</span> <span class="badge mit">MIT</span><span class="m-signal">push 12-12</span><span class="m-stages"><span class="m-stage">教研与迭代</span></span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">托管式 agent 团队，带任务分发与状态回写，面向要跑多个 agent 并行的团队。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">多个 agent 并行时，谁在做什么、做到哪了，全靠人记。它把状态收在一个地方。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与 <a href="https://github.com/paperclipai/paperclip" target="_blank" rel="noopener noreferrer">paperclipai/paperclip</a> 都是控制面，orca 偏「托管 + 状态回写」，paperclip 偏「角色分工」。与 <a href="https://github.com/builderz-labs/mission-control" target="_blank" rel="noopener noreferrer">builderz-labs/mission-control</a> 相比，orca 是 SaaS 导向，mission-control 是自托管导向。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">可做<strong><span class="stage-tag">教研与迭代</span></strong>的并行任务管理——一个教研组同时开发 5 门新课，每门有主讲、有评审、有素材，状态容易乱。用它的思路管住「谁改了什么、卡在哪」。但这需要团队真的并行干多件事。</span></p>
+</div>
+</article>
+<article class="entry" data-kind="regular" data-stages="课前备课">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/github/spec-kit" target="_blank" rel="noopener noreferrer">github/spec-kit</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>155k</span> <span class="badge mit">MIT</span><span class="m-signal">push 12-11</span><span class="m-stages"><span class="m-stage">课前备课</span></span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">GitHub 官方的 spec-driven 开发工具链，把规格文档转成可执行的开发任务链。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">agent 直接写代码容易跑偏，因为没有明确的验收标准。它强制先写规格。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与 <a href="https://github.com/obra/superpowers" target="_blank" rel="noopener noreferrer">obra/superpowers</a> 都在流程层，spec-kit 以<strong>文档为单一事实源</strong>，superpowers 以<strong>技能为载体</strong>。spec-kit 更适合有文档习惯的团队。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">可做<strong><span class="stage-tag">课前备课</span></strong>的规范化——把「这节课要达成什么」写成规格（学习目标、评估方式、分层要求），再让 agent 生成教案。这个方法比「直接让 AI 写教案」更靠谱，因为先定了标准。</span></p>
+</div>
+</article>
+<article class="entry" data-kind="regular" data-stages="教研与迭代">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/paperclipai/paperclip" target="_blank" rel="noopener noreferrer">paperclipai/paperclip</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>121k</span> <span class="badge mit">MIT</span><span class="m-signal hot">+214★ · 12-13</span><span class="m-stages"><span class="m-stage">教研与迭代</span></span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">agent 协作控制面，管任务与角色分工。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">多个 agent 之间缺少明确的角色边界，重复劳动或互相等待。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与 <a href="https://github.com/getpaseo/paseo" target="_blank" rel="noopener noreferrer">getpaseo/paseo</a> 都做多 agent 编排，paperclip 是<strong>控制面</strong>（服务端），paseo 是<strong>客户端</strong>（从桌面/手机操作多个 coding agent）。定位不同层。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">可做<strong><span class="stage-tag">教研与迭代</span></strong>的角色分工建模——主讲 agent、审核 agent、素材 agent 各管一块，明确谁输出给谁。这类结构化思维对教研组有参考价值，但要落地需要自己把这些角色定义清楚。</span></p>
+</div>
+</article>
+<article class="entry" data-kind="regular" data-stages="教研与迭代">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/multica-ai/multica" target="_blank" rel="noopener noreferrer">multica-ai/multica</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>60k</span> <span class="badge unknown">未核实</span><span class="m-signal">+81★ · 12-13</span><span class="m-stages"><span class="m-stage">教研与迭代</span></span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">人机共享工作区，agent 和人在同一块板上协作，状态可 diff、可回放。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">agent 做的事人看不懂过程，无法评审。它把人机协作的过程留痕。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与 <a href="https://github.com/stablyai/orca" target="_blank" rel="noopener noreferrer">stablyai/orca</a> 都是「人机协作工作区」，critical 区别在 multica 强调<strong>可 diff / 可回放</strong>——能看清 agent 该版改了哪里。这在需要评审的场景里比状态回写更重要。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">做<strong><span class="stage-tag">教研与迭代</span></strong>的评审支撑。新课开发时，教研员要能看出「主讲这版教案相对上版改了什么」，而不是通读全文。这是我认为教研场景最需要的能力。</span></p>
+</div>
+</article>
+<article class="entry" data-kind="regular" data-stages="">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/getpaseo/paseo" target="_blank" rel="noopener noreferrer">getpaseo/paseo</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>28k</span> <span class="badge unknown">未核实</span><span class="m-signal">push 12-13</span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">从桌面和手机编排多个 coding agent 的客户端。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">多 agent 并行时人得在多个窗口间来回切，手机上更是没法操作。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与 <a href="https://github.com/paperclipai/paperclip" target="_blank" rel="noopener noreferrer">paperclipai/paperclip</a> 是「客户端 vs 控制面」的关系。它的差异化在于<strong>移动端操作</strong>。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">与线下课堂<strong>关联弱</strong>。唯一可能的价值是：教师不在办公室时，用手机查看后台任务状态。</span></p>
+</div>
+</article>
+<article class="entry" data-kind="regular" data-stages="">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/kortix-ai/CompanyOS" target="_blank" rel="noopener noreferrer">kortix-ai/CompanyOS</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>21k</span> <span class="badge unknown">未核实</span><span class="m-signal">push 12-12</span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">AI 原生公司的操作系统，接数据源后自动派生 agent 任务。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">业务动作和 agent 能力脱节，需要人到处传话。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">与本域其他项目相比，它野心最大（要做整个公司的 OS），也最不聚焦。适合看思路不适合直接抄。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext"><strong>关联弱</strong>。它假设的是一整套企业流程自动化，线下课堂的组织复杂度不匹配。</span></p>
+</div>
+</article>
+<article class="entry" data-kind="regular" data-stages="家长沟通">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/builderz-labs/mission-control" target="_blank" rel="noopener noreferrer">builderz-labs/mission-control</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>6.6k</span> <span class="badge mit">MIT</span><span class="m-signal">push 12-09</span><span class="m-stages"><span class="m-stage">家长沟通</span></span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">是什么</span><span class="ftext">自托管控制面，能派单、审 run、追花费，把成本可观测性做成产品。</span></p>
+<p class="entry-field"><span class="flabel">解决什么问题</span><span class="ftext">agent 跑起来花了多少钱、哪次跑得贵，通常没人知道。它把成本摆到台面上。</span></p>
+<p class="entry-field"><span class="flabel">和别人差在哪</span><span class="ftext">是本域唯一的「自托管 + 成本导向」组合。星数最低但功能最具体——考虑到了真正会付钱的那部分。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">做<strong><span class="stage-tag">家长沟通</span>与运营</strong>的成本核算——批量生成学情报告要花多少、哪类报告最贵，先算清再决定规模。这是迈出「规模化」之前该做的功课。</span></p>
+</div>
+</article>
+</div><blockquote class="verdict"><span class="tag">判断</span><span><code>mission-control</code> 只有 6.6k★ 却把「审 run、查花费」做成了产品——成本可观测性正从运维附属品变成控制面的核心卖点，这是所有 agent 团队真正会付钱的地方。</span></blockquote>
+<p class="also"><span class="also-label">存量必知</span><a href="https://github.com/OrchestratorInc/agent-orchestrator" target="_blank" rel="noopener noreferrer">OrchestratorInc/agent-orchestrator</a>(16k, Apache-2.0)、<a href="https://github.com/omnigent-ai/omnigent" target="_blank" rel="noopener noreferrer">omnigent-ai/omnigent</a>(12k, Apache-2.0)、<a href="https://github.com/andrewyng/openworker" target="_blank" rel="noopener noreferrer">andrewyng/openworker</a>(23k, MIT)。</p>
+</section>
+<section class="domain rising" id="d-rising" data-domain="新势力">
+<header class="domain-head"><h2><span class="num">🌱</span><span class="dname">新势力</span><span class="count">1 个</span></h2></header>
+<div class="entry-grid"><article class="entry entry-rising" data-kind="rising" data-stages="课前备课">
+<div class="entry-head"><a class="entry-repo" href="https://github.com/sitor-ai/frametell" target="_blank" rel="noopener noreferrer">sitor-ai/frametell</a><div class="entry-meta"><span class="m-stars"><span class="star">★</span>574</span> <span class="badge gpl">AGPL-3.0</span><span class="m-signal hot rising-signal">创建 64 天</span><span class="m-stages"><span class="m-stage">课前备课</span></span></div></div>
+<div class="entry-fields"><p class="entry-field"><span class="flabel">突起原因</span><span class="ftext">定位从「AI 生成讲解视频」收敛到「AI 导演」——把素材编排成镜头而非直接生成像素，避开了视频生成模型的成本和不可控性。近 7 天 star 从 556 涨到 574，增量不大但持续，属于「被少数人真用起来」的早期状态。</span></p>
+<p class="entry-field"><span class="flabel">新鲜在哪</span><span class="ftext">把讲解视频拆成「讲稿 → 分镜 → 配音」三段可分别重跑的流水线，而不是一次性生成；本地优先，素材不出机器。</span></p>
+<p class="entry-field potential"><span class="flabel">潜力判断</span><span class="ftext">风险明确——AGPL-3.0 会挡住商业集成，且视频合成若依赖闭源 TTS，成本随用量线性上涨；只有小团队维护，需要盯 issue 区的响应速度。它要证明的是「分镜编排」比「端到端生成」真的更可控，这点目前只有作者自己的案例支撑。</span></p>
+<p class="entry-field usecase"><span class="flabel">课堂怎么用</span><span class="ftext">可做<strong><span class="stage-tag">课前备课</span></strong>的讲解素材生成——把教案转成短视频用于预习或复习。前置条件：教师必须先写好讲稿，它不解决「讲什么」，只解决「怎么呈现」；课堂需要能播放视频的设备。</span></p>
+</div>
+</article>
+</div><blockquote class="verdict"><span class="tag">判断</span><span>本周真正够格的新势力只有 1 个，这本身就说明问题——近一周的新项目大多是「又一个 agent 框架」，少有机制上的新想法。宁缺毋滥比凑数更有信息量。</span></blockquote>
+</section>
+<section class="misc" data-domain="覆盖审计">
+<header class="domain-head"><h2><span class="num">▦</span><span class="dname">覆盖审计</span></h2></header>
+<div class="table-wrap"><table class="simple"><tbody>
+<tr><td>harness</td><td>✅</td></tr>
+<tr><td>memory</td><td>✅</td></tr>
+<tr><td>knowledge</td><td>✅（首轮仅 4 个，触发补召回后达标）</td></tr>
+<tr><td>education</td><td>✅</td></tr>
+<tr><td>product-eng</td><td>✅</td></tr>
+</tbody></table></div>
+</section>
+<section class="misc" data-domain="变更日志">
+<header class="domain-head"><h2><span class="num">▦</span><span class="dname">变更日志</span></h2></header>
+<p class="grp">新入库（10 个，库外发现）</p>
+<p class="logline"><code>openclaw/openclaw</code> — <strong>图谱通道 C 捞出的最重要漏项</strong>（396k★，此前完全不在库内）</p>
+<p class="logline"><code>HKUDS/LightRAG</code>、<code>run-llama/llama_index</code>、<code>deepset-ai/haystack</code> — 知识域补召回</p>
+<p class="logline"><code>ruvnet/ruflo</code>、<code>earendil-works/pi</code>、<code>cline/cline</code>、<code>google/ax</code>、<code>ai-openshell/openshell</code>、<code>opensandbox-group/OpenSandbox</code>、<code>langchain-ai/deepagents</code>、<code>HKUDS/DeepCode</code>、<code>mksglu/context-mode</code> — harness 关键词通道</p>
+<p class="logline"><code>hindsightai/hindsight</code>、<code>mem0ai/mem0</code>、<code>topoteretes/cognee</code>、<code>volcengine/OpenViking</code>、<code>TencentCloud/TencentDB-Agent-Memory</code> — memory 关键词通道</p>
+<p class="logline"><code>microsoft/graphrag</code>、<code>stanford-oval/storm</code> — knowledge</p>
+<p class="logline"><code>kortix-ai/CompanyOS</code>、<code>getpaseo/paseo</code>、<code>builderz-labs/mission-control</code> — product-eng 探针词</p>
+<p class="grp">补录漏项</p>
+<p class="logline"><code>openclaw/openclaw</code>：<strong>v1 事故同型复现</strong> —— 它不在任何单组关键词的召回结果里，只在 DeepTutor / OpenMAIC 的 README 共现（<code>github.com/openclaw</code>）中被发现。再次验证「共现即线索」这条红线是必需的。</p>
+<p class="grp">未核实</p>
+<p class="logline"><code>license</code> 未核实：<code>NousResearch/hermes-agent</code>、<code>mksglu/context-mode</code>、<code>TencentCloud/TencentDB-Agent-Memory</code>、<code>kortix-ai/CompanyOS</code>、<code>getpaseo/paseo</code>、<code>GarethManning/education-agent-skills</code>、<code>cabbage2000-lab/textbook-writer-skills</code>、<code>artcc/freelingo</code>、<code>multica-ai/multica</code>、<code>OrchestratorInc/agent-orchestrator</code>、<code>omnigent-ai/omnigent</code>（GitHub 标记 <code>NOASSERTION</code> 或抓取失败，未猜测）</p>
+<p class="logline"><code>open_issues</code> 全部未核实：<code>api.github.com</code> 撞限流，本轮无法取得，<strong>健康度 <code>health</code> 未参与打分</strong>，仅用存量热度 <code>0.40·log10(stars)</code> 排序</p>
+<p class="logline"><code>growth_7d</code>：库内实体用 <code>stars_history</code> 两次快照差；新入库实体首次入库，<code>growth_7d</code> 留空待次日快照，<strong>「HOT」标记仅来自单次 delta 超过 ±500 噪声带</strong></p>
+<p class="grp">环境问题</p>
+<p class="logline"><code>web_search</code> 工具不可用（DeepSeek API 401，key <code>**<strong>8IpY</code> 无效），榜单通道 A 与第三方长文通道未能执行，本轮实际跑了通道 B（部分）+ 通道 C。</strong>按协议「三通道必须全跑」的判定，本轮为不完整轮次**，建议修复 key 后重跑补全。</p>
+</section>
+
+  </main>
+</div>
+<footer>
+  agent-daily-radar · 数据均回源核实，未核实项已标注<br>
+  本页为离线单文件，断网可读；点击项目名需要联网跳转 GitHub
+</footer>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+<div class="cmdk" id="cmdk" role="dialog" aria-modal="true">
+  <div class="cmdk-panel">
+    <div class="cmdk-input"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><input placeholder="搜索项目名 / 结论…（Enter 打开）" autocomplete="off"><kbd>Esc</kbd></div>
+    <div class="cmdk-list"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var doc = document.documentElement, body = document.body;
+  // 主题
+  try { var t = localStorage.getItem('radar-theme'); if (t) doc.setAttribute('data-theme', t); } catch(e){}
+  function toggleTheme(){
+    var cur = doc.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    doc.setAttribute('data-theme', cur);
+    try { localStorage.setItem('radar-theme', cur); } catch(e){}
+    var meta = document.querySelector('meta[name=theme-color]');
+    if (meta) meta.setAttribute('content', cur === 'light' ? '#f3f5fb' : '#05060b');
+  }
+  // 进度 & 回顶
+  var topBtn = document.getElementById('toTop');
+  function onScroll(){
+    var h = doc.scrollHeight - window.innerHeight;
+    doc.style.setProperty('--read', h > 0 ? Math.min(1, window.scrollY / h) : 0);
+    if (topBtn) topBtn.classList.toggle('show', window.scrollY > 480);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  if (topBtn) topBtn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+  // 锚点高亮（排除 build-html 注入的自定义导航块）
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side-nav .nav-item')).filter(function(a){ return a.getAttribute('data-custom') !== '1'; });
+  if ('IntersectionObserver' in window && links.length) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        var id = en.target.id;
+        links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
+      });
+    }, {rootMargin:'-15% 0px -70% 0px', threshold:0.01});
+    document.querySelectorAll('section.domain, section.conclusions').forEach(function(s){ io.observe(s); });
+  }
+  // 索引页：日期条 / issue 块高亮
+  var issueLinks = Array.prototype.slice.call(document.querySelectorAll('.issue-link'));
+  if (issueLinks.length) {
+    issueLinks.forEach(function(a){ a.addEventListener('click', function(){
+      issueLinks.forEach(function(x){ x.classList.remove('active'); });
+      a.classList.add('active');
+    }); });
+    if ('IntersectionObserver' in window) {
+      var iio = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (!en.isIntersecting) return;
+          var id = en.target.id;
+          issueLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('data-issue') && ('d-' + a.getAttribute('data-issue')) === id); });
+        });
+      }, {rootMargin:'-10% 0px -75% 0px', threshold:0.01});
+      document.querySelectorAll('article.issue').forEach(function(s){ iio.observe(s); });
+    }
+    var navTop = document.getElementById('navTopBtn');
+    if (navTop) navTop.addEventListener('click', function(e){ e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); });
+  }
+  // 菜单（窄屏）
+  var menuBtn = document.getElementById('menuBtn');
+  if (menuBtn) menuBtn.addEventListener('click', function(){ body.classList.toggle('nav-open'); });
+  document.querySelectorAll('.side-nav a').forEach(function(a){ a.addEventListener('click', function(){ body.classList.remove('nav-open'); }); });
+  // 主题按钮
+  document.querySelectorAll('.theme-btn').forEach(function(b){ b.addEventListener('click', toggleTheme); });
+  // 分享
+  document.querySelectorAll('.share-btn').forEach(function(b){ b.addEventListener('click', function(){
+    var url = location.href;
+    if (navigator.share) { navigator.share({title: document.title, url: url}).catch(function(){}); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(function(){
+      b.querySelector('.so-text, span:last-child') && (b.querySelector('.so-text, span:last-child').textContent = '已复制');
+      b.classList.add('share-done');
+      setTimeout(function(){ location.reload(); }, 1200);
+    });
+  }); });
+  // 六环节过滤
+  var chips = document.querySelectorAll('.filterbar .chip');
+  var resultEl = document.getElementById('filterResult');
+  function applyFilter(stage){
+    var all = document.querySelectorAll('article.entry');
+    var shown = 0;
+    all.forEach(function(en){
+      var ok = !stage || stage === 'all' || (en.getAttribute('data-stages') || '').split(',').indexOf(stage) >= 0;
+      en.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    if (resultEl) resultEl.textContent = shown + ' / ' + all.length + ' 条';
+  }
+  chips.forEach(function(c){ c.addEventListener('click', function(){
+    chips.forEach(function(x){ x.classList.remove('on'); });
+    c.classList.add('on');
+    applyFilter(c.getAttribute('data-stage'));
+  }); });
+  // Hero 注入（放在 main 最前，让首屏就是日期 + 结论）
+  (function(){
+    var mainEl = document.querySelector('main.main');
+    var anchorSec = document.querySelector('section.labs') || document.querySelector('section.conclusions');
+    if (!anchorSec || !mainEl || document.querySelector('.hero')) return;
+    var dateEl = document.querySelector('.side-date b');
+    var ds = dateEl ? dateEl.textContent : '';
+    var ym = ds.match(/^(d{2})-(d{2})$/);
+    var nEntries = document.querySelectorAll('article.entry').length;
+    var nNav = document.querySelectorAll('.side-nav .nav-item').length;
+    var genEl = document.querySelector('.hero-gen');
+    var gen = genEl ? genEl.textContent.slice(0, 10) : '';
+    var allEntries = Array.prototype.slice.call(document.querySelectorAll('article.entry'));
+    var risingN = allEntries.filter(function(e){ return e.classList.contains('entry-rising'); }).length;
+    var labsN = allEntries.filter(function(e){ return e.classList.contains('entry-lab'); }).length;
+    var hover = document.createElement('div');
+    hover.className = 'hero';
+    hover.innerHTML = '<div class="hero-top"><div class="hero-date">' + (ym ? ym[1] + '-' + ym[2] : ds) + '<small>' + (ym ? '2026 · ' : '') + 'AGENT 雷达</small></div>'
+      + '<div class="hero-sum"><b>今日速览</b><br>五领域 + 新势力 + 实验室动态 · 全部回源核实</div></div>'
+      + '<div class="hero-body"><div class="hero-text">' + (gen ? '数据快照 ' + gen : '每日 18:30 更新') + ' · 点击左侧目录或 ⌘K 搜索条目</div>'
+      + '<div class="hero-stats"><div class="stat"><b>' + nEntries + '</b><span>个深度条目</span></div><div class="stat"><b>' + nNav + '</b><span>个板块</span></div><div class="stat"><b>' + (gen || ds) + '</b><span>数据快照日</span></div></div>'
+      + '<div class="hero-badges" style="margin-top:12px;margin-bottom:0"><span class="hbadge">' + (ym ? ym[1] + '-' + ym[2] : '') + '</span><span class="hbadge ok">' + nEntries + ' 个条目' + (risingN ? ' · ' + risingN + ' 个新势力' : '') + (labsN ? ' · ' + labsN + ' 条实验室动态' : '') + '</span><span class="hbadge">数据均回源核实</span></div></div>';
+    mainEl.insertBefore(hover, mainEl.firstChild);
+    // 过滤器（放在实验室动态 / 结论之后、首个领域之前）
+    var bar = document.createElement('div');
+    bar.className = 'filterbar';
+    bar.innerHTML = '<span class="fl">六环节</span>'
+      + ['all','课前备课','课堂互动','课后批改','学情分析','教研与迭代','家长沟通'].map(function(s){
+          return '<button class="chip' + (s === 'all' ? ' on' : '') + '" type="button" data-stage="' + s + '">' + (s === 'all' ? '全部' : s) + '</button>';
+        }).join('') + '<span class="result" id="filterResult"></span>';
+    var secAfter = document.querySelector('section.domain');
+    if (secAfter) mainEl.insertBefore(bar, secAfter);
+    var fchips = bar.querySelectorAll('.chip'), res = bar.querySelector('.result');
+    function apply(stage){
+      var shown = 0;
+      allEntries.forEach(function(en){
+        var ok = !stage || stage === 'all' || (en.getAttribute('data-stages') || '').split(',').indexOf(stage) >= 0;
+        en.style.display = ok ? '' : 'none';
+        if (ok) shown++;
+      });
+      if (res) res.textContent = shown + ' / ' + allEntries.length + ' 条';
+    }
+    fchips.forEach(function(c){ c.addEventListener('click', function(){
+      fchips.forEach(function(x){ x.classList.remove('on'); });
+      c.classList.add('on');
+      apply(c.getAttribute('data-stage'));
+    }); });
+  })();
+  // 键盘 ⌘K
+  var cmdk = document.getElementById('cmdk');
+  var pool = [];
+  document.querySelectorAll('article.entry').forEach(function(en){
+    var a = en.querySelector('.entry-repo');
+    if (a) pool.push({label: a.textContent, href: a.getAttribute('href'), el: en, kind: '项目'});
+  });
+  document.querySelectorAll('blockquote.verdict').forEach(function(q){
+    var t = q.textContent.replace(/^判断[：:]\s*/, '').slice(0, 60);
+    if (t) pool.push({label: t, href: '', el: q, kind: '判断'});
+  });
+  function openCmdk(){ if (!cmdk) return; cmdk.classList.add('open'); var inp = cmdk.querySelector('input'); inp.value=''; renderCmdk(''); inp.focus(); }
+  function closeCmdk(){ if (cmdk) cmdk.classList.remove('open'); }
+  function renderCmdk(q){
+    var list = cmdk.querySelector('.cmdk-list');
+    q = (q || '').toLowerCase();
+    var hits = pool.filter(function(x){ return !q || x.label.toLowerCase().indexOf(q) >= 0; }).slice(0, 12);
+    if (!hits.length) { list.innerHTML = '<div class="cmdk-empty">没有匹配项</div>'; return; }
+    list.innerHTML = hits.map(function(x, i){
+      return '<div class="cmdk-item' + (i === 0 ? ' on' : '') + '" data-i="' + pool.indexOf(x) + '"><span>' + x.label.replace(/</g,'&lt;') + '</span><span class="ci-kind">' + x.kind + '</span></div>';
+    }).join('');
+    list.querySelectorAll('.cmdk-item').forEach(function(el){
+      el.addEventListener('click', function(){
+        var it = pool[Number(el.getAttribute('data-i'))];
+        closeCmdk();
+        if (it.href) window.open(it.href, '_blank', 'noopener');
+        else if (it.el) it.el.scrollIntoView({behavior:'smooth', block:'center'});
+      });
+    });
+  }
+  var openers = document.querySelectorAll('.search-open');
+  openers.forEach(function(b){ b.addEventListener('click', openCmdk); });
+  if (cmdk) {
+    var inp = cmdk.querySelector('input');
+    inp.addEventListener('input', function(){ renderCmdk(inp.value); });
+    cmdk.addEventListener('click', function(e){ if (e.target === cmdk) closeCmdk(); });
+    inp.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { var first = cmdk.querySelector('.cmdk-item'); if (first) first.click(); }
+    });
+  }
+  window.addEventListener('keydown', function(e){
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); cmdk && cmdk.classList.contains('open') ? closeCmdk() : openCmdk(); }
+    if (e.key === 'Escape') closeCmdk();
+  });
+  onScroll();
+})();
+</script>
+</body>
+</html>

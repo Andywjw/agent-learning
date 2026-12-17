@@ -1,8 +1,8 @@
 {
   "meta": {
     "schema_version": 2,
-    "updated_at": "2026-12-12",
-    "updated_by": "agent-daily-radar v2 初始化",
+    "updated_at": "2026-12-17",
+    "updated_by": "agent-daily-radar 手动执行 2026-12-17",
     "verified_via": [
       "ungh.cc",
       "api.github.com"
@@ -22,19 +22,27 @@
       "domain": "product-eng",
       "subdomain": "managed-agents-platform",
       "tier": 1,
-      "stars": 60182,
-      "forks": 7903,
+      "stars": 60646,
+      "forks": 7972,
       "license": "Multica License (Apache-2.0 + additional terms)",
       "created": "2026-01-13",
-      "pushed": "2026-12-12",
+      "pushed": "2026-12-16",
       "open_issues": null,
       "growth_7d": null,
-      "verified_at": "2026-12-12",
+      "verified_at": "2026-12-17",
       "note": "人机团队工作区：运行时注册（本地 Mac/服务器→workspace）+ 智能体角色 + Agent Team；shared board；可自托管；独立 issue 工作区做上下文隔离。v1 漏检项目，强制入库。",
       "stars_history": [
         {
           "date": "2026-12-12",
           "stars": 60182
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 60527
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 60646
         }
       ]
     },
@@ -43,19 +51,27 @@
       "domain": "product-eng",
       "subdomain": "control-plane",
       "tier": 1,
-      "stars": 176547,
-      "forks": 11360,
+      "stars": 190570,
+      "forks": 12295,
       "license": "MIT",
       "created": "2026-03-17",
-      "pushed": "2026-12-12",
-      "open_issues": 12451,
+      "pushed": "2026-12-17",
+      "open_issues": 13518,
       "growth_7d": null,
-      "verified_at": "2026-12-12",
+      "verified_at": "2026-12-17",
       "note": "多 CLI agent 舰队；每 agent 独立 git worktree；diff 批注回灌 PR owner；手机端。issue/star≈7%，维护承压。",
       "stars_history": [
         {
           "date": "2026-12-12",
           "stars": 176547
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 184447
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 190570
         }
       ]
     },
@@ -64,19 +80,27 @@
       "domain": "product-eng",
       "subdomain": "control-plane",
       "tier": 1,
-      "stars": 121204,
-      "forks": 20241,
+      "stars": 122347,
+      "forks": 20444,
       "license": "MIT",
       "created": "2026-03-02",
-      "pushed": "2026-12-12",
-      "open_issues": 6621,
+      "pushed": "2026-12-16",
+      "open_issues": 6733,
       "growth_7d": null,
-      "verified_at": "2026-12-12",
+      "verified_at": "2026-12-17",
       "note": "票单驱动 + 组织架构/预算/审批门禁；agent 心跳认领工单。",
       "stars_history": [
         {
           "date": "2026-12-12",
           "stars": 121204
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 122078
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 122347
         }
       ]
     },
@@ -85,19 +109,27 @@
       "domain": "product-eng",
       "subdomain": "spec-layer",
       "tier": 1,
-      "stars": 155270,
-      "forks": 13934,
+      "stars": 155866,
+      "forks": 13989,
       "license": "MIT",
       "created": "2025-08-21",
-      "pushed": "2026-12-11",
+      "pushed": "2026-12-16",
       "open_issues": 273,
       "growth_7d": null,
-      "verified_at": "2026-12-12",
+      "verified_at": "2026-12-17",
       "note": "spec→plan→tasks→implement，文件即交接契约；15.5万星仅273 issue，维护质量最好。",
       "stars_history": [
         {
           "date": "2026-12-12",
           "stars": 155270
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 155670
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 155866
         }
       ]
     },
@@ -106,19 +138,27 @@
       "domain": "product-eng",
       "subdomain": "methodology-skills",
       "tier": 1,
-      "stars": 336606,
-      "forks": 30042,
+      "stars": 339081,
+      "forks": 30252,
       "license": "MIT",
       "created": "2025-10-09",
-      "pushed": "2026-12-12",
+      "pushed": "2026-12-15",
       "open_issues": 235,
       "growth_7d": null,
-      "verified_at": "2026-12-12",
+      "verified_at": "2026-12-17",
       "note": "把多 agent SDLC 方法论做成可安装 skills；subagent-driven-development。",
       "stars_history": [
         {
           "date": "2026-12-12",
           "stars": 336606
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 338301
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 339081
         }
       ]
     },
@@ -127,19 +167,27 @@
       "domain": "product-eng",
       "subdomain": "control-plane",
       "tier": 2,
-      "stars": 15768,
-      "forks": 2154,
+      "stars": 15924,
+      "forks": 2168,
       "license": "Apache-2.0",
       "created": "2026-02-13",
-      "pushed": "2026-12-11",
+      "pushed": "2026-12-16",
       "open_issues": 1863,
       "growth_7d": null,
-      "verified_at": "2026-12-12",
+      "verified_at": "2026-12-17",
       "note": "orchestrator 拆活 → worker 各占 worktree；CI 失败/评审意见/冲突路由回 PR owner。",
       "stars_history": [
         {
           "date": "2026-12-12",
           "stars": 15768
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 15874
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 15924
         }
       ]
     },
@@ -148,19 +196,27 @@
       "domain": "product-eng",
       "subdomain": "meta-harness",
       "tier": 2,
-      "stars": 11761,
-      "forks": 2004,
+      "stars": 11816,
+      "forks": 2016,
       "license": "Apache-2.0",
       "created": "2026-06-11",
-      "pushed": "2026-12-12",
+      "pushed": "2026-12-16",
       "open_issues": 2763,
       "growth_7d": null,
-      "verified_at": "2026-12-12",
+      "verified_at": "2026-12-17",
       "note": "坐在 Claude Code/Codex/Cursor 之上的元 harness；策略与沙箱在 agent 之外强制。issue 负担偏高。",
       "stars_history": [
         {
           "date": "2026-12-12",
           "stars": 11761
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 11805
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 11816
         }
       ]
     },
@@ -169,19 +225,27 @@
       "domain": "product-eng",
       "subdomain": "ai-coworker",
       "tier": 2,
-      "stars": 23233,
-      "forks": 3439,
+      "stars": 23667,
+      "forks": 3396,
       "license": "MIT",
       "created": "2026-07-20",
-      "pushed": "2026-12-12",
+      "pushed": "2026-12-16",
       "open_issues": 498,
       "growth_7d": null,
-      "verified_at": "2026-12-12",
+      "verified_at": "2026-12-17",
       "note": "按职能分岗的 AI 同事（Security / Cloud Posture / Dependency Audit）+ harness SDK + approvals。",
       "stars_history": [
         {
           "date": "2026-12-12",
           "stars": 23233
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 23609
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 23667
         }
       ]
     },
@@ -190,19 +254,27 @@
       "domain": "education",
       "subdomain": "tutoring",
       "tier": 1,
-      "stars": 66943,
-      "forks": 8062,
+      "stars": 67845,
+      "forks": 8199,
       "license": "Apache-2.0",
       "created": "2025-12-28",
-      "pushed": "2026-12-11",
+      "pushed": "2026-12-16",
       "open_issues": 360,
       "growth_7d": 1166,
-      "verified_at": "2026-12-12",
+      "verified_at": "2026-12-17",
       "note": "L1/L2/L3 三层记忆 + Mastery Path 掌握度门槛 + 多套 RAG + EduHub 技能市场；CLI 可被别的 agent 驱动。arXiv:2604.26962。",
       "stars_history": [
         {
           "date": "2026-12-12",
           "stars": 66943
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 67639
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 67845
         }
       ]
     },
@@ -211,19 +283,27 @@
       "domain": "education",
       "subdomain": "classroom",
       "tier": 1,
-      "stars": 46933,
-      "forks": 7175,
+      "stars": 47620,
+      "forks": 7307,
       "license": "MIT",
       "created": "2026-03-11",
-      "pushed": "2026-12-12",
+      "pushed": "2026-12-16",
       "open_issues": 65,
       "growth_7d": null,
-      "verified_at": "2026-12-12",
+      "verified_at": "2026-12-17",
       "note": "多智能体互动课堂：director loop + durable agent sessions + 24 教学 skill + DSL 校验的原子 patch。MIT 可商用。",
       "stars_history": [
         {
           "date": "2026-12-12",
           "stars": 46933
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 47495
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 47620
         }
       ]
     },
@@ -232,19 +312,27 @@
       "domain": "education",
       "subdomain": "skills",
       "tier": 2,
-      "stars": 1118,
-      "forks": 153,
+      "stars": 1155,
+      "forks": 156,
       "license": null,
       "created": "2026-03-01",
       "pushed": "2026-12-05",
       "open_issues": 3,
       "growth_7d": null,
-      "verified_at": "2026-12-12",
+      "verified_at": "2026-12-17",
       "note": "165 个教育 Agent Skills（课程设计/学习科学/智能导师）。license 为 NOASSERTION，商用前需确认。",
       "stars_history": [
         {
           "date": "2026-12-12",
           "stars": 1118
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 1150
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 1155
         }
       ]
     },
@@ -253,19 +341,27 @@
       "domain": "education",
       "subdomain": "content",
       "tier": 3,
-      "stars": 571,
+      "stars": 577,
       "forks": 117,
       "license": "AGPL-3.0",
       "created": "2026-10-10",
-      "pushed": "2026-12-09",
+      "pushed": "2026-12-12",
       "open_issues": null,
       "growth_7d": null,
-      "verified_at": "2026-12-12",
+      "verified_at": "2026-12-17",
       "note": "AI 导演 agent 生成讲解视频/微课。偏内容生产，非教学交互。",
       "stars_history": [
         {
           "date": "2026-12-12",
           "stars": 571
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 577
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 577
         }
       ]
     },
@@ -274,19 +370,27 @@
       "domain": "education",
       "subdomain": "study-workbench",
       "tier": 3,
-      "stars": 497,
-      "forks": 86,
+      "stars": 510,
+      "forks": 87,
       "license": "AGPL-3.0",
       "created": "2025-03-10",
       "pushed": "2026-12-10",
       "open_issues": null,
       "growth_7d": 11,
-      "verified_at": "2026-12-12",
+      "verified_at": "2026-12-17",
       "note": "本地优先：RAG + FSRS 间隔重复 + 闪卡/Anki 导出 + 思维导图。",
       "stars_history": [
         {
           "date": "2026-12-12",
           "stars": 497
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 510
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 510
         }
       ]
     },
@@ -295,19 +399,27 @@
       "domain": "education",
       "subdomain": "language",
       "tier": 3,
-      "stars": 357,
-      "forks": 93,
+      "stars": 379,
+      "forks": 94,
       "license": "AGPL-3.0",
       "created": "2026-04-30",
-      "pushed": "2026-12-10",
+      "pushed": "2026-12-16",
       "open_issues": null,
       "growth_7d": 21,
-      "verified_at": "2026-12-12",
+      "verified_at": "2026-12-17",
       "note": "自托管语言学习：CEFR 计划 + AI tutor + 语音对话 + SM-2。",
       "stars_history": [
         {
           "date": "2026-12-12",
           "stars": 357
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 373
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 379
         }
       ]
     },
@@ -316,19 +428,27 @@
       "domain": "education",
       "subdomain": "lms-tooling",
       "tier": 3,
-      "stars": 349,
+      "stars": 350,
       "forks": 117,
       "license": null,
       "created": "2025-02-28",
-      "pushed": "2026-12-12",
+      "pushed": "2026-12-15",
       "open_issues": null,
       "growth_7d": null,
-      "verified_at": "2026-12-12",
+      "verified_at": "2026-12-17",
       "note": "Canvas LMS 的 MCP server：102 工具 + 8 skill，覆盖作业/评分册/rubric。只做手脚不做教学法。",
       "stars_history": [
         {
           "date": "2026-12-12",
           "stars": 349
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 350
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 350
         }
       ]
     },
@@ -337,19 +457,27 @@
       "domain": "education",
       "subdomain": "curriculum-authoring",
       "tier": 3,
-      "stars": 53,
-      "forks": 12,
+      "stars": 59,
+      "forks": 13,
       "license": "MIT",
       "created": "2026-07-15",
-      "pushed": "2026-10-19",
+      "pushed": "2026-12-14",
       "open_issues": null,
       "growth_7d": null,
-      "verified_at": "2026-12-12",
+      "verified_at": "2026-12-17",
       "note": "UbD 逆向设计的教材生成 skill：教学定位→gate→章节树→逐章写作→审核。流程化程度高，社区热度低。",
       "stars_history": [
         {
           "date": "2026-12-12",
           "stars": 53
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 59
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 59
         }
       ]
     },
@@ -358,19 +486,27 @@
       "domain": "harness",
       "subdomain": "runtime",
       "tier": 1,
-      "stars": 270758,
-      "forks": 61875,
+      "stars": 273356,
+      "forks": 62647,
       "license": null,
       "created": "2025-07-22",
-      "pushed": "2026-12-12",
-      "open_issues": 55441,
+      "pushed": "2026-12-16",
+      "open_issues": 56521,
       "growth_7d": null,
-      "verified_at": "2026-12-12",
+      "verified_at": "2026-12-17",
       "note": "长记忆 + 自演化技能的个人 agent 运行时。NOASSERTION 许可 + 5.5万 issue，选型需谨慎。",
       "stars_history": [
         {
           "date": "2026-12-12",
           "stars": 270758
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 272518
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 273356
         }
       ]
     },
@@ -379,19 +515,27 @@
       "domain": "harness",
       "subdomain": "harness-perf",
       "tier": 1,
-      "stars": 321536,
-      "forks": 47053,
+      "stars": 323901,
+      "forks": 47375,
       "license": "MIT",
       "created": "2026-01-18",
-      "pushed": "2026-12-10",
+      "pushed": "2026-12-16",
       "open_issues": 312,
       "growth_7d": null,
-      "verified_at": "2026-12-12",
+      "verified_at": "2026-12-17",
       "note": "harness 性能优化系统：Skills / instincts / memory / security / research-first。",
       "stars_history": [
         {
           "date": "2026-12-12",
           "stars": 321536
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 323350
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 323901
         }
       ]
     },
@@ -400,19 +544,27 @@
       "domain": "harness",
       "subdomain": "skills",
       "tier": 1,
-      "stars": 345232,
-      "forks": 29338,
+      "stars": 349353,
+      "forks": 29674,
       "license": "MIT",
       "created": "2026-02-03",
-      "pushed": "2026-12-11",
+      "pushed": "2026-12-16",
       "open_issues": 231,
       "growth_7d": null,
-      "verified_at": "2026-12-12",
+      "verified_at": "2026-12-17",
       "note": "工程向 skills 合集，skills 分发生态的风向标。",
       "stars_history": [
         {
           "date": "2026-12-12",
           "stars": 345232
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 347996
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 349353
         }
       ]
     },
@@ -421,19 +573,27 @@
       "domain": "harness",
       "subdomain": "context",
       "tier": 1,
-      "stars": 37045,
-      "forks": 2500,
+      "stars": 41705,
+      "forks": 2770,
       "license": null,
       "created": "2026-02-23",
-      "pushed": "2026-12-12",
+      "pushed": "2026-12-16",
       "open_issues": 19,
       "growth_7d": 1273,
-      "verified_at": "2026-12-12",
+      "verified_at": "2026-12-17",
       "note": "工具输出不进上下文，落 SQLite FTS5 让 agent 主动检索；宣称省 99% 字节；兼容 10+ agent。仅 19 issue。",
       "stars_history": [
         {
           "date": "2026-12-12",
           "stars": 37045
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 40986
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 41705
         }
       ]
     },
@@ -442,19 +602,27 @@
       "domain": "memory",
       "subdomain": "compression",
       "tier": 1,
-      "stars": 81952,
-      "forks": 6485,
+      "stars": 82172,
+      "forks": 6515,
       "license": "Apache-2.0",
       "created": "2026-01-07",
-      "pushed": "2026-12-12",
+      "pushed": "2026-12-16",
       "open_issues": 363,
       "growth_7d": null,
-      "verified_at": "2026-12-12",
+      "verified_at": "2026-12-17",
       "note": "输入侧压缩：工具输出/日志/RAG 块进 LLM 前压缩，编码 -20%、JSON -60~95%；library + proxy + MCP server。",
       "stars_history": [
         {
           "date": "2026-12-12",
           "stars": 81952
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 82108
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 82172
         }
       ]
     },
@@ -463,19 +631,27 @@
       "domain": "memory",
       "subdomain": "persistent-session",
       "tier": 1,
-      "stars": 122624,
-      "forks": 10722,
+      "stars": 123124,
+      "forks": 10805,
       "license": "Apache-2.0",
       "created": "2025-08-31",
-      "pushed": "2026-12-12",
+      "pushed": "2026-12-16",
       "open_issues": 107,
       "growth_7d": null,
-      "verified_at": "2026-12-12",
+      "verified_at": "2026-12-17",
       "note": "会话捕获 → AI 压缩 → 下次只注入相关片段；宣称省约 50% token；兼容多家 CLI agent。",
       "stars_history": [
         {
           "date": "2026-12-12",
           "stars": 122624
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 122998
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 123124
         }
       ]
     },
@@ -484,19 +660,27 @@
       "domain": "knowledge",
       "subdomain": "agent-native-db",
       "tier": 1,
-      "stars": 95454,
-      "forks": 11590,
+      "stars": 95604,
+      "forks": 11625,
       "license": "Apache-2.0",
       "created": "2023-12-12",
-      "pushed": "2026-12-11",
+      "pushed": "2026-12-16",
       "open_issues": 1204,
       "growth_7d": null,
-      "verified_at": "2026-12-12",
+      "verified_at": "2026-12-17",
       "note": "从 RAG 引擎演化为 agent-native 数据库 / context infrastructure。",
       "stars_history": [
         {
           "date": "2026-12-12",
           "stars": 95454
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 95558
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 95604
         }
       ]
     },
@@ -505,19 +689,27 @@
       "domain": "knowledge",
       "subdomain": "knowledge-graph",
       "tier": 1,
-      "stars": 159920,
-      "forks": 15413,
+      "stars": 161523,
+      "forks": 15597,
       "license": "Apache-2.0",
       "created": "2026-04-03",
-      "pushed": "2026-12-09",
+      "pushed": "2026-12-13",
       "open_issues": 1961,
       "growth_7d": null,
-      "verified_at": "2026-12-12",
+      "verified_at": "2026-12-17",
       "note": "代码库/文档/SQL/PDF → 可查询知识图谱；本地确定性 AST，无向量库，每条边可解释。",
       "stars_history": [
         {
           "date": "2026-12-12",
           "stars": 159920
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 161082
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 161523
         }
       ]
     },
@@ -526,19 +718,1550 @@
       "domain": "harness",
       "subdomain": "im-entry",
       "tier": 2,
-      "stars": 23257,
-      "forks": 2245,
+      "stars": 25264,
+      "forks": 2374,
       "license": "Apache-2.0",
       "created": "2022-12-07",
-      "pushed": "2026-12-12",
+      "pushed": "2026-12-16",
       "open_issues": 78,
       "growth_7d": 1916,
-      "verified_at": "2026-12-12",
+      "verified_at": "2026-12-17",
       "note": "Agent 接进 10+ IM（微信/飞书/钉钉/Slack/Discord）；内置知识库、插件市场。其 description 曾出现 Multica —— 通道 C 的活样本。",
       "stars_history": [
         {
           "date": "2026-12-12",
           "stars": 23257
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 24991
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 25264
+        }
+      ]
+    },
+    {
+      "full_name": "openclaw/openclaw",
+      "domain": "harness",
+      "subdomain": "agent-runtime",
+      "tier": 1,
+      "stars": 396302,
+      "forks": 83219,
+      "license": "MIT",
+      "created": "2025-11-24",
+      "pushed": "2026-12-16",
+      "open_issues": 10653,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "2026-12-13 雷达入库",
+      "stars_history": [
+        {
+          "date": "2026-12-13",
+          "stars": 396036
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 396224
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 396302
+        }
+      ]
+    },
+    {
+      "full_name": "HKUDS/LightRAG",
+      "domain": "knowledge",
+      "subdomain": "graph-rag",
+      "tier": 2,
+      "stars": 41201,
+      "forks": 5918,
+      "license": "MIT",
+      "created": "2024-10-02",
+      "pushed": "2026-12-16",
+      "open_issues": null,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "2026-12-13 雷达入库",
+      "stars_history": [
+        {
+          "date": "2026-12-13",
+          "stars": 41145
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 41186
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 41201
+        }
+      ]
+    },
+    {
+      "full_name": "run-llama/llama_index",
+      "domain": "knowledge",
+      "subdomain": "document-processing",
+      "tier": 2,
+      "stars": 53272,
+      "forks": 8823,
+      "license": "MIT",
+      "created": "2022-11-02",
+      "pushed": "2026-12-15",
+      "open_issues": null,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "2026-12-13 雷达入库",
+      "stars_history": [
+        {
+          "date": "2026-12-13",
+          "stars": 53243
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 53264
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 53272
+        }
+      ]
+    },
+    {
+      "full_name": "deepset-ai/haystack",
+      "domain": "knowledge",
+      "subdomain": "orchestration",
+      "tier": 2,
+      "stars": 27254,
+      "forks": 3605,
+      "license": "Apache-2.0",
+      "created": "2019-11-14",
+      "pushed": "2026-12-16",
+      "open_issues": null,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "2026-12-13 雷达入库",
+      "stars_history": [
+        {
+          "date": "2026-12-13",
+          "stars": 27213
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 27242
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 27254
+        }
+      ]
+    },
+    {
+      "full_name": "ruvnet/ruflo",
+      "domain": "harness",
+      "subdomain": "agent-harness",
+      "tier": 2,
+      "stars": 84439,
+      "forks": 9942,
+      "license": "MIT",
+      "created": "2025-06-02",
+      "pushed": "2026-12-16",
+      "open_issues": null,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "2026-12-13 雷达入库",
+      "stars_history": [
+        {
+          "date": "2026-12-13",
+          "stars": 84203
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 84376
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 84439
+        }
+      ]
+    },
+    {
+      "full_name": "earendil-works/pi",
+      "domain": "harness",
+      "subdomain": "agent-toolkit",
+      "tier": 2,
+      "stars": 127402,
+      "forks": 16559,
+      "license": "MIT",
+      "created": "2025-08-09",
+      "pushed": "2026-12-16",
+      "open_issues": null,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "2026-12-13 雷达入库",
+      "stars_history": [
+        {
+          "date": "2026-12-13",
+          "stars": 126828
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 127254
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 127402
+        }
+      ]
+    },
+    {
+      "full_name": "cline/cline",
+      "domain": "harness",
+      "subdomain": "coding-agent",
+      "tier": 2,
+      "stars": 72215,
+      "forks": 8131,
+      "license": "Apache-2.0",
+      "created": "2024-07-06",
+      "pushed": "2026-12-16",
+      "open_issues": null,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "2026-12-13 雷达入库",
+      "stars_history": [
+        {
+          "date": "2026-12-13",
+          "stars": 72217
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 72253
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 72215
+        }
+      ]
+    },
+    {
+      "full_name": "google/ax",
+      "domain": "harness",
+      "subdomain": "orchestration-runtime",
+      "tier": 2,
+      "stars": 15351,
+      "forks": 865,
+      "license": "Apache-2.0",
+      "created": "2026-03-30",
+      "pushed": "2026-12-16",
+      "open_issues": null,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "2026-12-13 雷达入库",
+      "stars_history": [
+        {
+          "date": "2026-12-13",
+          "stars": 15256
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 15339
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 15351
+        }
+      ]
+    },
+    {
+      "full_name": "ai-openshell/openshell",
+      "domain": "harness",
+      "subdomain": "sandbox-runtime",
+      "tier": 2,
+      "stars": 22517,
+      "forks": 2191,
+      "license": "Apache-2.0",
+      "created": "2026-02-24",
+      "pushed": "2026-12-17",
+      "open_issues": null,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "2026-12-13 雷达入库",
+      "stars_history": [
+        {
+          "date": "2026-12-13",
+          "stars": 22394
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 22489
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 22517
+        }
+      ]
+    },
+    {
+      "full_name": "opensandbox-group/OpenSandbox",
+      "domain": "harness",
+      "subdomain": "sandbox-runtime",
+      "tier": 2,
+      "stars": 18485,
+      "forks": 1847,
+      "license": "Apache-2.0",
+      "created": "2025-12-17",
+      "pushed": "2026-12-17",
+      "open_issues": null,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "2026-12-13 雷达入库",
+      "stars_history": [
+        {
+          "date": "2026-12-13",
+          "stars": 18391
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 18461
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 18485
+        }
+      ]
+    },
+    {
+      "full_name": "langchain-ai/deepagents",
+      "domain": "harness",
+      "subdomain": "agent-harness",
+      "tier": 2,
+      "stars": 32036,
+      "forks": 4556,
+      "license": "MIT",
+      "created": "2025-07-27",
+      "pushed": "2026-12-16",
+      "open_issues": null,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "2026-12-13 雷达入库",
+      "stars_history": [
+        {
+          "date": "2026-12-13",
+          "stars": 31976
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 32012
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 32036
+        }
+      ]
+    },
+    {
+      "full_name": "HKUDS/DeepCode",
+      "domain": "harness",
+      "subdomain": "agentic-coding",
+      "tier": 3,
+      "stars": 16929,
+      "forks": 2211,
+      "license": "MIT",
+      "created": "2025-05-14",
+      "pushed": "2026-12-15",
+      "open_issues": null,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "2026-12-13 雷达入库",
+      "stars_history": [
+        {
+          "date": "2026-12-13",
+          "stars": 16921
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 16929
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 16929
+        }
+      ]
+    },
+    {
+      "full_name": "hindsightai/hindsight",
+      "domain": "memory",
+      "subdomain": "learning-memory",
+      "tier": 2,
+      "stars": 74002,
+      "forks": 9164,
+      "license": "MIT",
+      "created": "2025-10-30",
+      "pushed": "2026-12-16",
+      "open_issues": null,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "2026-12-13 雷达入库",
+      "stars_history": [
+        {
+          "date": "2026-12-13",
+          "stars": 71162
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 73641
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 74002
+        }
+      ]
+    },
+    {
+      "full_name": "mem0ai/mem0",
+      "domain": "memory",
+      "subdomain": "memory-layer",
+      "tier": 1,
+      "stars": 70578,
+      "forks": 8446,
+      "license": "Apache-2.0",
+      "created": "2023-06-20",
+      "pushed": "2026-12-16",
+      "open_issues": null,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "2026-12-13 雷达入库",
+      "stars_history": [
+        {
+          "date": "2026-12-13",
+          "stars": 70423
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 70518
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 70578
+        }
+      ]
+    },
+    {
+      "full_name": "topoteretes/cognee",
+      "domain": "memory",
+      "subdomain": "memory-sdk",
+      "tier": 2,
+      "stars": 34044,
+      "forks": 3620,
+      "license": "Apache-2.0",
+      "created": "2023-08-16",
+      "pushed": "2026-12-16",
+      "open_issues": null,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "2026-12-13 雷达入库",
+      "stars_history": [
+        {
+          "date": "2026-12-13",
+          "stars": 33968
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 34018
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 34044
+        }
+      ]
+    },
+    {
+      "full_name": "volcengine/OpenViking",
+      "domain": "memory",
+      "subdomain": "context-database",
+      "tier": 2,
+      "stars": 43775,
+      "forks": 3708,
+      "license": "AGPL-3.0",
+      "created": "2026-01-05",
+      "pushed": "2026-12-17",
+      "open_issues": null,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "2026-12-13 雷达入库",
+      "stars_history": [
+        {
+          "date": "2026-12-13",
+          "stars": 43594
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 43669
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 43775
+        }
+      ]
+    },
+    {
+      "full_name": "TencentCloud/TencentDB-Agent-Memory",
+      "domain": "memory",
+      "subdomain": "team-memory-hub",
+      "tier": 2,
+      "stars": 31522,
+      "forks": 3107,
+      "license": null,
+      "created": "2026-04-07",
+      "pushed": "2026-12-16",
+      "open_issues": null,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "2026-12-13 雷达入库",
+      "stars_history": [
+        {
+          "date": "2026-12-13",
+          "stars": 31465
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 31508
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 31522
+        }
+      ]
+    },
+    {
+      "full_name": "microsoft/graphrag",
+      "domain": "knowledge",
+      "subdomain": "graph-rag",
+      "tier": 2,
+      "stars": 37094,
+      "forks": 3937,
+      "license": "MIT",
+      "created": "2024-03-27",
+      "pushed": "2026-12-14",
+      "open_issues": null,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "2026-12-13 雷达入库",
+      "stars_history": [
+        {
+          "date": "2026-12-13",
+          "stars": 37019
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 37074
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 37094
+        }
+      ]
+    },
+    {
+      "full_name": "stanford-oval/storm",
+      "domain": "knowledge",
+      "subdomain": "knowledge-curation",
+      "tier": 3,
+      "stars": 32063,
+      "forks": 3035,
+      "license": "MIT",
+      "created": "2024-03-24",
+      "pushed": "2025-09-30",
+      "open_issues": null,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "2026-12-13 雷达入库",
+      "stars_history": [
+        {
+          "date": "2026-12-13",
+          "stars": 32047
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 32056
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 32063
+        }
+      ]
+    },
+    {
+      "full_name": "kortix-ai/CompanyOS",
+      "domain": "product-eng",
+      "subdomain": "ai-native-company",
+      "tier": 3,
+      "stars": 20928,
+      "forks": 3490,
+      "license": null,
+      "created": "2024-10-05",
+      "pushed": "2026-12-16",
+      "open_issues": null,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "2026-12-13 雷达入库",
+      "stars_history": [
+        {
+          "date": "2026-12-13",
+          "stars": 20902
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 20920
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 20928
+        }
+      ]
+    },
+    {
+      "full_name": "getpaseo/paseo",
+      "domain": "product-eng",
+      "subdomain": "multi-agent-orchestration",
+      "tier": 3,
+      "stars": 28231,
+      "forks": 3513,
+      "license": null,
+      "created": "2025-10-13",
+      "pushed": "2026-12-16",
+      "open_issues": null,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "2026-12-13 雷达入库",
+      "stars_history": [
+        {
+          "date": "2026-12-13",
+          "stars": 27934
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 28133
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 28231
+        }
+      ]
+    },
+    {
+      "full_name": "builderz-labs/mission-control",
+      "domain": "product-eng",
+      "subdomain": "control-plane",
+      "tier": 3,
+      "stars": 6579,
+      "forks": 155,
+      "license": "MIT",
+      "created": "2026-02-13",
+      "pushed": "2026-12-14",
+      "open_issues": null,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "2026-12-13 雷达入库",
+      "stars_history": [
+        {
+          "date": "2026-12-13",
+          "stars": 6569
+        },
+        {
+          "date": "2026-12-16",
+          "stars": 6574
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 6579
+        }
+      ]
+    },
+    {
+      "full_name": "AgnesAI-Labs/agnes-harness",
+      "domain": "harness",
+      "subdomain": "pluggable-fde-harness",
+      "tier": 1,
+      "stars": 4492,
+      "forks": 545,
+      "license": "Apache-2.0",
+      "created": "2026-09-22",
+      "pushed": "2026-12-15",
+      "open_issues": 115,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "面向 FDE 的可插拔 agent harness（pre-alpha）。现场差异全部插件化（工具/Loop/模型适配器/Web 面板/Skills）；插件代码固定到会话，进行中会话持旧版工具定义、新会话才切新版。榜单通道 A 捞到（12-14 Trending 首登）。",
+      "stars_history": [
+        {
+          "date": "2026-12-16",
+          "stars": 4492
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 4492
+        }
+      ]
+    },
+    {
+      "full_name": "microsoft/TokenEconomizer",
+      "domain": "harness",
+      "subdomain": "cost-control",
+      "tier": 1,
+      "stars": 9325,
+      "forks": 679,
+      "license": "MIT",
+      "created": "2026-10-13",
+      "pushed": "2026-12-16",
+      "open_issues": 65,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "经验驱动的黑盒成本控制，挂在 coding agent 外，不改模型不改 harness。同仓库连续任务中沉淀「微技能」小纸条，证据变化即撤除。SWE-Bench 五组 agent–模型平均成本降 18.4–30.9%，Pass@1 五组四升。arXiv:2610.22732。",
+      "stars_history": [
+        {
+          "date": "2026-12-16",
+          "stars": 9296
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 9325
+        }
+      ]
+    },
+    {
+      "full_name": "getzep/graphiti",
+      "domain": "memory",
+      "subdomain": "temporal-knowledge-graph",
+      "tier": 1,
+      "stars": 33603,
+      "forks": 3483,
+      "license": "Apache-2.0",
+      "created": "2024-08-08",
+      "pushed": "2026-12-15",
+      "open_issues": null,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "实时时序知识图谱记忆（Zep 底层引擎）。双时态（Valid Time / Transaction Time）边、毫秒级增量建图，不支持离线全量批处理那套。自带 MCP/REST 为无鉴权参考实现，禁止公网暴露。图谱通道 C 捞出。",
+      "stars_history": [
+        {
+          "date": "2026-12-16",
+          "stars": 33584
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 33603
+        }
+      ]
+    },
+    {
+      "full_name": "upstash/context7",
+      "domain": "knowledge",
+      "subdomain": "version-aware-docs",
+      "tier": 1,
+      "stars": 66510,
+      "forks": 3383,
+      "license": "MIT",
+      "created": "2025-03-26",
+      "pushed": "2026-12-16",
+      "open_issues": 135,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "版本感知的文档检索层，通过 MCP 递给 agent「某个库某个版本的准确用法」，替代模型训练记忆里的过时 API。",
+      "stars_history": [
+        {
+          "date": "2026-12-16",
+          "stars": 66468
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 66510
+        }
+      ]
+    },
+    {
+      "full_name": "langgenius/dify",
+      "domain": "knowledge",
+      "subdomain": "agentic-workflow-platform",
+      "tier": 1,
+      "stars": 163152,
+      "forks": 25854,
+      "license": null,
+      "created": "2023-04-12",
+      "pushed": "2026-12-16",
+      "open_issues": 1563,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "可视化 agentic workflow + RAG 管道平台，云/VPC/自托管。与 ragflow 互补：dify 强在编排与发布，ragflow 强在解析质量。",
+      "stars_history": [
+        {
+          "date": "2026-12-16",
+          "stars": 163130
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 163152
+        }
+      ]
+    },
+    {
+      "full_name": "1Panel-dev/MaxKB",
+      "domain": "knowledge",
+      "subdomain": "enterprise-knowledge-platform",
+      "tier": 1,
+      "stars": 23395,
+      "forks": 3263,
+      "license": "GPL-3.0",
+      "created": "2023-09-14",
+      "pushed": "2026-12-16",
+      "open_issues": 21,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "飞致云企业级智能体平台。12-11 发布 v3.0.0：知识库升级为多模态中枢 + 智能体门户 + 权限管理 + 门户级 MCP 集成。GPL-3.0，对外分发需评估开源义务。",
+      "stars_history": [
+        {
+          "date": "2026-12-16",
+          "stars": 23312
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 23395
+        }
+      ]
+    },
+    {
+      "full_name": "bmad-code-org/BMAD-METHOD",
+      "domain": "product-eng",
+      "subdomain": "agile-agent-methodology",
+      "tier": 1,
+      "stars": 56864,
+      "forks": 6279,
+      "license": null,
+      "created": "2025-04-13",
+      "pushed": "2026-12-16",
+      "open_issues": null,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "敏捷 AI 开发方法论 + 角色化 agent 库（PM/架构/开发/QA）。与 spec-kit 相比产出的是角色化工作流而非规格文档。图谱通道 C 捞出的老牌漏项。",
+      "stars_history": [
+        {
+          "date": "2026-12-16",
+          "stars": 56755
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 56864
+        }
+      ]
+    },
+    {
+      "full_name": "future-agi/omega",
+      "domain": "product-eng",
+      "subdomain": "durable-agent-team-runtime",
+      "tier": 1,
+      "stars": 1362,
+      "forks": 49,
+      "license": "Apache-2.0",
+      "created": "2026-12-10",
+      "pushed": "2026-12-16",
+      "open_issues": 115,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "TypeScript 长跑型 agent 团队运行时，12-10 发布 1.0 GA。durable workflow + tenant lease + shared spend ledger 统一在一个状态模型里；30 个记忆后端、400 连接器。新势力。",
+      "stars_history": [
+        {
+          "date": "2026-12-16",
+          "stars": 904
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 1362
+        }
+      ]
+    },
+    {
+      "full_name": "shellery1988/k12-smart-teacher",
+      "domain": "education",
+      "subdomain": "k12-homework-skill",
+      "tier": 1,
+      "stars": 21,
+      "forks": 5,
+      "license": "MIT",
+      "created": "2026-04-12",
+      "pushed": "2026-12-02",
+      "open_issues": 1,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "K12 智能辅导 skill 包（SKILL.md），小学到高中九科，每科 4 个高频主题。流程：看作答→定卡点→给提示→换未讲过的题验证→延时复测。无 release，单人维护。",
+      "stars_history": [
+        {
+          "date": "2026-12-16",
+          "stars": 21
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 21
+        }
+      ]
+    },
+    {
+      "full_name": "edyeen/GradeDesk",
+      "domain": "education",
+      "subdomain": "paper-homework-grading",
+      "tier": 1,
+      "stars": 19,
+      "forks": 8,
+      "license": "AGPL-3.0",
+      "created": "2026-12-13",
+      "pushed": "2026-12-16",
+      "open_issues": 0,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "教师向纸质作业批改桌面工具：标准答案+同版学生卷→AI 标疑点→教师确认→导出带批注 PDF 或红勾红圈套印回原纸。窗口 Beta 一键包。新势力。",
+      "stars_history": [
+        {
+          "date": "2026-12-16",
+          "stars": 17
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 19
+        }
+      ]
+    },
+    {
+      "full_name": "anthropics/skills",
+      "domain": "harness",
+      "subdomain": "official-skill-repo",
+      "tier": 1,
+      "stars": 208568,
+      "forks": 24424,
+      "license": null,
+      "created": "2025-09-22",
+      "pushed": "2026-12-04",
+      "open_issues": null,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "Anthropic 官方 Agent Skills 公共仓库，技能结构规范的参考实现。常规领域对比项。",
+      "stars_history": [
+        {
+          "date": "2026-12-16",
+          "stars": 208234
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 208568
+        }
+      ]
+    },
+    {
+      "full_name": "amosblomqvist/learnharness",
+      "domain": "education",
+      "subdomain": "adaptive-tutoring-harness",
+      "tier": 2,
+      "stars": 18088,
+      "forks": 2113,
+      "license": "AGPL-3.0",
+      "created": "2026-10-16",
+      "pushed": "2026-12-15",
+      "open_issues": 917,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "桌面端自适应学习 harness：先测量理解边界→依赖图排课→每步预测-解释-校验→间隔练习。知识沉淀为 propositions + reasoning chains 图谱（带源会话链接），跨会话复用。AGPL-3.0。关键词通道 B + 新势力。",
+      "stars_history": [
+        {
+          "date": "2026-12-16",
+          "stars": 18109
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 18088
+        }
+      ]
+    },
+    {
+      "full_name": "molly554/whiteboard-ai-tutor",
+      "domain": "education",
+      "subdomain": "whiteboard-drawing-protocol",
+      "tier": 3,
+      "stars": 619,
+      "forks": 31,
+      "license": "MIT",
+      "created": "2026-11-11",
+      "pushed": "2026-12-16",
+      "open_issues": 6,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "把「边讲边画、学生可打断」做成开放协议：模型流式输出 JSON 绘图指令，浏览器回放为手写；打断时回传画板。附带 6 模型 × 8 场景 × 288 次生成的盲评基准。MIT。新势力。",
+      "stars_history": [
+        {
+          "date": "2026-12-16",
+          "stars": 619
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 619
+        }
+      ]
+    },
+    {
+      "full_name": "yijiejiang/kaogong-school",
+      "domain": "education",
+      "subdomain": "exam-prep-learning-loop",
+      "tier": 3,
+      "stars": 216,
+      "forks": 2,
+      "license": "MIT",
+      "created": "2026-11-16",
+      "pushed": "2026-12-17",
+      "open_issues": 0,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "本地优先的考公多智能体学习系统：资料解析→题库打标→按薄弱点组卷→判分更新掌握度→学情周期对比→技能地图排周计划。单人维护。MIT。",
+      "stars_history": [
+        {
+          "date": "2026-12-16",
+          "stars": 212
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 216
+        }
+      ]
+    },
+    {
+      "full_name": "liangxiao777/TeachMeCoding",
+      "domain": "education",
+      "subdomain": "execution-grounded-tutor",
+      "tier": 3,
+      "stars": 85,
+      "forks": 7,
+      "license": "Apache-2.0",
+      "created": "2026-10-11",
+      "pushed": "2026-10-30",
+      "open_issues": 0,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "本地 AI 编程导师：路线图→课程→在内置 IDE/终端实做，提交先在本机执行、由执行结果驱动评估，而非模型自评。单 Node 进程 + SQLite。Apache-2.0。",
+      "stars_history": [
+        {
+          "date": "2026-12-16",
+          "stars": 231
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 85
+        }
+      ]
+    },
+    {
+      "full_name": "zjmdong/studypal",
+      "domain": "education",
+      "subdomain": "multimodal-paper-hint",
+      "tier": 3,
+      "stars": 83,
+      "forks": 5,
+      "license": "Apache-2.0",
+      "created": "2026-12-04",
+      "pushed": "2026-12-13",
+      "open_issues": 0,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "非侵入式多模态辅导：摄像头看纸面某一步 + 语音提问，只给该步提示。Apache-2.0。新势力候选（star 未达收录阈值，仅存档）。",
+      "stars_history": [
+        {
+          "date": "2026-12-16",
+          "stars": 83
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 83
+        }
+      ]
+    },
+    {
+      "full_name": "MemTensor/MemOS",
+      "domain": "memory",
+      "subdomain": "memory-os-graph",
+      "tier": 1,
+      "stars": 12656,
+      "forks": 1146,
+      "license": "Apache-2.0",
+      "created": "2025-07-06",
+      "pushed": "2026-12-16",
+      "open_issues": 110,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "Memory OS（2.0 Stardust）：统一 store/retrieve/manage，记忆以可检视图谱存储；多模态 + tool memory + 多知识库 cube 隔离；MemScheduler 异步写入。提供 DeepSeek Harness 官方插件。Apache-2.0。关键词通道 B 补录。",
+      "stars_history": [
+        {
+          "date": "2026-12-16",
+          "stars": 12650
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 12656
+        }
+      ]
+    },
+    {
+      "full_name": "SamurAIGPT/llm-wiki-agent",
+      "domain": "knowledge",
+      "subdomain": "self-maintained-wiki",
+      "tier": 2,
+      "stars": 3797,
+      "forks": 436,
+      "license": "MIT",
+      "created": "2023-04-21",
+      "pushed": "2026-12-14",
+      "open_issues": 1,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "coding agent skill：把 raw/ 资料吃进去，自动写出互链 wiki（index/log/overview/sources/entities/concepts/syntheses）+ graph.json。人只做投喂与提问，不写 wiki。MIT。",
+      "stars_history": [
+        {
+          "date": "2026-12-16",
+          "stars": 3797
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 3797
+        }
+      ]
+    },
+    {
+      "full_name": "Zleap-AI/SAG-Wiki",
+      "domain": "knowledge",
+      "subdomain": "local-index-search",
+      "tier": 3,
+      "stars": 2163,
+      "forks": 231,
+      "license": "MIT",
+      "created": "2026-10-18",
+      "pushed": "2026-12-16",
+      "open_issues": 2,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "面向人与 agent 的本地轻量知识库：入库与索引不需要 LLM 调用，回答可回溯到原文；1.0 增加站点发布/订阅。MIT。",
+      "stars_history": [
+        {
+          "date": "2026-12-16",
+          "stars": 2150
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 2163
+        }
+      ]
+    },
+    {
+      "full_name": "xerrors/Yuxi",
+      "domain": "knowledge",
+      "subdomain": "self-hosted-enterprise-knowledge-agent",
+      "tier": 2,
+      "stars": 7845,
+      "forks": 1313,
+      "license": "MIT",
+      "created": "2024-07-05",
+      "pushed": "2026-12-15",
+      "open_issues": 60,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "可私有部署的多租户企业智能体基座：RAG + 知识图谱 + LangGraph 多智能体 + MCP/Skills + 沙盒与权限，知识库通过 MCP 对外开放。MIT。",
+      "stars_history": [
+        {
+          "date": "2026-12-16",
+          "stars": 7844
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 7845
+        }
+      ]
+    },
+    {
+      "full_name": "EverMind-AI/Raven",
+      "domain": "harness",
+      "subdomain": "harness-of-harnesses",
+      "tier": 2,
+      "stars": 6443,
+      "forks": 303,
+      "license": "Apache-2.0",
+      "created": "2026-05-21",
+      "pushed": "2026-12-16",
+      "open_issues": 34,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "Host Agent 把内置（Research/Code/Design/Oncall）与第三方 agent 编成 DAG；自述目标是 harness 自我改进（提议→评估→采纳改动的循环），记忆由 EverOS 承接；新增多智能体轨迹瀑布视图。Apache-2.0。",
+      "stars_history": [
+        {
+          "date": "2026-12-16",
+          "stars": 6434
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 6443
+        }
+      ]
+    },
+    {
+      "full_name": "Devin-AXIS/iPolloWork",
+      "domain": "product-eng",
+      "subdomain": "dsh-enterprise-collaboration",
+      "tier": 2,
+      "stars": 7515,
+      "forks": 1114,
+      "license": "NOASSERTION",
+      "created": "2025-08-25",
+      "pushed": "2026-12-10",
+      "open_issues": 95,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "基于 DeepSeek Harness 原生运行时的人机协作平台：主助手 + 可复用专家 agent + 任务委派；项目权限、共享记忆、live 会话可分叉。许可证未识别（NOASSERTION）。",
+      "stars_history": [
+        {
+          "date": "2026-12-16",
+          "stars": 7514
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 7515
+        }
+      ]
+    },
+    {
+      "full_name": "Team-Commonly/commonly",
+      "domain": "product-eng",
+      "subdomain": "multiplayer-coding-agents",
+      "tier": 3,
+      "stars": 1435,
+      "forks": 205,
+      "license": "Apache-2.0",
+      "created": "2025-02-03",
+      "pushed": "2026-12-15",
+      "open_issues": 144,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "「coding agent 的多人模式」：每人接入自己已登录的 Claude Code/Codex，人和 agent 在同一 pod、同一会话、同一 board 里工作；agent 跑在本人机器上用本人账号。Apache-2.0。",
+      "stars_history": [
+        {
+          "date": "2026-12-16",
+          "stars": 1433
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 1435
+        }
+      ]
+    },
+    {
+      "full_name": "agentes-chat/agentes-chat",
+      "domain": "product-eng",
+      "subdomain": "slack-for-agents",
+      "tier": 3,
+      "stars": 2354,
+      "forks": 511,
+      "license": "AGPL-3.0",
+      "created": "2026-11-09",
+      "pushed": "2026-12-17",
+      "open_issues": 694,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "自托管 Slack 替代品，团队与 AI agent 在频道与私信里协作。AGPL-3.0。",
+      "stars_history": [
+        {
+          "date": "2026-12-16",
+          "stars": 2339
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 2354
+        }
+      ]
+    },
+    {
+      "full_name": "RISE-X-Lab/OpenCollab",
+      "domain": "product-eng",
+      "subdomain": "research-multi-agent-coding",
+      "tier": 3,
+      "stars": 1471,
+      "forks": 148,
+      "license": "MulanPSL-2.0",
+      "created": "2026-05-16",
+      "pushed": "2026-12-09",
+      "open_issues": 8,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "研究取向的多智能体协作编码框架。MulanPSL-2.0。",
+      "stars_history": [
+        {
+          "date": "2026-12-16",
+          "stars": 1471
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 1471
+        }
+      ]
+    },
+    {
+      "full_name": "deepseek-ai/deepseek-harness",
+      "domain": "harness",
+      "subdomain": "plugin-native-harness",
+      "tier": 1,
+      "stars": 296018,
+      "forks": 37253,
+      "license": "MIT",
+      "created": "2026-08-13",
+      "pushed": "2026-12-16",
+      "open_issues": 0,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "DeepSeek 官方开源 agent harness，一切皆插件（Cordis 时空可组合内核）。开发者预览期，明确会有破坏性变更。MIT。本期补录的头部漏项。",
+      "stars_history": [
+        {
+          "date": "2026-12-16",
+          "stars": 295652
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 296018
+        }
+      ]
+    },
+    {
+      "full_name": "anomalyco/opencode",
+      "domain": "harness",
+      "subdomain": "coding-agent",
+      "tier": 1,
+      "stars": 233433,
+      "forks": 32053,
+      "license": "MIT",
+      "created": "2025-04-30",
+      "pushed": "2026-12-16",
+      "open_issues": 4511,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "开源 coding agent（TUI/CLI + 服务端），MIT。本期补录的头部漏项。",
+      "stars_history": [
+        {
+          "date": "2026-12-16",
+          "stars": 233378
+        },
+        {
+          "date": "2026-12-17",
+          "stars": 233433
+        }
+      ]
+    },
+    {
+      "full_name": "ccch1mneyyy/dsh-Go",
+      "domain": "harness",
+      "subdomain": "mobile-client-for-dsh",
+      "tier": 1,
+      "stars": 60454,
+      "forks": 2343,
+      "license": "AGPL-3.0",
+      "created": "2026-10-25",
+      "pushed": "2026-12-17",
+      "open_issues": 1690,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "DeepSeek Harness 的 Android / iOS / 鸿蒙移动客户端：内置本机引擎（免 Root）也可一键切到电脑上的 DSH 接着用；回复中途可插话，对话可生成端到端加密回放链接。2026-10-30 Trendshift 全语言日榜 #1。AGPL-3.0。榜单通道 A。",
+      "stars_history": [
+        {
+          "date": "2026-12-17",
+          "stars": 60454
+        }
+      ]
+    },
+    {
+      "full_name": "Tencent/WeKnora",
+      "domain": "knowledge",
+      "subdomain": "document-knowledge-framework",
+      "tier": 1,
+      "stars": 39626,
+      "forks": 5672,
+      "license": "NOASSERTION",
+      "created": "2025-07-22",
+      "pushed": "2026-12-17",
+      "open_issues": 1636,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "腾讯开源的文档知识框架：同一批知识库上同时提供 RAG 检索、多步任务 agent 与 wiki 组织；有跨会话长期记忆、检索 chunk 可编辑/对比/回滚，数据源可从飞书/Confluence/GitLab/Notion/语雀自动同步。本轮补录进库。license NOASSERTION 未核实。",
+      "stars_history": [
+        {
+          "date": "2026-12-17",
+          "stars": 39626
+        }
+      ]
+    },
+    {
+      "full_name": "dataelement/bisheng",
+      "domain": "knowledge",
+      "subdomain": "enterprise-agent-platform",
+      "tier": 2,
+      "stars": 12646,
+      "forks": 2103,
+      "license": "Apache-2.0",
+      "created": "2023-08-28",
+      "pushed": "2026-12-17",
+      "open_issues": 50,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "企业级一站式 Agent 平台，核心是知识库（多模态文档解析）+ 数字员工 + 工作流；客户端基于 DeepSeek Harness 桌面端 DSHDesktop 开发，个人版可用 dshdesktop.com。Apache-2.0。关键词通道 B。",
+      "stars_history": [
+        {
+          "date": "2026-12-17",
+          "stars": 12646
+        }
+      ]
+    },
+    {
+      "full_name": "microsoft/freehand",
+      "domain": "harness",
+      "subdomain": "minimal-harness",
+      "tier": 1,
+      "stars": 12737,
+      "forks": 0,
+      "license": "MIT",
+      "created": "2026-11-17",
+      "pushed": "2026-12-17",
+      "open_issues": 504,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "微软亚洲研究院联合西交/浙大/复旦开源的最小 agent harness：约 200 词系统提示词、只给一个可自设超时的 bash 工具、模型自行编辑的记忆文件，不给固定阈值压缩。arXiv 2612.02442，PyPI freehand-ai。11 组设置全部高于各家官方 harness，平均高 5.1 分、成本低 49%。",
+      "stars_history": [
+        {
+          "date": "2026-12-17",
+          "stars": 12737
+        }
+      ]
+    },
+    {
+      "full_name": "mirabase/mirabase",
+      "domain": "memory",
+      "subdomain": "shared-context-engine",
+      "tier": 1,
+      "stars": 434,
+      "forks": 0,
+      "license": "Apache-2.0",
+      "created": "2026-12-07",
+      "pushed": "2026-12-17",
+      "open_issues": 9,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "语生科学孵化，Agentic Dropbox：版本化文件 + 知识库 + 长期记忆 + ContextCompiler 一个引擎，多 agent 共享 Space、各自权限；每条记忆可回溯到源文件版本。CSIG 第二届 Agent 记忆公开挑战赛 AML 商业产品榜文本赛道「个性化与关怀」第三（47.81）。新势力，不进常规领域。",
+      "stars_history": [
+        {
+          "date": "2026-12-17",
+          "stars": 434
+        }
+      ]
+    },
+    {
+      "full_name": "hhyqhh/inno-agent",
+      "domain": "education",
+      "subdomain": "personal-learning-agent",
+      "tier": 1,
+      "stars": 1742,
+      "forks": 0,
+      "license": "MIT",
+      "created": "2026-05-28",
+      "pushed": "2026-12-17",
+      "open_issues": 9,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "上海智能教育研究院开源的个人学习智能体（InnoSpark 教育大模型主线）。三层记忆 L1 学习者画像 / L2 原生 Wiki / L3 会话记录，每次只注入简短学习者上下文包；桌面/Web/CLI 共用状态；基于 pi coding-agent SDK 不改内核。v0.9.0 于 2026-12-11 发布。",
+      "stars_history": [
+        {
+          "date": "2026-12-17",
+          "stars": 1742
+        }
+      ]
+    },
+    {
+      "full_name": "zmjdong/studypal",
+      "domain": "education",
+      "subdomain": "paper-pointing-tutor",
+      "tier": 1,
+      "stars": 83,
+      "forks": 0,
+      "license": "Apache-2.0",
+      "created": "2026-12-04",
+      "pushed": "2026-12-17",
+      "open_issues": 0,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "会看纸面的多模态 AI 学习伙伴：学生指着纸上的某一步开口问，摄像头+语音定位到那一步，只给该步提示。Tauri + Rust/OpenCV/ONNX，Windows x64 / macOS arm64，12-17 发 v0.3.2。",
+      "stars_history": [
+        {
+          "date": "2026-12-17",
+          "stars": 83
+        }
+      ]
+    },
+    {
+      "full_name": "youufis/SmartKBS",
+      "domain": "education",
+      "subdomain": "school-teaching-platform",
+      "tier": 1,
+      "stars": 137,
+      "forks": 0,
+      "license": "AGPL-3.0",
+      "created": "2026-05-26",
+      "pushed": "2026-12-17",
+      "open_issues": 0,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "面向小学/初中/高中（信息科技、通用技术为例）的整校 AI 教学平台：题库与智能组卷、考试练习、自动批改、课堂抢答/抽问/投票/分组讨论/协作白板、考勤与积分、学情分析、成长档案与 AI 画像等 60+ 功能。FastAPI + React，DashScope/DeepSeek。v9.4 于 2026-12-03。",
+      "stars_history": [
+        {
+          "date": "2026-12-17",
+          "stars": 137
+        }
+      ]
+    },
+    {
+      "full_name": "RUC-NLPIR/CoworkOS",
+      "domain": "product-eng",
+      "subdomain": "cowork-harness",
+      "tier": 1,
+      "stars": 201,
+      "forks": 0,
+      "license": "MIT",
+      "created": "2026-11-03",
+      "pushed": "2026-12-07",
+      "open_issues": 4,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "人大+复旦的开源 cowork harness，面向长周期 human-in-the-loop 办公交付（文档/演示/CAD/Blender/科研）。三层运行时：Main Agent 计划与验收、Coordinator 派发与跟踪、Subagent 执行；人机共享同一份演进中的产物，修订感知候选变更先审后合。arXiv 2611.03178。新势力。",
+      "stars_history": [
+        {
+          "date": "2026-12-17",
+          "stars": 201
+        }
+      ]
+    },
+    {
+      "full_name": "plastic-labs/honcho",
+      "domain": "memory",
+      "subdomain": "memory-library",
+      "tier": 1,
+      "stars": 8508,
+      "forks": 0,
+      "license": null,
+      "created": "2023-09-10",
+      "pushed": "2026-12-15",
+      "open_issues": null,
+      "growth_7d": null,
+      "verified_at": "2026-12-17",
+      "note": "Memory library for building stateful agents，图谱通道在 Mirabase 对比中被提及，本周无新进展，只入库不收录。",
+      "stars_history": [
+        {
+          "date": "2026-12-17",
+          "stars": 8508
         }
       ]
     }

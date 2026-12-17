@@ -23,3 +23,15 @@
 - GitHub 不提供 7 日 star 增量接口，`growth_7d` 依赖自建快照或第三方逐日榜，缺失时置 `null` 并降权。
 - `github.com/trending` HTML 抓取常被导航截断，需用第三方榜单做线索 + 回源核实。
 - 自定义许可（NOASSERTION / Multica License / AGPL）会在聚合器里被过滤，需要人工判断商用边界。
+
+
+## v2.1.0 — 2026-12-17
+
+**新增**
+- **🧪 大模型实验室动态**：新增脚本 `scripts/labs.js`（`--fetch / --commit / --stats`），抓 OpenAI RSS、Anthropic 官网 /news 列表、Google DeepMind RSS 一手源；中文实验室走搜索线索（标「未回源」）。归档在 `assets/labs.json`。
+- 日报新增 `## 🧪 大模型实验室动态（N 条）` 章节；协议见 `references/protocol.md` 的「通道 D」。
+- `build-html.js` v3：**全屏 App Shell**（左侧轨道导航 / 顶部工具条 / 主阅读列；窄屏自动折叠为菜单），阅读进度条、浅/深色切换（记住偏好）、⌘K 快速跳转、六环节过滤芯片、分享/复制链接、回到顶部，单文件离线可用。保留 `.entry` / `domain` / `domain rising` 类名，旧校验脚本仍适用。
+
+**变更**
+- 页面在桌面端不再只占中部 ~760px：内容列随视口铺满，≤1080px 收起侧栏，≤640px 改扁平单列。
+- `references/protocol.md` 增加「通道 D —— 模型厂商动态」；`SKILL.md` 的流程表增加 2c / 8 两步。
