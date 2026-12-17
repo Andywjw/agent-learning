@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#05060b">
+<title>Agent 面试雷达 · 全部期次（2026-12-17 更新）</title>
+<style>
+
+*,*::before,*::after{box-sizing:border-box;-webkit-text-size-adjust:100%}
+:root{
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --bg:#05060b; --bg-elev:#0b0e1a; --card:#0e1322; --card-2:#121a2e; --line: rgba(255,255,255,.075);
+  --line-strong: rgba(255,255,255,.16);
+  --text:#eef1fb; --text-2:#b9c2d9; --muted:#7e8aa6; --dim:#5a6581;
+  --accent:#7c9bff; --accent-2:#b388ff;
+  --hot:#ff6b81; --warn:#f5b942; --ok:#34d399; --cyan:#22d3ee;
+  --grad: linear-gradient(135deg,#7c9bff,#b388ff 55%,#ff6b9d);
+  --grad-2: linear-gradient(135deg,#22d3ee,#34d399);
+  --ring: 0 0 0 1px rgba(255,255,255,.06), 0 20px 50px -20px rgba(0,0,0,.7);
+  --read: 0;
+  color-scheme: dark;
+}
+html[data-theme="light"]{
+  --bg:#f3f5fb; --bg-elev:#ffffff; --card:#ffffff; --card-2:#f6f8ff; --line: rgba(16,24,48,.08);
+  --line-strong: rgba(16,24,48,.16);
+  --text:#0f1730; --text-2:#33405f; --muted:#5d6a88; --dim:#8490ab;
+  --accent:#3b5bfd; --accent-2:#7b5cff;
+  --hot:#e0455f; --warn:#b7791f; --ok:#0f9d6e; --cyan:#0891b2;
+  --ring: 0 0 0 1px rgba(16,24,48,.06), 0 18px 40px -22px rgba(16,24,48,.35);
+  color-scheme: light;
+}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+html,body{margin:0;padding:0}
+body{background:var(--bg); color:var(--text); font-family:var(--font); line-height:1.66; -webkit-font-smoothing:antialiased; min-height:100vh; overflow-x:hidden; font-size:15px}
+body::before{content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background: radial-gradient(1100px 520px at 8% -8%, rgba(124,155,255,.18), transparent 60%), radial-gradient(900px 500px at 100% 0%, rgba(179,136,255,.13), transparent 55%), radial-gradient(700px 600px at 50% 110%, rgba(34,211,238,.08), transparent 60%)}
+html[data-theme="light"] body::before{opacity:.55}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(124,155,255,.35)}
+a:hover{border-bottom-color:var(--accent)}
+code{background:var(--card-2);padding:1px 6px;border-radius:6px;font-size:.88em;font-family:var(--mono);border:1px solid var(--line)}
+
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;background:transparent;pointer-events:none}
+.progress i{display:block;height:100%;width:calc(var(--read) * 100%);background:var(--grad);box-shadow:0 0 12px rgba(124,155,255,.7);transition:width .08s linear}
+
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);max-width:none;margin:0;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;padding:22px 16px 18px;display:flex;flex-direction:column;gap:18px;border-right:1px solid var(--line);background:linear-gradient(180deg,rgba(10,14,26,.7),rgba(10,14,26,.35));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);z-index:40}
+html[data-theme="light"] .side{background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.6))}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 6px}
+.brand-mark{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--grad);color:#fff;font-weight:800;font-size:12px;letter-spacing:-.5px;box-shadow:0 8px 24px -8px rgba(124,155,255,.8)}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text b{font-size:14.5px;letter-spacing:-.2px}
+.brand-text small{font-size:10.5px;color:var(--dim);margin-top:2px}
+.side-date{display:flex;align-items:baseline;gap:8px;padding:0 6px;color:var(--muted);font-size:11.5px}
+.side-date b{color:var(--text);font-size:20px;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.side-nav{display:flex;flex-direction:column;gap:2px;margin-top:4px;overflow:auto;padding-right:2px}
+.side-nav::-webkit-scrollbar{width:0}
+.nav-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:9px;color:var(--muted);font-size:12.5px;border:1px solid transparent;transition:all .15s ease}
+.nav-item:hover{color:var(--text);background:rgba(255,255,255,.035)}
+.nav-item.active{color:var(--text);background:var(--card-2);border-color:var(--line-strong)}
+.nav-item .nd{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;background:rgba(124,155,255,.14);color:var(--accent);font-size:10px;font-weight:700;flex:0 0 auto}
+.nav-item.active .nd{background:var(--grad);color:#fff}
+.nav-item .ncount{margin-left:auto;font-size:10.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+.nav-item .ncount.done{color:var(--ok)}
+.side-foot{margin-top:auto;padding:10px 6px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;font-size:11px;color:var(--dim)}
+.side-foot .theme-btn{align-self:flex-start}
+.side-stats{padding:10px 8px;background:var(--card);border:1px solid var(--line);border-radius:11px;font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.side-stats b{color:var(--text);font-variant-numeric:tabular-nums}
+.side-stats .bar{height:5px;border-radius:99px;background:var(--card-2);overflow:hidden}
+.side-stats .bar i{display:block;height:100%;background:var(--grad-2);width:0}
+
+.main{min-width:0;padding:22px clamp(14px,2vw,28px) 90px}
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:26px;flex-wrap:wrap}
+.topbar .title{display:flex;align-items:center;gap:10px;min-width:0}
+.topbar h1{margin:0;font-size:clamp(20px,2vw,26px);font-weight:750;letter-spacing:-.5px;white-space:nowrap}
+.topbar .title small{color:var(--muted);font-size:12px;margin-left:4px}
+.tools{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.icon-btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--text-2);font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s ease}
+.icon-btn:hover{color:var(--text);border-color:var(--line-strong);background:var(--card-2)}
+.icon-btn kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--dim)}
+.search-open{min-width:180px}
+
+.hero{margin-bottom:26px;position:relative;overflow:hidden;border-radius:18px;background:var(--card);border:1px solid var(--line);padding:0 0 18px;box-shadow:var(--ring)}
+.hero-top{position:relative;display:flex;gap:18px;align-items:flex-end;padding:22px 22px 16px;min-height:132px;color:#fff;background:radial-gradient(120% 120% at 0% 0%,#7c9bff 0%,#6d5bd0 38%,#3b2f7a 72%,#1a1740 100%)}
+.hero-top::after{content:"";position:absolute;right:-40px;top:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,157,.55),transparent 65%);filter:blur(10px)}
+.hero-date{font-size:44px;font-weight:800;letter-spacing:-2px;line-height:.95;font-variant-numeric:tabular-nums;position:relative;z-index:1}
+.hero-date small{display:block;font-size:11px;font-weight:600;letter-spacing:.5px;opacity:.75;margin-top:4px;text-transform:uppercase}
+.hero-sum{position:relative;z-index:1;font-size:12px;line-height:1.6;max-width:560px;opacity:.92}
+.hero-sum b{color:#fff}
+.hero-body{padding:16px 22px 0}
+.hero-text{font-size:12px;color:var(--muted);margin:0 0 2px}
+.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.stat{background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:19px;font-weight:750;letter-spacing:-.3px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}
+.stat span{font-size:10.5px;color:var(--dim)}
+.hero-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.hbadge{font-size:10.5px;padding:3px 8px;border-radius:6px;background:rgba(124,155,255,.12);color:var(--accent);border:1px solid rgba(124,155,255,.22)}
+.hbadge.ok{background:rgba(52,211,153,.12);color:var(--ok);border-color:rgba(52,211,153,.25)}
+
+.filterbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;align-items:center;color:var(--muted);font-size:12px}
+.filterbar .fl{font-size:10.5px;color:var(--dim);margin-right:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--text-2);cursor:pointer;font-family:inherit;transition:all .15s ease}
+.chip:hover{color:var(--text);border-color:var(--line-strong)}
+.chip.on{background:var(--grad);border-color:transparent;color:#fff;font-weight:600}
+.filterbar .result{margin-left:auto;font-size:11px;color:var(--dim)}
+
+section{margin-bottom:34px;scroll-margin-top:78px}
+.domain-head{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.domain-head h2{display:flex;align-items:center;gap:10px;margin:0;font-size:16px;font-weight:750;letter-spacing:-.3px;padding:0 0 10px;border-bottom:1px solid var(--line);width:100%;flex-wrap:wrap}
+.domain-head h2 .num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--grad);color:#fff;font-size:11px;font-weight:750;flex:0 0 auto}
+.domain-head h2 .dname{color:var(--text)}
+.domain-head h2 .count{margin-left:auto;font-size:11px;font-weight:550;color:var(--muted);background:var(--card-2);border:1px solid var(--line);padding:2px 9px;border-radius:99px}
+
+.entry{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 12px;margin-bottom:10px;box-shadow:var(--ring);transition:border-color .18s ease;overflow:hidden}
+.entry::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--grad);opacity:0;transition:opacity .18s ease}
+.entry:hover::before{opacity:1}
+.entry:hover{border-color:var(--line-strong)}
+.entry-head{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.entry-repo{display:inline-block;font-size:15.5px;font-weight:700;letter-spacing:-.2px;line-height:1.4;color:var(--text);border-bottom:1px solid transparent;word-break:break-word;width:fit-content;max-width:100%}
+.entry-repo:hover{color:var(--accent);border-bottom-color:rgba(124,155,255,.4)}
+.entry-meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.entry-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;align-items:start}
+.entry-field{display:flex;gap:10px;margin:0;font-size:13px;line-height:1.72;color:var(--muted);grid-column:span 1}
+.entry-field.usecase,.entry-field.potential{grid-column:1/-1}
+.entry-fields > .entry-field:only-child{grid-column:1/-1}
+.flabel{flex:0 0 auto;align-self:flex-start;font-size:10px;font-weight:700;color:var(--accent);background:rgba(124,155,255,.10);border:1px solid rgba(124,155,255,.22);padding:2px 7px;border-radius:6px;line-height:1.5;white-space:nowrap;margin-top:1px}
+.ftext{min-width:0}
+
+/* 面试题卡 */
+.entry-q{border-radius:16px;padding:18px 18px 14px}
+.entry-q .entry-head{gap:10px;margin-bottom:14px}
+.q-top{display:flex;align-items:center;gap:7px}
+.q-level{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--accent);background:rgba(124,155,255,.12);border:1px solid rgba(124,155,255,.28);padding:1px 7px;border-radius:6px}
+.q-hot{font-size:10.5px;font-weight:700;color:#fff;background:linear-gradient(135deg,#ff6b81,#f43f5e);padding:1px 7px;border-radius:6px}
+.q-date{margin-left:auto;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+.q-title{font-size:16px;font-weight:700;line-height:1.5;letter-spacing:-.2px}
+.q-actions{display:flex;gap:7px;flex-wrap:wrap}
+.q-toggle,.q-master{font-size:11px;font-family:inherit;border:1px solid var(--line);background:var(--card-2);color:var(--text-2);border-radius:8px;padding:4px 11px;cursor:pointer;transition:all .15s ease}
+.q-toggle:hover,.q-master:hover{color:var(--text);border-color:var(--line-strong)}
+.q-toggle{color:var(--accent);border-color:rgba(124,155,255,.3);background:rgba(124,155,255,.08);font-weight:600}
+.q-master.mastered{color:var(--ok);border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.12);font-weight:600}
+.entry-q.mastered{opacity:.72}
+.entry-q.mastered::before{opacity:1;background:var(--grad-2)}
+.q-answer[hidden]{display:none}
+.q-skeleton{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.72;color:var(--text-2);background:rgba(245,185,66,.06);border-left:3px solid rgba(245,185,66,.55);border-radius:0 10px 10px 0;padding:10px 12px;margin-bottom:8px}
+.skeleton-label{flex:0 0 auto;font-size:10px;font-weight:700;color:var(--warn);background:rgba(245,185,66,.12);border:1px solid rgba(245,185,66,.3);padding:2px 7px;border-radius:6px;margin-top:1px}
+.q-source{font-size:11.5px;color:var(--dim);margin:8px 0 0;line-height:1.6}
+.q-docs{display:flex;gap:10px;margin:8px 0 0;font-size:11.5px;color:var(--muted)}
+.q-docs .flabel{color:var(--cyan);background:rgba(34,211,238,.09);border-color:rgba(34,211,238,.22)}
+.entry-field.pitfall .flabel{color:var(--hot);background:rgba(255,107,129,.10);border-color:rgba(255,107,129,.28)}
+
+blockquote{margin:14px 0 0;padding:12px 15px;font-size:12.5px;line-height:1.72;color:var(--text-2);background:linear-gradient(90deg,rgba(124,155,255,.10),rgba(124,155,255,.03));border-left:3px solid var(--accent);border-radius:0 12px 12px 0;display:flex;gap:9px;align-items:flex-start}
+blockquote .tag{flex:0 0 auto;display:inline-block;font-size:10px;font-weight:700;color:#fff;background:var(--grad);padding:2px 7px;border-radius:6px;margin-top:2px}
+.concl-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;align-items:stretch}
+.concl{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;box-shadow:var(--ring);height:100%}
+.concl-num{flex:0 0 auto;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--accent);background:rgba(124,155,255,.1);border:1px solid rgba(124,155,255,.22);border-radius:7px;padding:3px 7px;height:fit-content;margin-top:2px}
+.concl-text{margin:0;font-size:13.5px;line-height:1.75;color:var(--text-2);min-width:0;overflow-wrap:anywhere}
+.concl-text .lead{color:var(--text);font-weight:700}
+
+.entry-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(560px,1fr));gap:12px;align-items:start}
+.entry-grid > .entry{margin-bottom:0}
+
+.misc h2{font-size:14px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--ring)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+thead th{position:sticky;top:0;background:var(--card-2);color:var(--muted);font-weight:600;font-size:11px;text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+tbody td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--text-2)}
+tbody tr:last-child td{border-bottom:0}
+.grp{font-size:12px;font-weight:650;color:var(--accent);margin:16px 0 6px}
+.logline{font-size:12px;color:var(--muted);margin:4px 0;padding-left:14px;position:relative;line-height:1.65}
+.logline::before{content:"";position:absolute;left:3px;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+footer{max-width:1440px;margin:0 auto;padding:26px 36px 46px;font-size:11px;color:var(--dim);text-align:center;line-height:1.9}
+
+.to-top{position:fixed;right:22px;bottom:22px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text-2);display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(10px);pointer-events:none;transition:all .2s ease;z-index:50;font-size:16px;box-shadow:0 8px 28px -8px rgba(0,0,0,.6)}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{color:var(--text);border-color:var(--line-strong)}
+
+.cmdk{position:fixed;inset:0;z-index:80;background:rgba(4,6,12,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;padding:12vh 16px 0;justify-content:center;align-items:flex-start}
+.cmdk.open{display:flex}
+.cmdk-panel{width:min(620px,100%);background:var(--bg-elev);border:1px solid var(--line-strong);border-radius:16px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8);overflow:hidden}
+.cmdk-input{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.cmdk-input input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font-size:14px;font-family:inherit}
+.cmdk-input kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--dim)}
+.cmdk-list{max-height:52vh;overflow:auto;padding:6px}
+.cmdk-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;cursor:pointer;font-size:12.5px;color:var(--text-2)}
+.cmdk-item:hover,.cmdk-item.on{background:var(--card-2);color:var(--text)}
+.cmdk-item .ci-kind{font-size:10px;color:var(--dim);margin-left:auto;flex:0 0 auto}
+.cmdk-empty{padding:22px;text-align:center;color:var(--dim);font-size:12px}
+
+@media (max-width:1080px){
+  .app{grid-template-columns:1fr}
+  .entry-grid{grid-template-columns:1fr}
+  .side{position:fixed;left:0;top:0;bottom:0;width:264px;transform:translateX(-102%);transition:transform .22s ease;height:100vh;box-shadow:24px 0 60px -20px rgba(0,0,0,.6)}
+  body.nav-open .side{transform:none}
+  body.nav-open::after{content:"";position:fixed;inset:0;background:rgba(4,6,12,.55);z-index:35}
+  .menu-btn{display:inline-flex!important}
+  .main{padding:18px 14px 90px}
+  footer{padding:24px 18px 40px}
+}
+@media (max-width:640px){
+  body{font-size:14.5px}
+  .main{padding:12px 10px 100px}
+  .entry{padding:15px 14px 12px;border-radius:14px}
+  .entry-fields{grid-template-columns:1fr}
+  .concl-list{grid-template-columns:1fr}
+  .entry-field{flex-direction:column;gap:5px}
+  .hero-top{min-height:0;padding:16px 14px 12px;gap:12px}
+  .hero-date{font-size:32px;letter-spacing:-1px}
+  .hero-body{padding:14px 14px 0}
+  .hero{padding-bottom:14px}
+  .hero-stats{grid-template-columns:repeat(3,1fr)}
+  .stat{padding:8px 9px}
+  .stat b{font-size:16px}
+  .topbar{gap:8px;margin-bottom:18px}
+  .topbar h1{font-size:19px}
+  .tools{gap:6px;margin-left:0;width:100%}
+  .icon-btn{padding:0 10px;height:32px}
+  .table-wrap{overflow:visible;border:0;background:none}
+  table{display:block}
+  thead{display:none}
+  tbody{display:block}
+  tbody tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 13px;margin-bottom:9px}
+  tbody td{display:block;border:0;padding:0}
+  .to-top{right:14px;bottom:70px}
+}
+
+.issue{padding-top:26px;margin-top:30px;border-top:1px solid var(--line);scroll-margin-top:72px}
+.issue:first-of-type{border-top:0;padding-top:6px;margin-top:6px}
+.issue-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.badge-date{font-size:18px;font-weight:750;letter-spacing:-.3px}
+.badge-latest{font-size:10px;font-weight:700;color:#fff;padding:2px 8px;border-radius:6px;background:var(--grad)}
+.issue-meta{font-size:11.5px;color:var(--muted);line-height:1.6}
+.issue-body{margin-top:12px}
+.issue-body h2{font-size:14px}
+.issue-body section{margin-bottom:20px}
+.issue + .issue .badge-date{color:var(--muted)}
+.datebar{display:flex;flex-wrap:wrap;gap:6px}
+.navlink{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:6px 12px;border-radius:9px;background:var(--card-2);color:var(--text-2);border:1px solid var(--line);text-decoration:none;font-variant-numeric:tabular-nums;transition:all .15s ease}
+.navlink:hover{color:var(--text);border-color:var(--line-strong)}
+.navlink.latest{background:var(--grad);border-color:transparent;color:#fff;font-weight:700}
+</style>
+</head>
+<body>
+<div class="progress"><i></i></div>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><span class="brand-mark">AI</span><span class="brand-text"><b>Agent 面试雷达</b><small>全部 1 期 · 最新 2026-12-17</small></span></div>
+    <div class="side-date"><b>12-17</b><span>2026 · 合并索引</span></div>
+    <nav class="side-nav">
+      <a class="nav-item issue-link" href="#d-2026-12-17" data-custom="1" data-issue="2026-12-17"><span class="nd">✦</span><span>12-17</span><span class="ncount">最新</span></a>
+      <a class="nav-item" href="#" data-custom="1" id="navTopBtn"><span class="nd">↑</span><span>回到顶部</span></a>
+    </nav>
+    <div class="side-foot">
+      <span>断网可读 · 单文件</span>
+      <button class="icon-btn theme-btn" type="button"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>切换主题</span></button>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" style="display:none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg><span>期次</span></button>
+      <div class="title"><h1>Agent 面试雷达 · 全部期次</h1></div>
+      <div class="tools">
+        <button class="icon-btn share-btn" type="button"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg><span class="so-text">分享</span></button>
+        <button class="icon-btn theme-btn" type="button"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>主题</span></button>
+      </div>
+    </div>
+    <div class="hero">
+      <div class="hero-top">
+        <div class="hero-date">12-17<small>2026 · AGENT 面试雷达</small></div>
+        <div class="hero-sum"><b>全部 1 期</b><br>按日期倒序合并 · 左侧目录 / 顶部日期条 / ⌘K 都能跳</div>
+      </div>
+      <div class="hero-body"><div class="datebar"><a class="navlink latest" href="#d-2026-12-17">12-17</a></div></div>
+    </div>
+    
+<article class="issue is-latest" id="d-2026-12-17">
+  <div class="issue-head">
+    <span class="badge-date">2026-12-17</span>
+    <span class="badge-latest">最新</span>
+    <span class="issue-meta">生成于 2026-12-17 20:40:00</span>
+  </div>
+  <div class="issue-body"><section class="conclusions" id="d-concl" data-domain="本周结论">
+<header class="domain-head"><h2><span class="num">✦</span><span class="dname">本周结论</span><span class="count">3 条</span></h2></header>
+<div class="concl-list">
+<div class="concl"><span class="concl-num">01</span><p class="concl-text"><span class="lead">2026 年 Agent 岗的考纲已经从「你会不会用 LLM」变成「你能不能设计一个受控运行时」。</span> 面试官爱问 ReAct 到底在循环什么、循环失控怎么防、终止与收敛怎么设计——答不出『上下文、状态、预算、工具集、终止』这五样，会被判成只会写 prompt。</p></div>
+<div class="concl"><span class="concl-num">02</span><p class="concl-text"><span class="lead">「上下文工程」与「Agent 评测」是今年新增的两个硬门槛。</span> 上下文题考的是取舍（压缩丢什么、长上下文为什么还会 Lost in the Middle），评测题考的是方法论（没有 Ground Truth 怎么评、benchmark 能不能信）——这两块 2025 年的面经里几乎没有。</p></div>
+<div class="concl"><span class="concl-num">03</span><p class="concl-text"><span class="lead">RAG 题的半衰期只剩一年。</span> 向量检索→混合检索→Rerank→高级优化（GraphRAG / HyDE / 语义分块）这条链路仍然必考，但面试官已开始追问「你的 RAG 评测怎么做」——只会背链路、答不出评测与几亿级文档下的权限过滤，会被当成做过 demo。</p></div>
+</div>
+</section>
+<section class="domain" id="d1" data-domain="Agent 运行时与循环（Harness）">
+<header class="domain-head"><h2><span class="num">1</span><span class="dname">Agent 运行时与循环（Harness）</span><span class="count">10 题</span></h2></header>
+<div class="entry-grid"><article class="entry entry-q level-L1" id="q-0" data-domain="Agent 运行时与循环（Harness）" data-level="L1" data-hot="1">
+<div class="entry-head"><div class="q-top"><span class="q-level">L1</span><span class="q-hot">高频</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://github.com/youngyangyang04/llm-master/blob/main/docs/interview/llm/agent_interview.md" target="_blank" rel="noopener noreferrer">Agent 和 Workflow 的本质区别是什么？生产里为什么常见混合架构？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-0">显示答案</button><button class="q-master" type="button" data-qid="q-0" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-0">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>Workflow = 代码控制流程；Agent = 模型控制流程；Agent 要配终止条件、预算与可观测性；混合架构是生产常态：状态机主干 + Agent 节点。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">Workflow 的流程由代码预先编排（节点、边、条件分支都写死），模型只在节点内做判断，可控、可测、成本可预估；Agent 把『下一步做什么』交给模型在循环里决定（LLM 定策略 → 调工具 → 看结果 → 决定继续或停止），能处理开放式任务，但不可预测、难以测试。生产里最常见的是混合：主干走 Workflow（状态机、审批、计费），把开放步骤包成 Agent 节点，并给 Agent 加最大步数、预算、工具白名单与人工接管点。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">只说『Agent 更智能』而没有提可控性、成本与可测性的取舍。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">如何判断一个需求该用 Workflow 还是 Agent？</span></p>
+<p class="q-source">面经与题库高频：美团、蚂蚁、字节的 Agent 岗一面均从『你项目里哪些是 Workflow、哪些是 Agent』切入。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://github.com/youngyangyang04/llm-master/blob/main/docs/interview/llm/agent_interview.md" target="_blank" rel="noopener noreferrer">youngyangyang04/llm-master</a>、<a href="https://github.com/bcefghj/learn-nanobot/blob/main/docs/13-interview-bagua/README.md" target="_blank" rel="noopener noreferrer">bcefghj/learn-nanobot</a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L1" id="q-1" data-domain="Agent 运行时与循环（Harness）" data-level="L1" data-hot="1">
+<div class="entry-head"><div class="q-top"><span class="q-level">L1</span><span class="q-hot">高频</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://github.com/youngyangyang04/llm-master/blob/main/docs/interview/llm/loop_engineering_interview.md" target="_blank" rel="noopener noreferrer">ReAct 循环是怎么工作的？循环里到底在循环什么？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-1">显示答案</button><button class="q-master" type="button" data-qid="q-1" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-1">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>Though → Action → Observation → 继续或结束；五类受控变量：上下文、状态、预算、工具集、终止；纯 Prompt 版 ReAct 的裂缝在长任务中会暴露。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">ReAct = Reason → Act → Observe 的循环：模型先产生思考（Thought），再输出一个工具调用（Action），运行时执行拿到观察结果（Observation）回填上下文，如此往复直到给出 Final Answer。把循环拆开看，流动的其实只有五样东西：上下文（每轮要选、要压、要截）、状态与记忆（独立存、跨轮传递）、预算（步数 / token / 钱）、可用工具集（可动态变）、终止与收敛判断（最难，不能全信模型）。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">只背三个英文单词，不说循环的终止条件与上下文治理。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">ReAct 循环失控或死循环怎么防？只做 Prompt 的 ReAct 到生产会踩哪些坑？</span></p>
+<p class="q-source">『循环里流动的五样东西』出自 llm-master 的 Loop Engineering 面试题，是 2026 年 Agent Loop 题的标准答法。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://github.com/youngyangyang04/llm-master/blob/main/docs/interview/llm/loop_engineering_interview.md" target="_blank" rel="noopener noreferrer">youngyangyang04/llm-master</a>、<a href="https://github.com/youngyangyang04/llm-master/blob/main/docs/interview/llm/agent_interview.md" target="_blank" rel="noopener noreferrer">youngyangyang04/llm-master</a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L2" id="q-2" data-domain="Agent 运行时与循环（Harness）" data-level="L2" data-hot="0">
+<div class="entry-head"><div class="q-top"><span class="q-level">L2</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://github.com/youngyangyang04/llm-master/blob/main/docs/interview/llm/loop_engineering_interview.md" target="_blank" rel="noopener noreferrer">Agent 循环为什么会失控？如何设计终止与收敛判断？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-2">显示答案</button><button class="q-master" type="button" data-qid="q-2" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-2">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>失控三因：无进展、上下文膨胀、错误回填；四层防线：预算 / 无进展检测 / 完成条件 / 超时；终止要由运行时兜底，不能只信模型。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">失控有三类原因：模型反复调同一个工具（无进展检测缺失）、每轮上下文膨胀挤掉关键指令、工具报错被原样回填导致模型重试同一错。工程上做四层：①预算硬顶（最大步数、最大 token、最大成本）；②无进展检测（连续 N 轮状态无变化或工具参数相同就停）；③结构化完成条件（让模型输出 done 字段而不是靠猜它是否结束，或用验收器判断）；④沙箱级超时。终止判断『不能全信模型』——最后一步要由运行时校验，可疑结果转人工。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">只用一个 max_iterations 就当解决了终止问题。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">如果模型一直说『快好了』但没产出，你怎么判断？</span></p>
+<p class="q-source">字节、腾讯 Agent 一面都会追问『你的循环上限怎么定、超了怎么办』。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://github.com/youngyangyang04/llm-master/blob/main/docs/interview/llm/loop_engineering_interview.md" target="_blank" rel="noopener noreferrer">youngyangyang04/llm-master</a>、<a href="https://cloud.tencent.com.cn/developer/article/2804243" target="_blank" rel="noopener noreferrer">2026AI面试题：如果让你从零设计</a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L1" id="q-3" data-domain="Agent 运行时与循环（Harness）" data-level="L1" data-hot="1">
+<div class="entry-head"><div class="q-top"><span class="q-level">L1</span><span class="q-hot">高频</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://github.com/youngyangyang04/llm-master/blob/main/docs/interview/llm/agent_interview.md" target="_blank" rel="noopener noreferrer">Function Calling 底层是怎么实现的？为什么模型『会调用工具』？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-3">显示答案</button><button class="q-master" type="button" data-qid="q-3" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-3">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>模型只生成调用块，运行时才真正执行；四步：schema 下发 → tool_call → 执行 → 结果回填；工具描述质量 = 调用正确率。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">模型本身并不执行工具——它只是被训练成在需要时按约定格式吐出一个工具调用块（名字 + JSON 参数）。四步：①应用把工具 schema 随请求发给模型；②模型按训练时学到的格式生成 tool_call；③运行时代理执行真实工具并拿到结果；④结果作为工具消息回填上下文，模型继续。『底层实现』的关键是：工具描述的质量决定调用正确率（名称、描述、参数约束、枚举、示例），所以更像 prompt engineering 而非函数调用。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">说『模型自己调用的』而不提运行时与结果回填。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">并行调用怎么处理？工具坏了模型反复调用怎么防？</span></p>
+<p class="q-source">美团 2026 一面：工具调用与 RAG 并列必考，追问在『效果验证与工程边界』。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://github.com/youngyangyang04/llm-master/blob/main/docs/interview/llm/agent_interview.md" target="_blank" rel="noopener noreferrer">youngyangyang04/llm-master</a>、<a href="https://www.wondercv.com/mianjing/meituan-2026-709/" target="_blank" rel="noopener noreferrer">美团大模型应用开发一面面经（2026</a>、<a href="https://www.wondercv.com/mianjing/meituan-2026-709/" target="_blank" rel="noopener noreferrer">wondercv.com</a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L2" id="q-4" data-domain="Agent 运行时与循环（Harness）" data-level="L2" data-hot="0">
+<div class="entry-head"><div class="q-top"><span class="q-level">L2</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://cloud.tencent.com.cn/developer/article/2804243" target="_blank" rel="noopener noreferrer">如何设计一个让模型好用的工具（tool schema）？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-4">显示答案</button><button class="q-master" type="button" data-qid="q-4" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-4">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>描述按使用时机写，不按实现写；参数少、枚举全、返回压缩；错误可行动；工具之间正交。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">四个原则：①名称与描述按『什么时候用、什么时候不用』写，而不是按内部实现写；②参数尽量少，必填项收敛，枚举值写全；③返回给模型的是压缩后的 observation（关键字段 + 截断策略），不是原始 API JSON；④错误返回要可行动（告诉模型下一步该怎么改），而不是只给一个 500。工具之间要尽量正交，避免两个工具语义重叠导致选择困难。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">把接口文档原文当工具描述丢给模型。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">工具超过 20 个怎么让模型选对（工具路由、分组、检索）？</span></p>
+<p class="q-source">工具设计题在字节、腾讯的 Agent 架构面里高频出现。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://github.com/youngyangyang04/llm-master/blob/main/docs/interview/llm/agent_interview.md" target="_blank" rel="noopener noreferrer">youngyangyang04/llm-master</a>、<a href="https://github.com/bcefghj/learn-nanobot/blob/main/docs/13-interview-bagua/README.md" target="_blank" rel="noopener noreferrer">bcefghj/learn-nanobot</a>、<a href="https://www.nowcoder.com/discuss/950796586802479104" target="_blank" rel="noopener noreferrer">nowcoder.com</a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L2" id="q-5" data-domain="Agent 运行时与循环（Harness）" data-level="L2" data-hot="1">
+<div class="entry-head"><div class="q-top"><span class="q-level">L2</span><span class="q-hot">高频</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://cloud.tencent.com.cn/developer/article/2784366" target="_blank" rel="noopener noreferrer">MCP 协议解决什么问题？MCP 和 A2A 怎么协同？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-5">显示答案</button><button class="q-master" type="button" data-qid="q-5" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-5">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>MCP 解 N×M 集成爆炸；Tools/Resources/Prompts + stdio/Streamable HTTP；A2A 管 Agent 之间协作（发现、委托、状态）；MCP 纵向，A2A 横向，可共存。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">MCP（Model Context Protocol）解决的是 N×M 集成爆炸——每个 Agent 分别接每个工具/数据源是 N×M，统一协议后变成 N+M：Agent 作为 Host/Client 连到 MCP Server，Server 暴露 Tools / Resources / Prompts 三类能力，传输支持 stdio 与 Streamable HTTP。A2A 是『Agent 对 Agent』的协作协议（能力发现、任务委托、状态同步）。面试里的关键判断：MCP 管『向下』接工具与上下文（纵向），A2A 管『横向』找其他 Agent 协作（水平），两者在系统里可以同时出现。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">只会背『MCP 是标准协议』，说不出它解决的是 N×M。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">MCP 的安全风险有哪些（工具投毒、越权）？怎么设计 MCP Server 的权限？</span></p>
+<p class="q-source">腾讯 2026AI 面试题把 MCP×A2A 协同列为高频题，答案强调『方向不同』。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://github.com/youngyangyang04/llm-master/blob/main/docs/interview/llm/agent_interview.md" target="_blank" rel="noopener noreferrer">youngyangyang04/llm-master</a>、<a href="https://cloud.tencent.com.cn/developer/article/2784366" target="_blank" rel="noopener noreferrer">2026AI面试题：MCP 协议和 </a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L2" id="q-6" data-domain="Agent 运行时与循环（Harness）" data-level="L2" data-hot="0">
+<div class="entry-head"><div class="q-top"><span class="q-level">L2</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://cloud.tencent.com.cn/developer/article/2795222" target="_blank" rel="noopener noreferrer">Subagent（子 Agent）模式有什么优势与挑战？父 Agent 调用子 Agent 时要注意什么边界？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-6">显示答案</button><button class="q-master" type="button" data-qid="q-6" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-6">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>优势：上下文隔离、专职化、可并行；挑战：传递成本、结果合并、失败重试、权限边界；推荐做法：主 Agent 规划+验收，子 Agent 执行。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">优势：①隔离——子 Agent 有独立的上下文窗口与工具集，不会污染主上下文，也不把大量中间结果回流；②专职——子 Agent 的提示词与工具可以按任务特化；③并行——多个子 Agent 可同时跑。挑战：①上下文传递成本（传多少给子 Agent、怎么压）；②结果合并与冲突（谁说了算）；③失败处理（子 Agent 失败要不要重试、重试预算算谁的）；④权限继承（子 Agent 默认不该拿到父 Agent 全部权限）。常见成为『主 Agent 只做规划与验收，执行交给子 Agent』。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">只说『拆任务更快』，不谈上下文隔离与失败处理。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">子 Agent 返回的结果你怎么验收？子 Agent 能不能反过来调用父 Agent？</span></p>
+<p class="q-source">腾讯 2026AI 面试题：Subagent 委派与多 Agent 边界治理。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://cloud.tencent.com.cn/developer/article/2795222" target="_blank" rel="noopener noreferrer">2026AI面试题：子 Agent（</a>、<a href="https://cloud.tencent.com.cn/developer/article/2792724" target="_blank" rel="noopener noreferrer">2026AI面试题：多 Agent </a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L3" id="q-7" data-domain="Agent 运行时与循环（Harness）" data-level="L3" data-hot="1">
+<div class="entry-head"><div class="q-top"><span class="q-level">L3</span><span class="q-hot">高频</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://cloud.tencent.com.cn/developer/article/2804243" target="_blank" rel="noopener noreferrer">如果让你从零设计一个 Agent 框架，你会优先实现哪些核心模块？为什么？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-7">显示答案</button><button class="q-master" type="button" data-qid="q-7" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-7">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>优先序：模型适配 → 工具闭环 → 状态/终止 → 安全 → 可观测 → 记忆/多 Agent；本质是受控运行时，不是 API 包装；把循环状态显式化才能暂停、恢复、回放。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">按依赖顺序分优先级：①模型适配层（统一多厂商的文本、结构化输出、tool call、流式、重试/超时/错误映射、token 与成本记录）——没有它，上层会到处散落模型差异；②工具闭环（注册、schema 校验、执行、结果压缩、错误可行动）；③状态与终止（把循环状态显式化，可暂停/恢复、可回放，配最大步数与预算）；④安全与权限（工具白名单、最小权限、危险操作人工确认 human-in-the-loop）；⑤可观测性（trace、日志、回放、指标）；⑥才谈记忆与多 Agent。核心判断：Agent 框架的本质不是 SDK 包装，而是一个『在受限边界内让模型自主决策』的受控运行时。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">一上来就讲多 Agent 编排和记忆，跳过了适配层、终止与权限。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">这套框架怎么跑得比手写循环更好？生产风险（无限循环、工具误用、权限越界、状态丢失）怎么兜底？</span></p>
+<p class="q-source">腾讯 2026AI 面试题：从零设计 Agent 框架的优先模块与生产风险。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://cloud.tencent.com.cn/developer/article/2804243" target="_blank" rel="noopener noreferrer">2026AI面试题：如果让你从零设计</a>、<a href="https://github.com/ranxi2001/zero2Agent/blob/main/learn-agent-interview/04-memory-context/index.md" target="_blank" rel="noopener noreferrer">ranxi2001/zero2Agent</a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L2" id="q-8" data-domain="Agent 运行时与循环（Harness）" data-level="L2" data-hot="0">
+<div class="entry-head"><div class="q-top"><span class="q-level">L2</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://cloud.tencent.com.cn/developer/article/2792724" target="_blank" rel="noopener noreferrer">多 Agent 协作有哪些常见编排模式？各自适合什么场景？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-8">显示答案</button><button class="q-master" type="button" data-qid="q-8" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-8">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>编排模式 = 角色如何分工、上下文如何传递、出错谁恢复；四类：主管、流水线、讨论、分层；多 Agent 的成本与协调开销是最大风险。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">常见模式：①主管/分工（主 Agent 拆任务、分派、汇总）——适合任务清晰、可并行的场景；②流水线（研究→写→审→发）——适合有固定处理阶段的场景；③讨论/辩论（多角色互相质疑）——适合需要多视角、答案质量优先、成本较高的场景；④分层/组织（主管→班组→执行）——适合大型项目。选择依据是任务是否需要角色分工、上下文是否要隔离、出错时谁负责恢复——模式要服务任务，不要为了『看起来高级』上多 Agent。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">列举一堆模式但不谈选型依据。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">多 Agent 系统里你如何处理共享状态的冲突？</span></p>
+<p class="q-source">腾讯 2026AI 面试题：多 Agent 协作编排模式及其适用场景。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://cloud.tencent.com.cn/developer/article/2792724" target="_blank" rel="noopener noreferrer">2026AI面试题：多 Agent </a>、<a href="https://mj.mianlingai.com/interview/tencent-agent-single-vs-multi-959922094370820096/" target="_blank" rel="noopener noreferrer">mianlingai.com</a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L2" id="q-9" data-domain="Agent 运行时与循环（Harness）" data-level="L2" data-hot="0">
+<div class="entry-head"><div class="q-top"><span class="q-level">L2</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://cloud.tencent.com.cn/developer/article/2784366" target="_blank" rel="noopener noreferrer">Agent 的权限与安全怎么设计（提示注入、越权、人工接管）？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-9">显示答案</button><button class="q-master" type="button" data-qid="q-9" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-9">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>输入标数据 / 工具白名单 / 沙箱 / 审计；危险操作强制人工确认；默认拒绝，过滤下推到执行层。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">四层：①输入侧——把不可信内容（网页、文档）标成数据而非指令，做注入检测（但别只靠检测）；②工具侧——最小权限、工具白名单、参数校验、危险操作（支付、删除、外发）强制 human-in-the-loop；③执行侧——沙箱（容器/worktree）、网络出口限制、审计日志；④事后——trace 回放、异常行为告警。核心原则：默认拒绝、权限过滤下推到检索/执行层而不是靠模型自觉。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">回答「提示词里写不要做危险操作就行」。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">提示注入防不住时，怎么设计「即使被注入也不会出事」的权限？</span></p>
+<p class="q-source">腾讯 MCP×A2A 面试题涉及工具安全与越权；Agent 框架题也把权限列为必答模块。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://cloud.tencent.com.cn/developer/article/2784366" target="_blank" rel="noopener noreferrer">2026AI面试题：MCP 协议和 </a>、<a href="https://cloud.tencent.com.cn/developer/article/2804243" target="_blank" rel="noopener noreferrer">2026AI面试题：如果让你从零设计</a></span></p>
+</div>
+</article>
+</div><blockquote class="verdict"><span class="tag">判断</span><span>本周 harness 题的高频区完全落在「循环治理」——ReAct 五要素、失控与终止、工具设计与 MCP/A2A 四件套；如果只能背一题，背「循环里流动的五样东西」。</span></blockquote>
+</section>
+<section class="domain" id="d2" data-domain="RAG 与检索">
+<header class="domain-head"><h2><span class="num">2</span><span class="dname">RAG 与检索</span><span class="count">6 题</span></h2></header>
+<div class="entry-grid"><article class="entry entry-q level-L1" id="q-10" data-domain="RAG 与检索" data-level="L1" data-hot="1">
+<div class="entry-head"><div class="q-top"><span class="q-level">L1</span><span class="q-hot">高频</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://github.com/youngyangyang04/llm-master/blob/main/docs/interview/llm/rag_interview.md" target="_blank" rel="noopener noreferrer">RAG 是什么？完整链路有哪几步？为什么模型需要 RAG？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-10">显示答案</button><button class="q-master" type="button" data-qid="q-10" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-10">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>三大价值：知识截止、私有数据、幻觉；离线建库 + 在线检索生成，七步链路；切块与解析质量是链路里最容易被低估的一步。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">RAG（检索增强生成）在大模型生成回答前，先从外部知识库检索相关内容放进 Prompt，让模型『带着证据』回答。它解决三个问题：知识截止（模型不知道新信息）、私有数据触达不到、幻觉。链路七步：文档加载 → 解析与清洗 → 切块（chunking）→ 向量化（embedding）→ 索引入库 → 检索（向量/关键词/混合）→ 重排（rerank）→ 拼 Prompt 生成。离线侧是建库，在线侧是检索与生成。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">说『RAG 就是向量检索』，漏掉解析、切块、重排。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">RAG 和微调怎么选？什么时候不能只用 RAG？</span></p>
+<p class="q-source">美团 2026 一面真题：RAG 检索与工具调用的效果验证。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://github.com/youngyangyang04/llm-master/blob/main/docs/interview/llm/rag_interview.md" target="_blank" rel="noopener noreferrer">youngyangyang04/llm-master</a>、<a href="https://www.wondercv.com/mianjing/meituan-2026-709/" target="_blank" rel="noopener noreferrer">美团大模型应用开发一面面经（2026</a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L2" id="q-11" data-domain="RAG 与检索" data-level="L2" data-hot="1">
+<div class="entry-head"><div class="q-top"><span class="q-level">L2</span><span class="q-hot">高频</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://github.com/youngyangyang04/llm-master/blob/main/docs/interview/llm/rag_interview.md" target="_blank" rel="noopener noreferrer">纯向量检索有什么问题？为什么要混合检索 + Rerank？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-11">显示答案</button><button class="q-master" type="button" data-qid="q-11" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-11">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>向量检索漏精确词；混合 = 向量 + BM25 + RRF；两段式：召回用双塔，重排用 cross-encoder；Rerank 效果显著但增加延迟，要控候选数。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">纯向量检索靠语义相似度，遇到精确匹配、专业术语、专有名词、数字编号时会漏召回（query 和文档语义相近不等于包含答案）。混合检索同时跑向量检索与 BM25 关键词检索，把两路结果用 RRF（Reciprocal Rank Fusion）融合去重。检索之后再做 Rerank（cross-encoder 精排）：初筛用快的双塔（召回率高但排序不准），精排用慢的 cross-encoder（query 与文档拼接打分，精度高但贵）。分两段的路由逻辑就是：先用便宜的方法保证召回，再用贵的方法保证精度。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">只说『混合更准』，说不出 RRF 与两段式的原因。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">Rerank 的候选数怎么定？RRF 的公式？</span></p>
+<p class="q-source">RAG 高频题：向量检索、混合检索、Rerank 三连。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://github.com/youngyangyang04/llm-master/blob/main/docs/interview/llm/rag_interview.md" target="_blank" rel="noopener noreferrer">youngyangyang04/llm-master</a>、<a href="https://github.com/guocong-bincai/ai-interview-guide/blob/main/docs/20-rag-advanced-optimization/README.md" target="_blank" rel="noopener noreferrer">guocong-bincai/ai-interview-guide</a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L2" id="q-12" data-domain="RAG 与检索" data-level="L2" data-hot="1">
+<div class="entry-head"><div class="q-top"><span class="q-level">L2</span><span class="q-hot">高频</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://github.com/youngyangyang04/llm-master/blob/main/docs/interview/llm/rag_interview.md" target="_blank" rel="noopener noreferrer">Chunk 怎么切？切大了、切小了各有什么问题？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-12">显示答案</button><button class="q-master" type="button" data-qid="q-12" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-12">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>切大：稀释+噪声；切小：语义断裂+指代丢失；基线：固定长度+overlap；进阶：结构感知、语义分块、父子块；按可独立问答的语义单元切。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">切大了：向量表示被稀释，一个 chunk 里混了多个主题，检索命中后塞进 Prompt 的噪声多、成本高；切小了：语义被切断（一句话跨两个 chunk）、指代丢失（「它」是谁），上下文不足导致答非所问。常见策略：固定长度 + overlap 是基线；再按标题/段落/表格结构切（结构感知）；语义分块（相邻句子嵌入相似度设阈值）；对长文档用父子块（child 检索、parent 返回）。一个反向直觉：chunk 不是越碎越好，也不是越大越好——按『一个可独立回答问题的语义单元』切。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">背了 512/1024 两个数字但说不出为什么。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">表格、图片、扫描件怎么切？</span></p>
+<p class="q-source">RAG 面试第三问，常接『你的项目里 chunk 是怎么定的』。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://github.com/youngyangyang04/llm-master/blob/main/docs/interview/llm/rag_interview.md" target="_blank" rel="noopener noreferrer">youngyangyang04/llm-master</a>、<a href="https://github.com/guocong-bincai/ai-interview-guide/blob/main/docs/20-rag-advanced-optimization/README.md" target="_blank" rel="noopener noreferrer">guocong-bincai/ai-interview-guide</a>、<a href="https://mj.mianlingai.com/interview/meituan-llm-app-first-round-958315267099037696/" target="_blank" rel="noopener noreferrer">mianlingai.com</a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L3" id="q-13" data-domain="RAG 与检索" data-level="L3" data-hot="0">
+<div class="entry-head"><div class="q-top"><span class="q-level">L3</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://github.com/guocong-bincai/ai-interview-guide/blob/main/docs/20-rag-advanced-optimization/README.md" target="_blank" rel="noopener noreferrer">除了基础 RAG，你了解哪些高级优化（GraphRAG / HyDE / 查询改写 / 语义分块）？各自解决什么？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-13">显示答案</button><button class="q-master" type="button" data-qid="q-13" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-13">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>查询侧：改写/多查询/HyDE；索引侧：语义分块、上下文前缀、GraphRAG；上下文侧：压缩 + 位置（Lost in the Middle）。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">①查询改写/扩展（Multi-Query、RAG-Fusion）：用户 query 太短或含糊，先生成多个查询再回收，用 RRF 融合；②HyDE：让模型先生成一个『假答案』，用假答案去检索，解决 query 与文档表述不一致；③Semantic Chunking：按语义边界切块；④GraphRAG：从文档抽取实体关系建图，回答『整体讲了什么』与需要跨文档推理的问题；⑤Contextual Retrieval（上下文前缀）：给每个 chunk 补上文档上下文再向量化；⑥压缩（LLMLingua 等）：减少塞入上下文越长越贵与『Lost in the Middle』。答题时先说解决什么再说什么技术。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">只报菜名，不解释每个技术解决的是召回、排序还是上下文质量问题。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">GraphRAG 的成本问题怎么缓解？</span></p>
+<p class="q-source">ai-interview-guide 把高级优化列成独立一套题（GraphRAG/HyDE/Semantic Chunking/Context Cliff）。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://github.com/guocong-bincai/ai-interview-guide/blob/main/docs/20-rag-advanced-optimization/README.md" target="_blank" rel="noopener noreferrer">guocong-bincai/ai-interview-guide</a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L3" id="q-14" data-domain="RAG 与检索" data-level="L3" data-hot="0">
+<div class="entry-head"><div class="q-top"><span class="q-level">L3</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://github.com/guocong-bincai/ai-interview-guide/blob/main/docs/20-rag-advanced-optimization/README.md" target="_blank" rel="noopener noreferrer">Agentic RAG 和普通 RAG 的区别？什么时候该上 Agentic RAG？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-14">显示答案</button><button class="q-master" type="button" data-qid="q-14" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-14">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>Agentic RAG = 检索成为模型可决定调用的工具；适用：多跳、多源、需澄清；一次检索能答就不要用；代价：延迟/成本/循环失控。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">普通 RAG 是固定流水线：一次检索、一次生成；Agentic RAG 把检索变成 Agent 的一个工具，由模型决定『搜什么、搜几轮、要不要再搜、换不换数据源』——可以多步检索、查询改写、跨工具（SQL/Web/内部 API）取证，并在信息不足时追问。适用：多跳推理（问题 A 的答案藏在 B 的检索结果里）、需要多数据源、查询模糊需要澄清。代价：延迟与成本高、循环不可控——要配最大检索轮数与终止条件。判断标准：如果一次检索就能答，别上 Agentic RAG。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">说『Agentic RAG 更先进所以更好』。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">怎么防止 Agentic RAG 无限重试检索？</span></p>
+<p class="q-source">ai-interview-guide 高级 RAG 题的考点清单里有 Agentic RAG 与多步检索。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://github.com/guocong-bincai/ai-interview-guide/blob/main/docs/20-rag-advanced-optimization/README.md" target="_blank" rel="noopener noreferrer">guocong-bincai/ai-interview-guide</a>、<a href="https://github.com/youngyangyang04/llm-master/blob/main/docs/interview/llm/rag_interview.md" target="_blank" rel="noopener noreferrer">youngyangyang04/llm-master</a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L2" id="q-15" data-domain="RAG 与检索" data-level="L2" data-hot="0">
+<div class="entry-head"><div class="q-top"><span class="q-level">L2</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://github.com/youngyangyang04/llm-master/blob/main/docs/interview/llm/rag_interview.md" target="_blank" rel="noopener noreferrer">为什么说「检索质量」决定 RAG 的上限，而生成模型只决定下限？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-15">显示答案</button><button class="q-master" type="button" data-qid="q-15" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-15">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>检索 → 上限；生成 → 下限；优化顺序：召回 → 排序 → 生成；先量 Recall@K，再谈 prompt。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">检索没召回 gold chunk，再强的生成模型也只能编——召回是天花板（Recall@k 一漏就不可恢复）；召回对了但没排到前面，模型可能被上下文里的噪声带偏；生成阶段能做的只是「别乱编、引用来源」。所以优化顺序应该是：先调召回（切块/混合检索/改写）→ 再强调排序（rerank/压缩）→ 最后才调 prompt。面试里常被问「你会先调什么」：答「先量 Recall@K 再动生成」。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">一上来就说「换更强的模型」。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">Recall@K 怎么测？没有标注的线上数据怎么办？</span></p>
+<p class="q-source">RAG 面试题里「检索 vs 生成」的经典考点，landedjobs 的 RAG Evaluation 一文用「retrieval ceiling」明确了这个说法。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://github.com/youngyangyang04/llm-master/blob/main/docs/interview/llm/rag_interview.md" target="_blank" rel="noopener noreferrer">youngyangyang04/llm-master</a>、<a href="https://github.com/ranxi2001/zero2Agent/blob/main/learn-agent-interview/05-eval-and-vision/index.md" target="_blank" rel="noopener noreferrer">ranxi2001/zero2Agent</a></span></p>
+</div>
+</article>
+</div><blockquote class="verdict"><span class="tag">判断</span><span>RAG 仍是必考点，但答法已经升级：只说「混合检索 + Rerank」不够，面试官会追问 chunk 策略、高级优化与 RAG 评测——按「先解决什么问题」组织答案，而不是按技术名词罗列。</span></blockquote>
+</section>
+<section class="domain" id="d3" data-domain="记忆与上下文工程">
+<header class="domain-head"><h2><span class="num">3</span><span class="dname">记忆与上下文工程</span><span class="count">7 题</span></h2></header>
+<div class="entry-grid"><article class="entry entry-q level-L1" id="q-16" data-domain="记忆与上下文工程" data-level="L1" data-hot="1">
+<div class="entry-head"><div class="q-top"><span class="q-level">L1</span><span class="q-hot">高频</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://developer.aliyun.com/article/1782904" target="_blank" rel="noopener noreferrer">Agent 的『记忆』和 RAG 有本质区别吗？上下文窗口都 128K 了，还需要记忆吗？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-16">显示答案</button><button class="q-master" type="button" data-qid="q-16" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-16">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>RAG=外部知识；记忆=可写、会过期、带冲突；上下文窗口是工作台，记忆是档案柜；长上下文有信息稀释、Lost in the Middle、成本问题。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">有区别：RAG 检索的是『外部知识』（离线建库、相对静态、文档为单位）；记忆是 Agent 自己产生的『经验与状态』（对话、偏好、做对/做错的结论），需要写入、更新、淘汰——所以记忆更像是『可写的、会过期的、带冲突的』知识，而不是又一个索引。128K 不是不需要记忆的答案：窗口是『工作台』，会话结束就清空；记忆是『档案柜』；而且长上下文有 Lost in the Middle、上下文污染、成本随长度上涨——设备再大也要选什么放进去。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">回答『128K 够用所以不用记忆』。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">什么该写进记忆、什么不该写？</span></p>
+<p class="q-source">阿里云 2026 面试题：Agent 记忆基础概念（12 题），第一题就是 128K 为什么还要记忆。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://developer.aliyun.com/article/1782904" target="_blank" rel="noopener noreferrer">大模型 Agent 面试高频题：Ag</a>、<a href="https://github.com/ranxi2001/zero2Agent/blob/main/learn-agent-interview/04-memory-context/index.md" target="_blank" rel="noopener noreferrer">ranxi2001/zero2Agent</a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L1" id="q-17" data-domain="记忆与上下文工程" data-level="L1" data-hot="0">
+<div class="entry-head"><div class="q-top"><span class="q-level">L1</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://developer.aliyun.com/article/1782904" target="_blank" rel="noopener noreferrer">Agent 记忆有哪些类型？短期和长期怎么划分？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-17">显示答案</button><button class="q-master" type="button" data-qid="q-17" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-17">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>时间维：短期（窗口）/ 长期（持久化）；认知维：情景（事件）、语义（事实）、程序性（技能）；三层：会话窗口 / 摘要 / 长期档案。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">按时间：短期/工作记忆（当前会话的上下文窗口，随会话清空）与长期记忆（跨会话持久化）。按认知：情景记忆（发生过什么 —— 对话记录、任务轨迹）、语义记忆（事实与偏好 —— 用户是谁、项目背景）、程序性记忆（怎么做 —— 技能、SOP、可复用的操作序列）。工程上一般按 L1 会话窗口 / L2 会话摘要 / L3 档案化长期记忆三层组织；每层对应不同的写入时机（每轮写什么、里程碑写什么）与检索策略。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">只会说『短期记忆=上下文，长期记忆=向量库』。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">写一条长期记忆的时机是什么？</span></p>
+<p class="q-source">阿里云 2026 面试题：五种记忆形态与「形成—管理—访问」生命周期。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://developer.aliyun.com/article/1782904" target="_blank" rel="noopener noreferrer">大模型 Agent 面试高频题：Ag</a>、<a href="https://github.com/ranxi2001/zero2Agent/blob/main/learn-agent-interview/04-memory-context/index.md" target="_blank" rel="noopener noreferrer">ranxi2001/zero2Agent</a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L2" id="q-18" data-domain="记忆与上下文工程" data-level="L2" data-hot="0">
+<div class="entry-head"><div class="q-top"><span class="q-level">L2</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://github.com/ranxi2001/zero2Agent/blob/main/learn-agent-interview/04-memory-context/index.md" target="_blank" rel="noopener noreferrer">什么该写进记忆、什么时候写？写进去的记忆怎么保证不变成垃圾？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-18">显示答案</button><button class="q-master" type="button" data-qid="q-18" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-18">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>写什么：决策与理由 &gt; 事实 &gt; 过程；何时写：里程碑，用户纠正时；治理：准入、去重、淘汰、抽象。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">三条原则（来自上下文工程实践）：①写什么——决策与理由 &gt; 事实 &gt; 过程，过程日志交给 trace 而不是记忆；②什么时候写——里程碑而不是每一步（任务完成、用户明确纠正、出现稳定偏好时写）；③谁决定——规则优先于模型自由发挥，写入要经过过滤（去重、敏感信息、是否已有更高层记忆可替代）。治理四层：准入控制、去重合并、智能淘汰（时间/使用频率）、记忆抽象（多条细节合并成一条结论）。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">回答『每轮对话都存下来』。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">如果模型写了一条错误的记忆怎么办？</span></p>
+<p class="q-source">zero2Agent 的『新手答 vs 高手答』：新手只想到删除，高手从四层做容量治理。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://github.com/ranxi2001/zero2Agent/blob/main/learn-agent-interview/04-memory-context/index.md" target="_blank" rel="noopener noreferrer">ranxi2001/zero2Agent</a>、<a href="https://developer.aliyun.com/article/1782904" target="_blank" rel="noopener noreferrer">大模型 Agent 面试高频题：Ag</a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L2" id="q-19" data-domain="记忆与上下文工程" data-level="L2" data-hot="1">
+<div class="entry-head"><div class="q-top"><span class="q-level">L2</span><span class="q-hot">高频</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://github.com/ranxi2001/zero2Agent/blob/main/learn-agent-interview/04-memory-context/index.md" target="_blank" rel="noopener noreferrer">上下文窗口不够用、对话太长了怎么办？有哪几种压缩/管理方案？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-19">显示答案</button><button class="q-master" type="button" data-qid="q-19" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-19">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>四类：滑动窗口 / 摘要 / 结构化状态 / 外部记忆检索；两层压缩 + 大结果落盘；约束与决定不能丢，要单独结构化。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">四类方案按成本与信息损失排序：①滑动窗口（只留最近 N 轮）——简单但丢早期约束；②摘要压缩（把旧对话压成要点）——会丢细节，适合『结论比原话重要』的场景；③结构化状态（把任务状态、待办、结论存成 JSON/数据库，每轮渲染进上下文）——最可控；④外部记忆 + 按需检索——长会话的正解。工程上常叠加两层压缩（旧历史摘要 + 关键决策原样保留）+ 大结果落盘（工具输出只留摘要，需要时再取）。关键取舍：压缩丢的是『细节』，所以要把不可丢的（约束、决定、纠正）单独结构化保存。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">只说『用滑动窗口』。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">摘要压缩把用户「不要表格」的偏好丢了，你怎么防？</span></p>
+<p class="q-source">字节 Agent 实习二面、蚂蚁 Agent 开发一面都问『上下文窗口不够怎么办』。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://github.com/ranxi2001/zero2Agent/blob/main/learn-agent-interview/04-memory-context/index.md" target="_blank" rel="noopener noreferrer">ranxi2001/zero2Agent</a>、<a href="https://github.com/youngyangyang04/llm-master/blob/main/docs/llm/app/context_engineering.md" target="_blank" rel="noopener noreferrer">youngyangyang04/llm-master</a>、<a href="https://www.nowcoder.com/discuss/942742180018376704" target="_blank" rel="noopener noreferrer">nowcoder.com</a>、<a href="https://www.nowcoder.com/discuss/919634965879324672" target="_blank" rel="noopener noreferrer">nowcoder.com</a>、<a href="https://www.codefather.cn/post/2071528435049562114" target="_blank" rel="noopener noreferrer">codefather.cn</a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L3" id="q-20" data-domain="记忆与上下文工程" data-level="L3" data-hot="0">
+<div class="entry-head"><div class="q-top"><span class="q-level">L3</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://github.com/ranxi2001/zero2Agent/blob/main/learn-agent-interview/04-memory-context/index.md" target="_blank" rel="noopener noreferrer">记忆的冲突消解与事实时效性怎么处理？「用户换了城市」这类冲突怎么判断？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-20">显示答案</button><button class="q-master" type="button" data-qid="q-20" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-20">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>冲突 = 同实体同属性互斥取值；实体对齐 → 时间生效 → 必要时澄清；最终一致：异步写入 + 召回时校验。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">冲突的前提是『同一实体的同一属性在同一时间语义下出现互斥取值』，所以要先做实体对齐（是不是同一个人/同一个东西），再比时间戳。处理：①每条记忆带时间与来源，新写入的带更高权威（用户明确说 &gt; 推断）；②冲突时保留新旧两条但标注有效区间，下游按时间取最新；③真正冲突就询问用户（澄清），不要默默覆盖；④最终一致：写入是异步的，召回时要做一致性检查。考试重点在「不是文本不同就叫冲突」。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">看到两条不同的话就直接覆盖最新。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">怎么设计记忆库让下游知道哪条最新？</span></p>
+<p class="q-source">27 届智能体面试准备：长期记忆的冲突消解与事实时效性治理工程。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://github.com/ranxi2001/zero2Agent/blob/main/learn-agent-interview/04-memory-context/index.md" target="_blank" rel="noopener noreferrer">ranxi2001/zero2Agent</a>、<a href="https://developer.aliyun.com/article/1782904" target="_blank" rel="noopener noreferrer">大模型 Agent 面试高频题：Ag</a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L3" id="q-21" data-domain="记忆与上下文工程" data-level="L3" data-hot="0">
+<div class="entry-head"><div class="q-top"><span class="q-level">L3</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://developer.aliyun.com/article/1782904" target="_blank" rel="noopener noreferrer">怎么评测一个记忆系统的好坏？有哪些指标？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-21">显示答案</button><button class="q-master" type="button" data-qid="q-21" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-21">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>按写入 / 存取 / 使用三环设指标；基准 LoCoMo、LongMemEval 口径不同不可直接横比；最实用：端到端 A/B 看完成率与成本。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">从生命周期三个环节设计指标：写入（有效写入率、噪声率）、存取（召回率、精确率、噪声率、检索延迟、token 成本）、使用（答对率提升、用户满意度）。常用基准：LoCoMo（长对话记忆）、LongMemEval（多轮长期记忆问答）——但要注意口径差异，不能直接横向比。工程上最实用的是『端到端对比实验』：同一批长会话任务，接记忆 vs 不接记忆，看完成率与 token 成本。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">只说『召回率高就是好』，忽略写入噪声与使用效果。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">你的评测集怎么避免只测『记忆召回』而不测『记忆增益』？</span></p>
+<p class="q-source">阿里云 2026 面试题里专门有『评测协议』一节。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://developer.aliyun.com/article/1782904" target="_blank" rel="noopener noreferrer">大模型 Agent 面试高频题：Ag</a>、<a href="https://github.com/ranxi2001/zero2Agent/blob/main/learn-agent-interview/05-eval-and-vision/index.md" target="_blank" rel="noopener noreferrer">ranxi2001/zero2Agent</a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L3" id="q-22" data-domain="记忆与上下文工程" data-level="L3" data-hot="0">
+<div class="entry-head"><div class="q-top"><span class="q-level">L3</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://developer.aliyun.com/article/1782904" target="_blank" rel="noopener noreferrer">多个 Agent 之间怎么共享记忆？团队级记忆和单个 Agent 的记忆差别在哪？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-22">显示答案</button><button class="q-master" type="button" data-qid="q-22" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-22">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>团队记忆差异：可见性、冲突消解、角色边界；共享存储 + 命名空间 + 权限过滤；共享事实、隔离过程。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">差别在三点：①可见性——团队记忆要让不同 Agent（甚至不同人）按权限读同一份事实，不能各记各的；②冲突——A 记『客户偏好简洁』B 记『客户要详细』，谁生效？需要统一的事实存储 + 时间戳 + 来源；③角色——主 Agent 的记忆是决策，子 Agent 的记忆是一次执行。工程方案：共享存储（SQL/图库）+ 命名空间（按团队/项目/角色）+ 读取时按身份过滤 + 写入时去重合并。面试加分：说清『隔离』和『共享』的边界——共享的是事实，隔离的是过程。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">说『大家连一个向量库』就完了。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">主 Agent 和子 Agent 的上下文怎么避免重复灌入？</span></p>
+<p class="q-source">阿里云 2026 面试题「Agent 记忆基础概念」里的团队级记忆部分。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://developer.aliyun.com/article/1782904" target="_blank" rel="noopener noreferrer">大模型 Agent 面试高频题：Ag</a>、<a href="https://cloud.tencent.com.cn/developer/article/2795222" target="_blank" rel="noopener noreferrer">2026AI面试题：子 Agent（</a></span></p>
+</div>
+</article>
+</div><blockquote class="verdict"><span class="tag">判断</span><span>记忆题分为世界观（为什么 128K 还要记忆、记忆与 RAG 的差别）和治理（什么时候写、冲突怎么消解、怎么评）两层；第二层是 2026 年新加的区分度题。</span></blockquote>
+</section>
+<section class="domain" id="d4" data-domain="Prompt / 上下文窗口 / 缓存">
+<header class="domain-head"><h2><span class="num">4</span><span class="dname">Prompt / 上下文窗口 / 缓存</span><span class="count">5 题</span></h2></header>
+<div class="entry-grid"><article class="entry entry-q level-L1" id="q-23" data-domain="Prompt / 上下文窗口 / 缓存" data-level="L1" data-hot="1">
+<div class="entry-head"><div class="q-top"><span class="q-level">L1</span><span class="q-hot">高频</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://github.com/youngyangyang04/llm-master/blob/main/docs/llm/app/context_engineering.md" target="_blank" rel="noopener noreferrer">上下文工程（Context Engineering）和提示词工程（Prompt Engineering）有什么区别？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-23">显示答案</button><button class="q-master" type="button" data-qid="q-23" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-23">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>Prompt = 怎么说；Context = 此刻让模型看到什么；一等公民：选取、排序、压缩、清理；上下文预算分配。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">提示词工程关注『怎么写那一句话』；上下文工程关注『这个时刻模型能看到什么』——在有限的窗口里，从系统指令、工具定义、用户输入、历史对话、检索结果、工具输出、记忆里做选取、排序、压缩、清理的一整套工程。它不是把 prompt 写得更长，而是把上下文预算当成稀缺资源来分配（系统提示、历史、检索、工具结果各占多少）。这个区分是从 2025 年起面试的主考点。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">回答说『差不多，都是写 prompt』。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">上下文污染（context rot）是什么？怎么防？</span></p>
+<p class="q-source">llm-master-agent 的上下文管理题，以及『上下文工程』成为 2026 面经高频词。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://github.com/youngyangyang04/llm-master/blob/main/docs/llm/app/context_engineering.md" target="_blank" rel="noopener noreferrer">youngyangyang04/llm-master</a>、<a href="https://github.com/youngyangyang04/llm-master/blob/main/docs/interview/llm/loop_engineering_interview.md" target="_blank" rel="noopener noreferrer">youngyangyang04/llm-master</a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L2" id="q-24" data-domain="Prompt / 上下文窗口 / 缓存" data-level="L2" data-hot="0">
+<div class="entry-head"><div class="q-top"><span class="q-level">L2</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://github.com/youngyangyang04/llm-master/blob/main/docs/llm/app/context_engineering.md" target="_blank" rel="noopener noreferrer">长上下文下模型为什么会「Lost in the Middle」？有哪些缓解手段？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-24">显示答案</button><button class="q-master" type="button" data-qid="q-24" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-24">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>U 形曲线：开头结尾强、中间弱；放位置、先压缩、要引用、重复关键约束；长窗口 ≠ 能用好长窗口。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">长上下文里模型对『中间位置』信息的利用显著差于开头和结尾（U 形曲线），加上信息越多越容易稀释注意力。手段：①把最重要的指令与证据放开头/结尾；②先做检索与排序压缩再进上下文，而不是全量塞入；③用引用编号让模型必须逐条引用；④分段处理/摘要一次再问它；⑤关键约束在每轮重复（重复比埋点可靠）；⑥直接删掉无关的工具输出。注意 1M 窗口不等于能稳定用好 1M。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">『模型现在 1M 了所以没关系』。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">怎么做实验验证你的『压缩后效果不变』？</span></p>
+<p class="q-source">llm-master 上下文工程一文专讲 Lost in the Middle 与 Context Rot。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://github.com/youngyangyang04/llm-master/blob/main/docs/llm/app/context_engineering.md" target="_blank" rel="noopener noreferrer">youngyangyang04/llm-master</a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L2" id="q-25" data-domain="Prompt / 上下文窗口 / 缓存" data-level="L2" data-hot="0">
+<div class="entry-head"><div class="q-top"><span class="q-level">L2</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://github.com/Snailclimb/JavaGuide/blob/main/docs/ai/interview-questions/llm-interview-questions.md" target="_blank" rel="noopener noreferrer">Prompt Caching / KV Cache 是怎么回事？怎么用缓存把成本打下来？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-25">显示答案</button><button class="q-master" type="button" data-qid="q-25" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-25">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>KV Cache：推理里复用注意力的结果；Prompt Caching：稳定前缀放前面、按输入折扣计费；改系统提示会整体失效。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">KV Cache 是推理时对已算注意力状态的复用，让同一前缀不必重算；Prompt Caching（各厂商的 prompt cache / context caching）则是把长而稳定的前缀按输入 token 折扣价重放（如 OpenAI 的自动缓存、Anthropic 显式 cache_control）。用法三件事：①稳定前缀放前面（系统提示、工具 schema、固定资料），变的部分放后面；②命中条件通常是前缀完全一致或达到最低长度，改动系统提示会整体失效；③成本账按『首写贵、后续便宜』分阶段估算。缓存的好处不仅是钱，还有延迟。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">把『prompt cache』和『KV cache』混为一谈。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">什么情况下缓存反而伤效果（内容过期）？</span></p>
+<p class="q-source">JavaGuide 大模型面试题覆盖『上下文窗口、采样参数、API 调用』等基础知识。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://github.com/Snailclimb/JavaGuide/blob/main/docs/ai/interview-questions/llm-interview-questions.md" target="_blank" rel="noopener noreferrer">Snailclimb/JavaGuide</a>、<a href="https://mj.mianlingai.com/interview/ant-group-agent-dev-2946971" target="_blank" rel="noopener noreferrer">mianlingai.com</a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L1" id="q-26" data-domain="Prompt / 上下文窗口 / 缓存" data-level="L1" data-hot="0">
+<div class="entry-head"><div class="q-top"><span class="q-level">L1</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://github.com/Snailclimb/JavaGuide/blob/main/docs/ai/interview-questions/llm-interview-questions.md" target="_blank" rel="noopener noreferrer">Temperature 设成 0 了，为什么返回的 JSON 还是可能缺右括号？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-26">显示答案</button><button class="q-master" type="button" data-qid="q-26" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-26">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>temperature=0 ≠ 确定性；截断是常见原因；用结构化输出 / JSON Schema 校验兜底。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">三个原因：①temperature=0 不是确定性保证（采样在概率分布上做贪婪，但浮点误差、批处理、厂商实现差异仍可能导致结果不同）；②输出长度限制会截断正在生成的字符串；③模型不原生支持严格 JSON（需要 structured outputs / function calling 的 schema 约束）。工程解法：用模型的结构化输出能力或服务端 JSON Schema 校验 + 重试；不要只靠『提示词里写请输出 JSON』。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">回答『把 temperature 调更低就行』。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">结构化输出的实现原理是什么（约束解码）？</span></p>
+<p class="q-source">JavaGuide 大模型面试题的开篇题。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://github.com/Snailclimb/JavaGuide/blob/main/docs/ai/interview-questions/llm-interview-questions.md" target="_blank" rel="noopener noreferrer">Snailclimb/JavaGuide</a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L2" id="q-27" data-domain="Prompt / 上下文窗口 / 缓存" data-level="L2" data-hot="0">
+<div class="entry-head"><div class="q-top"><span class="q-level">L2</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://github.com/youngyangyang04/llm-master/blob/main/docs/llm/app/context_engineering.md" target="_blank" rel="noopener noreferrer">上线后 token 成本比预期高很多，你怎么排查和优化？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-27">显示答案</button><button class="q-master" type="button" data-qid="q-27" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-27">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>拆账：输入 vs 输出，分类看占比；浪费源：重复历史、工具输出、系统提示、重试；优化指标是成功率/成本，不是绝对 token。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">先拆账：输入 token（系统提示 + 工具 schema + 历史 + 检索片段 + 工具输出）vs 输出 token（模型生成）。常见浪费：①每轮重复塞完整历史/检索片段 → 压缩、摘要、只放必需；②工具输出原样回填 → 设截断与摘要；③长系统提示被反复发送 → 缓存前缀（Prompt Caching）或拆分；④重试放大 → 限重试次数；⑤模型选型 → 路由到更小的模型。量化手段：按 token 打点、按任务统计 P50/P95；目标不是最少 token 而是『任务成功率 / 成本』。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">只说「换更便宜的模型」。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">缓存命中率怎么看？</span></p>
+<p class="q-source">鱼皮 AI 学习路线里「线上 AI 应用响应变慢怎么定位」与上下文工程文的成本账是同类考点。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://github.com/youngyangyang04/llm-master/blob/main/docs/llm/app/context_engineering.md" target="_blank" rel="noopener noreferrer">youngyangyang04/llm-master</a>、<a href="https://github.com/Snailclimb/JavaGuide/blob/main/docs/ai/interview-questions/llm-interview-questions.md" target="_blank" rel="noopener noreferrer">Snailclimb/JavaGuide</a></span></p>
+</div>
+</article>
+</div><blockquote class="verdict"><span class="tag">判断</span><span>上下文工程已成为独立考点：Prompt ≠ Context 的区分、Lost in the Middle、缓存命中与成本账，考察的是「把上下文当预算来分配」的工程直觉。</span></blockquote>
+</section>
+<section class="domain" id="d5" data-domain="Agent 评测与可观测">
+<header class="domain-head"><h2><span class="num">5</span><span class="dname">Agent 评测与可观测</span><span class="count">5 题</span></h2></header>
+<div class="entry-grid"><article class="entry entry-q level-L2" id="q-28" data-domain="Agent 评测与可观测" data-level="L2" data-hot="1">
+<div class="entry-head"><div class="q-top"><span class="q-level">L2</span><span class="q-hot">高频</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://cloud.tencent.com.cn/developer/article/2804952" target="_blank" rel="noopener noreferrer">如何评估 AI Agent 的效果？有哪些评估维度与方法？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-28">显示答案</button><button class="q-master" type="button" data-qid="q-28" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-28">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>先重新定义：Agent 评测 ≠ 模型评测；四维：任务成功 / 轨迹 / 效率成本 / 安全体验；确定性断言优先，LLM-judge 只做开放题并控偏差。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">先重新定义问题：Agent 不是模型也不是普通服务，不能只用准确率。维度至少四层：①任务成功（用户目标是否真的达成——订单查到没有、代码改了没有）；②轨迹质量（工具调用序列是否合理、是否绕路、是否无效调用）；③效率与成本（步数、token、延迟）；④安全与体验（越权、误操作、用户满意度）。方法上先分层——单步（工具选对没有）/ 端到端（任务完成率）/ 线上（转化、留存）——再选手段：确定性断言优先（能代码判就别让模型判），LLM-as-judge 只用于开放式输出，并要校验 judge 偏差。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">只说『准确率、召回率、用户满意度』。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">没有标准答案的线上 case 怎么评？</span></p>
+<p class="q-source">腾讯 2026AI 面试题（如何评估 Agent）+ 华为「Agent 怎么测」讨论。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://cloud.tencent.com.cn/developer/article/2804952" target="_blank" rel="noopener noreferrer">AI体系面试题：如何评估 AI Ag</a>、<a href="https://bbs.huaweicloud.com/blogs/539471" target="_blank" rel="noopener noreferrer">面试问“Agent怎么测”，怎么答才</a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L3" id="q-29" data-domain="Agent 评测与可观测" data-level="L3" data-hot="1">
+<div class="entry-head"><div class="q-top"><span class="q-level">L3</span><span class="q-hot">高频</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://github.com/ranxi2001/zero2Agent/blob/main/learn-agent-interview/05-eval-and-vision/index.md" target="_blank" rel="noopener noreferrer">能不能不标注 Ground Truth，直接对线上 case 打分？怎么保证结果可信？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-29">显示答案</button><button class="q-master" type="button" data-qid="q-29" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-29">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>无 GT 分三层：断言 → rubric/judge → 人工抽检；可信度：judge 校准 + 任务级 bootstrap + 评测集保鲜；线上 case 无 GT 也能做行为审计。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">可以，但得分层：①无 GT 也能做的——规则/断言（格式、字段、是否调用了某工具、是否越权）、行为审计（工具序列与状态机合法性）；②需要参考而非精确 GT 的——rubric 评分、LLM judge、成对比较（新旧版本谁更好）；③真正模糊的——人抽样复核。可信度靠三件事：judge 的一致性校验（人工抽 K 条对判断）、指标稳定性（任务为单位 bootstrap，不按 run 平均）、以及防止过拟合——评测集要持续从线上采样更新。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">说『没标准答案就没法评』。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">线上海量 log 怎么转成有限评测集？随机抽样为什么不行？</span></p>
+<p class="q-source">字节跳动 AI Agent 评测二面题（zero2Agent 5.9.2）。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://github.com/ranxi2001/zero2Agent/blob/main/learn-agent-interview/05-eval-and-vision/index.md" target="_blank" rel="noopener noreferrer">ranxi2001/zero2Agent</a>、<a href="https://cloud.tencent.com.cn/developer/article/2804952" target="_blank" rel="noopener noreferrer">AI体系面试题：如何评估 AI Ag</a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L3" id="q-30" data-domain="Agent 评测与可观测" data-level="L3" data-hot="0">
+<div class="entry-head"><div class="q-top"><span class="q-level">L3</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://github.com/ranxi2001/zero2Agent/blob/main/learn-agent-interview/05-eval-and-vision/index.md" target="_blank" rel="noopener noreferrer">一个 Agent benchmark 分数很高就说明能力强吗？你会怎么审计一个 benchmark？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-30">显示答案</button><button class="q-master" type="button" data-qid="q-30" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-30">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>两个有效性：任务有效、结果有效；污染、判分器偏差、样本真实性；实操：抽 10 题复现 + 查判分代码。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">不一定。审计看两个有效性：任务有效性（有能力 ⇔ 能完成）与结果有效性（任务成功 ⇔ 判为通过），以及污染（训练数据里见过没）、判分器是谁（模型判分会偏向特定表达）、任务是否真实（τ-bench 的空回答反例）。实操：看评测集构成（长尾/难度分布）、复现 10 个样本、检查 pass 判定的具体代码、看有没有 reward hack 的痕迹（比如只调固定工具也能过）。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">把 benchmark 排名当结论。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">你自己做的评测集怎么证明它没被『针对优化』？</span></p>
+<p class="q-source">zero2Agent 面试题 A11：审计一个 benchmark 的方法。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://github.com/ranxi2001/zero2Agent/blob/main/learn-agent-interview/05-eval-and-vision/index.md" target="_blank" rel="noopener noreferrer">ranxi2001/zero2Agent</a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L2" id="q-31" data-domain="Agent 评测与可观测" data-level="L2" data-hot="0">
+<div class="entry-head"><div class="q-top"><span class="q-level">L2</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://bbs.huaweicloud.com/blogs/539471" target="_blank" rel="noopener noreferrer">“Agent 怎么测”这类问题，怎么答才不像在背工具名？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-31">显示答案</button><button class="q-master" type="button" data-qid="q-31" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-31">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>先重新定义问题，不急着报工具名；分层：模型 / 系统 / 任务；离线回放 + 确定性断言 + 线上灰度。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">第一步是重新定义问题：Agent 不是模型也不是普通服务，你没法断言『它必须调用 search』，因为它可能用别的路径达成同一目标。所以先把评估拆成证据层：模型层（单步能力）/ 系统层（工具、编排、权限）/ 任务层（端到端完成）。每层用不同手段：离线回放（用录好的环境重跑）→ 确定性断言 → 模拟环境（mock 工具）→ 线上灰度。核心一句话：把『测 Agent』翻译成『测任务是否达成 + 过程是否合规』。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">一上来就说『用 LangSmith / 用 DeepEval』。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">怎么区分是模型的问题还是系统的问题？</span></p>
+<p class="q-source">华为云文章把『Agent 怎么测』当作烂问题，展示如何重新定义。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://bbs.huaweicloud.com/blogs/539471" target="_blank" rel="noopener noreferrer">面试问“Agent怎么测”，怎么答才</a>、<a href="https://www.chaojijianli.com/mianjing/bytedance-ai-2026-659/" target="_blank" rel="noopener noreferrer">chaojijianli.com</a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L2" id="q-32" data-domain="Agent 评测与可观测" data-level="L2" data-hot="0">
+<div class="entry-head"><div class="q-top"><span class="q-level">L2</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://github.com/ranxi2001/zero2Agent/blob/main/learn-agent-interview/05-eval-and-vision/index.md" target="_blank" rel="noopener noreferrer">线上 Agent 的失败案例，怎么变成一个可复现的回归测试？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-32">显示答案</button><button class="q-master" type="button" data-qid="q-32" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-32">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>捕获 → 去噪固化 fixture → 断言入回归集；最小复现：固定时间/搜索等随机性；一个失败只加一个用例。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">四步：①捕获（线上 trace 记录完整输入、工具调用、结果、用户反馈；标记失败）；②去噪（脱敏、裁剪到最小复现；把外部随机性——时间、搜索结果——固定成 fixture）；③固化为用例（任务描述 + 期望结果断言 + 允许的工具集合）；④入回归集并定期跑（任务级 bootstrap，非单次运行）。关键原则：一个失败只加一个用例，避免评测集膨胀；用例要能失败也能通过（可证伪）。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">把线上 log 全量当评测集。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">回归集怎么防止过拟合（每次发版都刷新）？</span></p>
+<p class="q-source">zero2Agent 与华为「Agent 怎么测」都强调线上 case 转回归集。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://github.com/ranxi2001/zero2Agent/blob/main/learn-agent-interview/05-eval-and-vision/index.md" target="_blank" rel="noopener noreferrer">ranxi2001/zero2Agent</a>、<a href="https://bbs.huaweicloud.com/blogs/539471" target="_blank" rel="noopener noreferrer">面试问“Agent怎么测”，怎么答才</a></span></p>
+</div>
+</article>
+</div><blockquote class="verdict"><span class="tag">判断</span><span>评测题的分水岭是「没有 Ground Truth 你怎么评」和「benchmark 分数能不能信」——答得出分层与 judge 校准的人，才像做过线上系统。</span></blockquote>
+</section>
+<section class="domain" id="d6" data-domain="系统设计">
+<header class="domain-head"><h2><span class="num">6</span><span class="dname">系统设计</span><span class="count">3 题</span></h2></header>
+<div class="entry-grid"><article class="entry entry-q level-L3" id="q-33" data-domain="系统设计" data-level="L3" data-hot="1">
+<div class="entry-head"><div class="q-top"><span class="q-level">L3</span><span class="q-hot">高频</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://cloud.tencent.com.cn/developer/article/2804243" target="_blank" rel="noopener noreferrer">用 10 分钟设计一个 Coding Agent（能改代码、跑测试、开 PR），说下架构与关键取舍。</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-33">显示答案</button><button class="q-master" type="button" data-qid="q-33" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-33">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>四块：运行时 / 代码理解 / 隔离执行验证 / 安全评审；worktree 隔离 + 先检索再读；验收先行：测试通过 + 最小改动 + 人审。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">先拆四块：①入口与运行时（会话、循环、工具执行、权限）；②代码库理解（检索仓库、读文件、搜索、索引）；③执行与验证（隔离环境——容器/worktree、运行测试、diff）；④安全与评审（危险操作确认、权限白名单、PR 走评审）。关键取舍：上下文放多少仓库信息（先检索再读，不要全塞）；沙箱在哪一层（每任务一个 worktree）；失败重试预算；人机边界（合并需人确认）。验收标准要提前定义：能跑通测试、改动最小、评审通过。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">只讲『用 LLM 生成代码』，没有隔离、工具与验证。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">多个任务并行时怎么避免互相踩文件？agent 跑得慢怎么办？</span></p>
+<p class="q-source">字节/腾讯 Agent 岗常见系统设计题；AI System Design 题库（ombharatiya/ai-system-design-guide）有 Q1–Q10 的参考答法。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://cloud.tencent.com.cn/developer/article/2804243" target="_blank" rel="noopener noreferrer">2026AI面试题：如果让你从零设计</a>、<a href="https://cloud.tencent.com.cn/developer/article/2784366" target="_blank" rel="noopener noreferrer">2026AI面试题：MCP 协议和 </a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L3" id="q-34" data-domain="系统设计" data-level="L3" data-hot="0">
+<div class="entry-head"><div class="q-top"><span class="q-level">L3</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://cloud.tencent.com.cn/developer/article/2784366" target="_blank" rel="noopener noreferrer">设计一个同时使用 MCP 与 A2A 的多 Agent 系统架构。</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-34">显示答案</button><button class="q-master" type="button" data-qid="q-34" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-34">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>主控/专家/工具有 MCP、协作有 A2A、治理有权限与 trace；MCP 纵向、A2A 横向；风险：越权、状态真源、重试归属。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">分层：主控 Agent（目标拆解、分派、验收）→ 专家 Agent（各自带工具集与上下文）→ 工具层（MCP Server 暴露工具/资源）→ 协作层（A2A 做能力发现、任务委托、状态同步）→ 治理层（权限、审批、trace）。关键点：MCP 向下（工具接入标准化），A2A 横向（Agent 之间）；专家 Agent 只能用自己被授权的工具；所有委托可追踪；成本按 Agent 计账。风险：权限越界（专家 Agent 不能拿主控的全部权限）、状态同步（任务状态谁是真源）、失败重试（谁负责）。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">把 MCP 和 A2A 当成竞品，二选一。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">如果 A2A 里某个 Agent 挂了，主控怎么接管？</span></p>
+<p class="q-source">腾讯 2026AI 面试题原题。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://cloud.tencent.com.cn/developer/article/2784366" target="_blank" rel="noopener noreferrer">2026AI面试题：MCP 协议和 </a></span></p>
+</div>
+</article>
+<article class="entry entry-q level-L3" id="q-35" data-domain="系统设计" data-level="L3" data-hot="1">
+<div class="entry-head"><div class="q-top"><span class="q-level">L3</span><span class="q-hot">高频</span><span class="q-date">12-17</span></div><a class="entry-repo q-title" href="https://github.com/youngyangyang04/llm-master/blob/main/docs/interview/llm/rag_interview.md" target="_blank" rel="noopener noreferrer">设计一个 10 万文档的企业知识库 RAG 服务，你会怎么设计？</a><div class="q-actions"><button class="q-toggle" type="button" data-qid="q-35">显示答案</button><button class="q-master" type="button" data-qid="q-35" title="标记已掌握">○ 未掌握</button></div></div>
+<div class="q-answer" data-qid="q-35">
+<div class="q-skeleton"><span class="skeleton-label">答题骨架</span>先定指标再谈架构（准确率/延迟/成本/可更新）；离线管道 + 在线链（改写→混合检索→rerank→带引用生成）；权限过滤下推，bad case 回流。</div>
+<p class="entry-field"><span class="flabel">一句话答</span><span class="ftext">先定指标：问答准确率、延迟（先看 P95）、成本/千次查询、可更新性。架构：①接入层（权限、限流）；②离线管道（解析 → 按结构切块 → 向量化 + 元数据 → 入库，增量更新靠文件变更检测）；③在线链（查询改写 → 混合检索 → rerank → 上下文拼装 → 生成带引用）；④评测与反馈（黄金集、bad case 回流、无 GT 断言）。取舍要点：索引选型（向量库 + BM25 双索引）、权限过滤要下推到检索层而不是生成后过滤、文档更新要能重建 chunk 映射、幻觉用引用覆盖。</span></p>
+<p class="entry-field pitfall"><span class="flabel">常见坑</span><span class="ftext">只画『向量库 + LLM』两个框。</span></p>
+<p class="entry-field"><span class="flabel">追问</span><span class="ftext">增量更新怎么做？文档删了索引里的旧 chunk 怎么办？</span></p>
+<p class="q-source">AI System Design 题库的 RAG architecture Q1–Q10 是这类题的标准答法框架。</p>
+<p class="q-docs"><span class="flabel">相关文档</span><span class="ftext"><a href="https://github.com/youngyangyang04/llm-master/blob/main/docs/interview/llm/rag_interview.md" target="_blank" rel="noopener noreferrer">youngyangyang04/llm-master</a>、<a href="https://cloud.tencent.com.cn/developer/article/2804952" target="_blank" rel="noopener noreferrer">AI体系面试题：如何评估 AI Ag</a></span></p>
+</div>
+</article>
+</div><blockquote class="verdict"><span class="tag">判断</span><span>系统设计题共性：先定义验收指标，再画模块，最后说取舍；Coding Agent 与 MCP×A2A 是今年最常被直接丢出来的两个题面。</span></blockquote>
+</section>
+<section class="misc" data-domain="💬 本周真实面试帖（18 个）">
+<header class="domain-head"><h2><span class="num">▦</span><span class="dname">💬 本周真实面试帖（18 个）</span></h2></header>
+<div class="table-wrap"><table class="simple"><tbody>
+<tr><td>美团</td><td>【三年面试五年模拟】2026-10-12_美团 AI Agent 一面面经分享（含完整答案）</td><td>2026-10-12</td></tr>
+<tr><td>美团</td><td>美团大模型应用开发一面（RAG 检索、切块依据、对话记忆压缩）</td><td>2026-12</td></tr>
+<tr><td>蚂蚁</td><td>【三年面试五年模拟】2026-09-08_蚂蚁 Agent 开发一面面经（含完整答案）</td><td>2026-09-08</td></tr>
+<tr><td>字节跳动</td><td>【三年面试五年模拟】2026-09-03_字节跳动 AI Agent 开发一面面经（含完整答案）</td><td>2026-09-03</td></tr>
+<tr><td>字节跳动</td><td>【三年面试五年模拟】2026-09-16_字节跳动 Agent 秋招一面面经（含完整答案）</td><td>2026-09-16</td></tr>
+<tr><td>小红书</td><td>2026-12-04 小红书 AI Agent 算法岗二面面经分享（含完整答案）</td><td>2026-12-04</td></tr>
+<tr><td>多厂</td><td>AI Agent 全栈研发岗高频面试题全解析（持续更新，含完整答案）</td><td>2026-12</td></tr>
+<tr><td>美团</td><td>美团大模型应用开发一面面经（2026）：RAG 检索与工具调用真题</td><td>2026-12-06</td></tr>
+<tr><td>腾讯</td><td>腾讯 WXG Agent 开发工程师面经：技术一面真题与准备建议</td><td>2026-12</td></tr>
+<tr><td>蚂蚁</td><td>蚂蚁集团 Agent 开发面试经验（2026）：上下文工程与工具调用</td><td>2026-12-06</td></tr>
+<tr><td>字节跳动</td><td>字节跳动 AI 应用开发面试经验（2026 一面）</td><td>2026-12</td></tr>
+<tr><td>美团</td><td>美团大模型应用开发一面：检索准确性、切块依据与对话记忆压缩</td><td>2026-12</td></tr>
+<tr><td>蚂蚁</td><td>蚂蚁 Agent 开发一面 12 问：从上下文工程、Function Calling 到 KV Cache 与 temperature</td><td>2026-12</td></tr>
+<tr><td>小红书</td><td>小红书 AI Agent 算法岗二面 12 问：双 Workflow、ReAct、长期记忆与交付产物</td><td>2026-12</td></tr>
+<tr><td>腾讯</td><td>腾讯秋招 Agent 高频题：单 Agent 和多 Agent 到底怎么选？</td><td>2026-12</td></tr>
+<tr><td>字节跳动</td><td>字节 AI Agent 二面（飞连）面试题与参考解答</td><td>2026-12</td></tr>
+<tr><td>拼多多</td><td>【三年面试五年模拟】2026-08-16_拼多多_AI Agent岗两轮技术面经分享（含完整答案）</td><td>2026-08-16</td></tr>
+<tr><td>多厂</td><td>大模型面试高频题：“上下文快满了怎么办”，我是这么答的</td><td>2026-12</td></tr>
+</tbody></table></div>
+</section>
+<section class="misc" data-domain="📚 本周文档与来源（37 个）">
+<header class="domain-head"><h2><span class="num">▦</span><span class="dname">📚 本周文档与来源（37 个）</span></h2></header>
+<div class="table-wrap"><table class="simple"><tbody>
+<tr><td><a href="https://github.com/youngyangyang04/llm-master/blob/main/docs/interview/llm/agent_interview.md" target="_blank" rel="noopener noreferrer">youngyangyang04/llm-master · 2026年Agent/大模型大厂面试题汇总：ReAc</a></td><td>GitHub 题库</td><td>1881★</td></tr>
+<tr><td><a href="https://github.com/youngyangyang04/llm-master/blob/main/docs/interview/llm/rag_interview.md" target="_blank" rel="noopener noreferrer">youngyangyang04/llm-master · 2026年RAG大厂面试题汇总：向量检索、混合检索、</a></td><td>GitHub 题库</td><td>1881★</td></tr>
+<tr><td><a href="https://github.com/youngyangyang04/llm-master/blob/main/docs/interview/llm/loop_engineering_interview.md" target="_blank" rel="noopener noreferrer">youngyangyang04/llm-master · Loop详解：从ReAct到Loop Enginee</a></td><td>GitHub 题库</td><td>1881★</td></tr>
+<tr><td><a href="https://github.com/youngyangyang04/llm-master/blob/main/docs/llm/app/context_engineering.md" target="_blank" rel="noopener noreferrer">youngyangyang04/llm-master · 上下文窗口有多大？Context Engineeri</a></td><td>GitHub 题库</td><td>1881★</td></tr>
+<tr><td><a href="https://github.com/guocong-bincai/ai-interview-guide/blob/main/docs/20-rag-advanced-optimization/README.md" target="_blank" rel="noopener noreferrer">guocong-bincai/ai-interview-guide · RAG 高级优化面试题（GraphRAG / HyD</a></td><td>GitHub 题库</td><td>1024★</td></tr>
+<tr><td><a href="https://github.com/bcefghj/learn-nanobot/blob/main/docs/13-interview-bagua/README.md" target="_blank" rel="noopener noreferrer">bcefghj/learn-nanobot · 第13章 AI Agent 面试八股文大全（134题</a></td><td>GitHub 题库</td><td>900★</td></tr>
+<tr><td><a href="https://github.com/ranxi2001/zero2Agent/blob/main/learn-agent-interview/04-memory-context/index.md" target="_blank" rel="noopener noreferrer">ranxi2001/zero2Agent · 记忆与上下文：长对话不丢信息的实战方案（新手答 vs</a></td><td>GitHub 题库</td><td>1174★</td></tr>
+<tr><td><a href="https://github.com/ranxi2001/zero2Agent/blob/main/learn-agent-interview/05-eval-and-vision/index.md" target="_blank" rel="noopener noreferrer">ranxi2001/zero2Agent · 评估与全局观：怎么量化 Agent 好坏、落地最大挑</a></td><td>GitHub 题库</td><td>1174★</td></tr>
+<tr><td><a href="https://github.com/Snailclimb/JavaGuide/blob/main/docs/ai/interview-questions/llm-interview-questions.md" target="_blank" rel="noopener noreferrer">Snailclimb/JavaGuide · 大模型基础面试题总结（JavaGuide）</a></td><td>GitHub 题库</td><td>159899★</td></tr>
+<tr><td><a href="https://cloud.tencent.com.cn/developer/article/2804243" target="_blank" rel="noopener noreferrer">2026AI面试题：如果让你从零设计一个 Agent 框架，你会优先</a></td><td>面试题详解</td><td>社区</td></tr>
+<tr><td><a href="https://cloud.tencent.com.cn/developer/article/2784366" target="_blank" rel="noopener noreferrer">2026AI面试题：MCP 协议和 A2A 协议如何协同工作？</a></td><td>面试题详解</td><td>社区</td></tr>
+<tr><td><a href="https://cloud.tencent.com.cn/developer/article/2795222" target="_blank" rel="noopener noreferrer">2026AI面试题：子 Agent（Subagent）模式有什么优势</a></td><td>面试题详解</td><td>社区</td></tr>
+<tr><td><a href="https://cloud.tencent.com.cn/developer/article/2792724" target="_blank" rel="noopener noreferrer">2026AI面试题：多 Agent 协作有哪些常见的编排模式？</a></td><td>面试题详解</td><td>社区</td></tr>
+<tr><td><a href="https://cloud.tencent.com.cn/developer/article/2804952" target="_blank" rel="noopener noreferrer">AI体系面试题：如何评估 AI Agent 的效果？有哪些评估维度和</a></td><td>面试题详解</td><td>社区</td></tr>
+<tr><td><a href="https://bbs.huaweicloud.com/blogs/539471" target="_blank" rel="noopener noreferrer">面试问“Agent怎么测”，怎么答才不像背工具名</a></td><td>面试题详解</td><td>社区</td></tr>
+<tr><td><a href="https://developer.aliyun.com/article/1782904" target="_blank" rel="noopener noreferrer">大模型 Agent 面试高频题：Agent 记忆基础概念（12 道）</a></td><td>面试题详解</td><td>社区</td></tr>
+<tr><td><a href="https://www.wondercv.com/mianjing/meituan-2026-709/" target="_blank" rel="noopener noreferrer">美团大模型应用开发一面面经（2026）：RAG 检索与工具调用真题</a></td><td>真实面经</td><td>社区</td></tr>
+<tr><td><a href="https://www.chaojijianli.com/mianjing/agent-2026-705/" target="_blank" rel="noopener noreferrer">蚂蚁集团 Agent 开发面试经验（2026）：上下文工程与工具调用</a></td><td>真实面经</td><td>社区</td></tr>
+<tr><td><a href="https://github.com/ombharatiya/ai-system-design-guide/blob/main/00-interview-prep/01-question-bank.md" target="_blank" rel="noopener noreferrer">ombharatiya/ai-system-design-guide · AI System Design Interview</a></td><td>GitHub 题库</td><td>0★</td></tr>
+<tr><td><a href="https://www.nowcoder.com/discuss/950796586802479104" target="_blank" rel="noopener noreferrer">nowcoder.com · 【三年面试五年模拟】2026-10-12_美团 AI</a></td><td>面试原帖</td><td>null★</td></tr>
+<tr><td><a href="https://www.nowcoder.com/discuss/958315267099037696" target="_blank" rel="noopener noreferrer">nowcoder.com · 美团大模型应用开发一面（RAG 检索、切块依据、对话</a></td><td>面试原帖</td><td>null★</td></tr>
+<tr><td><a href="https://www.nowcoder.com/discuss/942742180018376704" target="_blank" rel="noopener noreferrer">nowcoder.com · 【三年面试五年模拟】2026-09-08_蚂蚁 Ag</a></td><td>面试原帖</td><td>null★</td></tr>
+<tr><td><a href="https://www.nowcoder.com/discuss/933733520864706560" target="_blank" rel="noopener noreferrer">nowcoder.com · 【三年面试五年模拟】2026-09-03_字节跳动 </a></td><td>面试原帖</td><td>null★</td></tr>
+<tr><td><a href="https://www.nowcoder.com/discuss/942760487782043648" target="_blank" rel="noopener noreferrer">nowcoder.com · 【三年面试五年模拟】2026-09-16_字节跳动 </a></td><td>面试原帖</td><td>null★</td></tr>
+<tr><td><a href="https://www.nowcoder.com/discuss/962343150108811264" target="_blank" rel="noopener noreferrer">nowcoder.com · 2026-12-04 小红书 AI Agent 算法</a></td><td>面试原帖</td><td>null★</td></tr>
+<tr><td><a href="https://www.nowcoder.com/discuss/962341885882671104" target="_blank" rel="noopener noreferrer">nowcoder.com · AI Agent 全栈研发岗高频面试题全解析（持续更</a></td><td>面试原帖</td><td>null★</td></tr>
+<tr><td><a href="https://www.wondercv.com/mianjing/meituan-2026-709/" target="_blank" rel="noopener noreferrer">wondercv.com · 美团大模型应用开发一面面经（2026）：RAG 检索</a></td><td>面试原帖</td><td>null★</td></tr>
+<tr><td><a href="https://www.wondercv.com/mianjing/tencent-agent-2026-644/" target="_blank" rel="noopener noreferrer">wondercv.com · 腾讯 WXG Agent 开发工程师面经：技术一面真</a></td><td>面试原帖</td><td>null★</td></tr>
+<tr><td><a href="https://www.chaojijianli.com/mianjing/agent-2026-705/" target="_blank" rel="noopener noreferrer">chaojijianli.com · 蚂蚁集团 Agent 开发面试经验（2026）：上下</a></td><td>面试原帖</td><td>null★</td></tr>
+<tr><td><a href="https://www.chaojijianli.com/mianjing/bytedance-ai-2026-659/" target="_blank" rel="noopener noreferrer">chaojijianli.com · 字节跳动 AI 应用开发面试经验（2026 一面）</a></td><td>面试原帖</td><td>null★</td></tr>
+<tr><td><a href="https://mj.mianlingai.com/interview/meituan-llm-app-first-round-958315267099037696/" target="_blank" rel="noopener noreferrer">mianlingai.com · 美团大模型应用开发一面：检索准确性、切块依据与对话记</a></td><td>面试原帖</td><td>null★</td></tr>
+<tr><td><a href="https://mj.mianlingai.com/interview/ant-group-agent-dev-2946971" target="_blank" rel="noopener noreferrer">mianlingai.com · 蚂蚁 Agent 开发一面 12 问：从上下文工程、</a></td><td>面试原帖</td><td>null★</td></tr>
+<tr><td><a href="https://mj.mianlingai.com/interview/xiaohongshu-agent-algorithm-second-962343150108811264/" target="_blank" rel="noopener noreferrer">mianlingai.com · 小红书 AI Agent 算法岗二面 12 问：双 </a></td><td>面试原帖</td><td>null★</td></tr>
+<tr><td><a href="https://mj.mianlingai.com/interview/tencent-agent-single-vs-multi-959922094370820096/" target="_blank" rel="noopener noreferrer">mianlingai.com · 腾讯秋招 Agent 高频题：单 Agent 和多 </a></td><td>面试原帖</td><td>null★</td></tr>
+<tr><td><a href="https://cloud.tencent.cn/developer/article/2673729" target="_blank" rel="noopener noreferrer">cloud.tencent.com · 字节 AI Agent 二面（飞连）面试题与参考解答</a></td><td>面试原帖</td><td>null★</td></tr>
+<tr><td><a href="https://www.nowcoder.com/discuss/919634965879324672" target="_blank" rel="noopener noreferrer">nowcoder.com · 【三年面试五年模拟】2026-08-16_拼多多_A</a></td><td>面试原帖</td><td>null★</td></tr>
+<tr><td><a href="https://www.codefather.cn/post/2071528435049562114" target="_blank" rel="noopener noreferrer">codefather.cn · 大模型面试高频题：“上下文快满了怎么办”，我是这么答</a></td><td>面试原帖</td><td>null★</td></tr>
+</tbody></table></div>
+</section>
+<section class="misc" data-domain="变更日志">
+<header class="domain-head"><h2><span class="num">▦</span><span class="dname">变更日志</span></h2></header>
+<p class="grp">本期新入库</p>
+<p class="logline">题库 36 题：harness 10 / rag 6 / memory 7 / context 5 / eval 5 / sysdesign 3</p>
+<p class="logline">来源 37 个：GitHub 题库 9 个、腾讯云/阿里云/华为云面试题 7 个、2026 真实面经 2 个（美团、蚂蚁）</p>
+<p class="grp">未核实 / 注意</p>
+<p class="logline">面经里的年份与岗位以页面标注为准；<code>smartcai87/agent-interview-guide</code> 与 <code>landedjobs/rag-engineer-interview-questions</code> 因内容过浅/非中文，本期未收题目，仅登记</p>
+<p class="logline">搜索通道返回的 <code>raw.githubusercontent.com</code> 链接可能在多周后失效，已改用 <code>github.com/.../blob/main</code> 作为展示链接</p>
+</section>
+<section class="misc" data-domain="修订记录">
+<header class="domain-head"><h2><span class="num">▦</span><span class="dname">修订记录</span></h2></header>
+<p class="logline">2026-12-17 20:40 (+08:00) 首版生成。</p>
+</section>
+</div>
+</article>
+  </main>
+</div>
+<footer>
+  agent-interview-radar · 题目与答案均来自公开源码/技术社区，已标注来源<br>
+  本页为离线单文件；点击题目或文档链接需要联网
+</footer>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+<script>
+(function(){
+  var doc = document.documentElement, body = document.body;
+  try { var t = localStorage.getItem('interview-theme'); if (t) doc.setAttribute('data-theme', t); } catch(e){}
+  function toggleTheme(){
+    var cur = doc.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    doc.setAttribute('data-theme', cur);
+    try { localStorage.setItem('interview-theme', cur); } catch(e){}
+  }
+  var topBtn = document.getElementById('toTop');
+  function onScroll(){
+    var h = doc.scrollHeight - window.innerHeight;
+    doc.style.setProperty('--read', h > 0 ? Math.min(1, window.scrollY / h) : 0);
+    if (topBtn) topBtn.classList.toggle('show', window.scrollY > 480);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  if (topBtn) topBtn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+  document.querySelectorAll('.theme-btn').forEach(function(b){ b.addEventListener('click', toggleTheme); });
+  document.querySelectorAll('.share-btn').forEach(function(b){ b.addEventListener('click', function(){
+    var url = location.href;
+    if (navigator.share) { navigator.share({title: document.title, url: url}).catch(function(){}); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(function(){
+      var sp = b.querySelector('.so-text'); if (sp) sp.textContent = '已复制';
+      setTimeout(function(){ var s2 = b.querySelector('.so-text'); if (s2) s2.textContent = '分享'; }, 1200);
+    });
+  }); });
+  var menuBtn = document.getElementById('menuBtn');
+  if (menuBtn) menuBtn.addEventListener('click', function(){ body.classList.toggle('nav-open'); });
+  document.querySelectorAll('.side-nav a').forEach(function(a){ a.addEventListener('click', function(){ body.classList.remove('nav-open'); }); });
+
+  // 锚点高亮
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side-nav .nav-item'));
+  if ('IntersectionObserver' in window && links.length) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        var id = en.target.id;
+        links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
+      });
+    }, {rootMargin:'-15% 0px -70% 0px', threshold:0.01});
+    document.querySelectorAll('section.domain, section.conclusions').forEach(function(s){ io.observe(s); });
+  }
+
+  // 显示答案 / 标记已掌握
+  var MASTER_KEY = 'interview-mastered';
+  var mastered = {};
+  try { mastered = JSON.parse(localStorage.getItem(MASTER_KEY) || '{}') || {}; } catch(e){}
+  function saveMastered(){ try { localStorage.setItem(MASTER_KEY, JSON.stringify(mastered)); } catch(e){} }
+  function refreshMaster(){
+    var total = 0, done = 0;
+    document.querySelectorAll('article.entry-q').forEach(function(en){
+      total++;
+      var id = en.id;
+      var btn = en.querySelector('.q-master');
+      if (mastered[id]) { done++; en.classList.add('mastered'); if (btn) btn.textContent = '✓ 已掌握'; if (btn) btn.classList.add('mastered'); }
+      else { en.classList.remove('mastered'); if (btn) btn.textContent = '○ 未掌握'; if (btn) btn.classList.remove('mastered'); }
+    });
+    var bar = document.getElementById('progressBar'), pct = document.getElementById('progressPct'), navDone = document.getElementById('navDone');
+    var p = total ? Math.round(done / total * 100) : 0;
+    if (bar) bar.style.width = p + '%';
+    if (pct) pct.textContent = p + '%';
+    if (navDone) navDone.textContent = done + '/' + total;
+    document.querySelectorAll('section.domain').forEach(function(sec){
+      var tot = sec.querySelectorAll('article.entry-q').length, d = sec.querySelectorAll('article.entry-q.mastered').length;
+      var nav = document.querySelector('.side-nav a[href="#' + sec.id + '"] .ncount');
+      if (nav && tot) { nav.textContent = d + '/' + tot; nav.classList.toggle('done', d === tot); }
+    });
+  }
+  document.querySelectorAll('.q-toggle').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var ans = document.querySelector('.q-answer[data-qid="' + btn.getAttribute('data-qid') + '"]');
+      if (!ans) return;
+      var show = ans.hasAttribute('hidden');
+      if (show) ans.removeAttribute('hidden'); else ans.setAttribute('hidden', '');
+      btn.textContent = show ? '隐藏答案' : '显示答案';
+    });
+  });
+  document.querySelectorAll('.q-master').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-qid');
+      mastered[id] = !mastered[id];
+      saveMastered();
+      refreshMaster();
+    });
+  });
+  // 默认：全部显示答案（复习场景）；用户点了隐藏就记住本次状态
+  refreshMaster();
+
+  // 过滤：主题 / 难度 / 高频
+  var chips = document.querySelectorAll('.filterbar .chip');
+  var allQ = Array.prototype.slice.call(document.querySelectorAll('article.entry-q'));
+  function applyFilter(){
+    var stage = (document.querySelector('.filterbar .chip.on[data-domain]') || {}).getAttribute ? (document.querySelector('.filterbar .chip.on[data-domain]') || {}).getAttribute('data-domain') : '';
+    var st = document.querySelector('.filterbar .chip.on[data-stage]');
+    var lv = document.querySelector('.filterbar .chip.on[data-level]');
+    var stageV = st ? st.getAttribute('data-stage') : 'all';
+    var levelV = lv ? lv.getAttribute('data-level') : 'all';
+    var domainV = document.querySelector('.filterbar .chip.on[data-domain]') ? document.querySelector('.filterbar .chip.on[data-domain]').getAttribute('data-domain') : 'all';
+    var shown = 0;
+    allQ.forEach(function(en){
+      var ok = true;
+      if (stageV !== 'all' && en.getAttribute('data-stage') !== stageV) ok = false;
+      if (levelV !== 'all' && en.getAttribute('data-level') !== levelV) ok = false;
+      if (domainV !== 'all' && en.getAttribute('data-domain') !== domainV) ok = false;
+      en.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    var res = document.getElementById('filterResult');
+    if (res) res.textContent = shown + ' / ' + allQ.length + ' 题';
+  }
+  chips.forEach(function(c){ c.addEventListener('click', function(){
+    // 同组互斥
+    var group = Object.keys(c.dataset)[0];
+    document.querySelectorAll('.filterbar .chip[data-' + group + ']').forEach(function(x){ x.classList.remove('on'); });
+    c.classList.add('on');
+    applyFilter();
+  }); });
+
+  // ⌘K
+  var cmdk = document.getElementById('cmdk');
+  var pool = [];
+  allQ.forEach(function(en){
+    var a = en.querySelector('.q-title');
+    if (a) pool.push({label: a.textContent, url: a.getAttribute('href'), el: en});
+  });
+  function openCmdk(){ if (!cmdk) return; cmdk.classList.add('open'); var inp = cmdk.querySelector('input'); inp.value=''; renderCmdk(''); inp.focus(); }
+  function closeCmdk(){ if (cmdk) cmdk.classList.remove('open'); }
+  function renderCmdk(q){
+    var list = cmdk.querySelector('.cmdk-list'); q = (q || '').toLowerCase();
+    var hits = pool.filter(function(x){ return !q || x.label.toLowerCase().indexOf(q) >= 0; }).slice(0, 12);
+    if (!hits.length) { list.innerHTML = '<div class="cmdk-empty">没有匹配题目</div>'; return; }
+    list.innerHTML = hits.map(function(x, i){
+      return '<div class="cmdk-item' + (i === 0 ? ' on' : '') + '" data-i="' + pool.indexOf(x) + '"><span>' + x.label.replace(/</g,'&lt;') + '</span><span class="ci-kind">题目</span></div>';
+    }).join('');
+    list.querySelectorAll('.cmdk-item').forEach(function(el){
+      el.addEventListener('click', function(){
+        var it = pool[Number(el.getAttribute('data-i'))]; closeCmdk();
+        var ans = it.el.querySelector('.q-answer'); if (ans) ans.removeAttribute('hidden');
+        it.el.scrollIntoView({behavior:'smooth', block:'center'});
+        it.el.classList.add('flash'); setTimeout(function(){ it.el.classList.remove('flash'); }, 1200);
+      });
+    });
+  }
+  document.querySelectorAll('.search-open').forEach(function(b){ b.addEventListener('click', openCmdk); });
+  if (cmdk) {
+    var inp = cmdk.querySelector('input');
+    inp.addEventListener('input', function(){ renderCmdk(inp.value); });
+    cmdk.addEventListener('click', function(e){ if (e.target === cmdk) closeCmdk(); });
+    inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') { var f = cmdk.querySelector('.cmdk-item'); if (f) f.click(); } });
+  }
+  window.addEventListener('keydown', function(e){
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); cmdk && cmdk.classList.contains('open') ? closeCmdk() : openCmdk(); }
+    if (e.key === 'Escape') closeCmdk();
+  });
+  onScroll();
+})();
+
+(function(){
+  var issueLinks = Array.prototype.slice.call(document.querySelectorAll('.issue-link'));
+  issueLinks.forEach(function(a){ a.addEventListener('click', function(){
+    issueLinks.forEach(function(x){ x.classList.remove('active'); });
+    a.classList.add('active');
+  }); });
+  if ('IntersectionObserver' in window && issueLinks.length) {
+    var iio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        var id = en.target.id;
+        issueLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('data-issue') && ('d-' + a.getAttribute('data-issue')) === id); });
+      });
+    }, {rootMargin:'-10% 0px -75% 0px', threshold:0.01});
+    document.querySelectorAll('article.issue').forEach(function(s){ iio.observe(s); });
+  }
+  var navTop = document.getElementById('navTopBtn');
+  if (navTop) navTop.addEventListener('click', function(e){ e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); });
+})();
+</script>
+</body>
+</html>
