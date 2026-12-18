@@ -16,6 +16,7 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const RECORD = path.join(ROOT, 'record');
 const DB = path.join(ROOT, 'assets', 'questions.json');
+const PREP_ACTIONS = path.join(ROOT, 'assets', 'prep-actions.json');
 
 const TOPICS = [
   { key: 'harness', n: 10, name: 'Agent 运行时与循环（Harness）', num: 1 },
@@ -35,6 +36,24 @@ function load() {
   const db = JSON.parse(fs.readFileSync(DB, 'utf8'));
   const src = new Map(db.sources.map(s => [s.id, s]));
   return { db, src };
+}
+
+/** 读取「八股之外」轮换池；文件缺失或格式错误时静默跳过，不阻塞日报生成。 */
+function loadPrepActions() {
+  try {
+    const raw = JSON.parse(fs.readFileSync(PREP_ACTIONS, 'utf8'));
+    return Array.isArray(raw.actions) ? raw.actions : [];
+  } catch {
+    return [];
+  }
+}
+
+/** 按日期取模，同一天永远选同一条，换一天自动轮换。 */
+function pickPrepAction(date, actions) {
+  if (!actions.length) return null;
+  const [y, m, d] = date.split('-').map(Number);
+  const day = Math.floor(Date.UTC(y, (m || 1) - 1, d || 1) / 86400000);
+  return actions[((day % actions.length) + actions.length) % actions.length];
 }
 
 function fmtDate(md) {
@@ -68,6 +87,7 @@ function renderQuestion(q, srcMap, date) {
 
 function build({ date }) {
   const { db, src } = load();
+  const prep = pickPrepAction(date, loadPrepActions());
   const byTopic = new Map(TOPICS.map(t => [t.key, []]));
   for (const q of db.questions) {
     if (byTopic.has(q.topic)) byTopic.get(q.topic).push(q);
@@ -87,6 +107,16 @@ function build({ date }) {
   md += `1. **2026 年 Agent 岗的考纲已经从「你会不会用 LLM」变成「你能不能设计一个受控运行时」。** 面试官爱问 ReAct 到底在循环什么、循环失控怎么防、终止与收敛怎么设计——答不出『上下文、状态、预算、工具集、终止』这五样，会被判成只会写 prompt。\n`;
   md += `2. **「上下文工程」与「Agent 评测」是今年新增的两个硬门槛。** 上下文题考的是取舍（压缩丢什么、长上下文为什么还会 Lost in the Middle），评测题考的是方法论（没有 Ground Truth 怎么评、benchmark 能不能信）——这两块 2025 年的面经里几乎没有。\n`;
   md += `3. **RAG 题的半衰期只剩一年。** 向量检索→混合检索→Rerank→高级优化（GraphRAG / HyDE / 语义分块）这条链路仍然必考，但面试官已开始追问「你的 RAG 评测怎么做」——只会背链路、答不出评测与几亿级文档下的权限过滤，会被当成做过 demo。\n\n`;
+
+  if (prep) {
+    md += `## 🎯 八股之外 · 本期准备动作\n\n`;
+    md += `- **动作**：${prep.title}\n`;
+    md += `- **怎么做**：${prep.action}\n`;
+    md += `- **交付物**：${prep.deliverable}\n`;
+    md += `- **验收**：${prep.check}\n`;
+    md += `- **为什么**：${prep.why}\n`;
+    md += `- **方法库**：\`references/preparation.md\`（简历 / 项目 / 手撕 / 系统设计 / 行为面 / 投递）\n\n`;
+  }
 
   for (const t of TOPICS) {
     const list = byTopic.get(t.key) || [];
@@ -150,4 +180,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { build, TOPICS, load };
+module.exports = { build, TOPICS, load, pickPrepAction, loadPrepActions };
